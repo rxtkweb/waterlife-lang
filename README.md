@@ -1,3 +1,7 @@
+# WaterLife
+A stupidly fast programming-language for AI agents.
+WaterLife is under the MIT license.
+
 <div align="center">
 
 <img src="docs/assets/blood.svg" alt="Blood" width="320">
