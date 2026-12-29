@@ -45,7 +45,7 @@ priv fn rt_c_attr(sym: str, ret: RtCTy, move params: Vec<RtCTy>, attrs: RtCAttrs
     RtCSigSpec { sym: sym.clone(), ret, params: move params, attrs }
 }
 
-/// Canonical runtime C prototypes (single source of truth for libc & Blood C runtime imports),
+/// Canonical runtime C prototypes (single source of truth for libc & WaterLife C runtime imports),
 /// kept strictly sorted in byte order by `sym` for O(log N) binary search.
 /// Only the 13 symbols whose declarations differ by width (`c_b32_narrow` minus `free`, which is
 /// `void(ptr)` on both widths) use `RtCTy.Size` / `RtCTy.AddrPtr` so B64 and

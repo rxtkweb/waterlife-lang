@@ -168,7 +168,7 @@ priv fn unroll_unit_step_safe(ops: Vec<BirOp>, start: buf<u64>, f: BirFunction, 
 /// The constant trip-count upper bound of the counted loop at `header`, when the header performs
 /// an unsigned integer `<` comparing an unsigned counter slot the loop only steps `+ k` against a
 /// constant unsigned integer bound — inline, or parked in a slot before the loop — and its true
-/// edge stays in the loop: the shape Blood's `for` over a constant range lowers to. An unsigned
+/// edge stays in the loop: the shape WaterLife's `for` over a constant range lowers to. An unsigned
 /// counter is always `>= 0` and `.CheckedPositive` traps on overflow, so `i < bound` executes at
 /// most `bound` iterations without inspecting the pre-loop initial value. For strict unsigned
 /// `i < bound`, `i` is strictly below `MAX` inside the body, so a single write in a single
@@ -1037,7 +1037,7 @@ priv fn local_slice_slot_elem(
     }
 }
 
-/// Whether `a` and `b` have strictly disjoint non-empty backing storage under Blood's global
+/// Whether `a` and `b` have strictly disjoint non-empty backing storage under WaterLife's global
 /// Zero-RC ownership invariant (raw-parts ops are rejected in the current function; callee-built
 /// aliasing buffers are ruled out by Zero-RC). At least one must be `Writable` so
 /// `push_buf_slice`'s `buf_static_guard` (or `buf_never_static`) guarantees a uniquely owned

@@ -1,4 +1,4 @@
-/// `bdev ci pkg-tests`: pure-Blood touched-package test selector and runner (`--all-reaching`),
+/// `bdev ci pkg-tests`: pure WaterLife touched-package test selector and runner (`--all-reaching`),
 /// supporting `--targets`, `--all-pkgs`, `--strict`, `--max`, strict receipt validation,
 /// refusal/missing-lib classification, GitHub Actions annotations, and isolated `--compare-base`
 /// worktree verification.

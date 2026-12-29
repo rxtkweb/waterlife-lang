@@ -1,4 +1,4 @@
-/// Standard-library and Blood Lexicon naming rules (`docs/style.md`), emitted as `Advice` or `Warning`
+/// Standard-library and WaterLife Lexicon naming rules (`docs/style.md`), emitted as `Advice` or `Warning`
 /// so existing code stays warning-clean while new regressions surface in `blood lint` and JSON:
 /// * `BannedKnobName` — public type names ending in `Opts` or `Cfg`, and public field, function,
 ///   layer, or service/trait operation parameter names `opts`, `cfg`, or `CFG`, in `std/` and `pkg/`
@@ -650,7 +650,7 @@ priv fn sn_rule_on(allowed_mask: RuleMask, lexicon_all: bool, id: RuleId, path: 
     rule_on(allowed_mask, id) && (lexicon_all || path_rule_enabled(id, path))
 }
 
-/// Run the enabled standard-library and Blood Lexicon naming rules on a public definition.
+/// Run the enabled standard-library and WaterLife Lexicon naming rules on a public definition.
 priv fn check_std_naming(subject: LintSubject, allowed_mask: RuleMask, lexicon_all: bool, mut out: LintReport) {
     if !(subject.visibility is Visibility.Public) || uw_is_test_file(subject.path) { return }
     let check_knob = sn_rule_on(allowed_mask, lexicon_all, RuleId.BannedKnobName, subject.path)

@@ -1,12 +1,12 @@
-/// `bdev kaizen`: the repo hygiene gate, written in pure Blood. Check 6 is private and omitted
+/// `bdev kaizen`: the repo hygiene gate, written in pure WaterLife. Check 6 is private and omitted
 /// from the public build.
 /// Exit codes (0 clean or `--warn-only`, 1 on a hard failure, 2 on a bad flag or no work tree).
 ///
 /// `git ls-files` and `git grep` (through `std.sys.Process`) enumerate and pre-filter the tracked
 /// files exactly as the shell gate does, so the leak scan keeps git's extended-regex semantics and
 /// the maintainer's untracked `info/kaizen-private-leaks` patterns; every other rule (the comment-
-/// and string-stripping Blood scanner, expiry dates, the bootstrap closure)
-/// runs here in Blood.
+/// and string-stripping WaterLife scanner, expiry dates, the bootstrap closure)
+/// runs here in WaterLife.
 namespace bdev;
 
 /// The parsed `bdev kaizen` flags.
@@ -601,7 +601,7 @@ priv fn kz_check_leaks(mut t: KaizenTally, root: str) -> Option<()> needs { std.
     .Some(())
 }
 
-/// Check 2: a real `unsafe` or `.copy()` in a scanned Blood source. `.None` means git failed or
+/// Check 2: a real `unsafe` or `.copy()` in a scanned WaterLife source. `.None` means git failed or
 /// a matched file could not be read (exit 2).
 priv fn kz_check_blood(mut t: KaizenTally, root: str) -> Option<()> needs { std.sys.Fs, std.sys.Process } {
     let pat: str = "\\.copy[[:space:]]*\\([[:space:]]*\\)|unsa"

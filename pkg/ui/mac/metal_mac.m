@@ -4342,7 +4342,7 @@ static bool shape_runs_to_glyphs(
         if (wrapped) {
             const uint8_t *run_text = text_bytes + tr->byte_off;
             uint32_t run_len = tr->byte_len;
-            // Match Blood layout's line box: ascent + descent + leading (1.0x metric
+            // Match WaterLife layout's line box: ascent + descent + leading (1.0x metric
             // height) with no paragraph spacing. CoreText's natural line height rounds up,
             // which would drop trailing lines from an N-line box.
             CGFloat line_h = CTFontGetAscent(font) + CTFontGetDescent(font) + CTFontGetLeading(font);

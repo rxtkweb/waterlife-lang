@@ -1,4 +1,4 @@
-/// Pure-Blood Cloudflare Worker port of blood-lang.org's edge handler (zero user JS).
+/// Pure WaterLife Cloudflare Worker port of blood-lang.org's edge handler (zero user JS).
 Package {
     name: "blood_lang_worker"
     src: "."

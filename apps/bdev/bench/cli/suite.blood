@@ -1,4 +1,4 @@
-/// `bdev bench-cli-suite`: Blood CLI tools against their system rivals, ported from the retired
+/// `bdev bench-cli-suite`: WaterLife CLI tools against their system rivals, ported from the retired
 /// `bench/cli-suite/run.sh` with no `jq`, `awk`, `sha256sum` or shell. The same flags, environment,
 /// deterministic corpus, stdout SHA-256 parity gate, `bbench` ABBA timing, optional `libcnt.so`
 /// counters and schema-1 JSON report, with the same exit codes: `0` parity held, `1` a workload

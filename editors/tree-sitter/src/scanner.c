@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 
-/// External tokens for Blood (matching `compiler/syntax/parse/`):
+/// External tokens for WaterLife (matching `compiler/syntax/parse/`):
 /// - `STRING_CONTENT`: plain fragment of `"..."`, stopping at `"`, `\`, or `$`
 ///   (newlines are allowed in ordinary strings per `parse/string/scan.blood`).
 ///   External so `//` / `///` extras cannot swallow text inside a string.
@@ -469,7 +469,7 @@ static bool scan_closure_header(TSLexer *lexer) {
   }
 
   // Tracks open `(`, `[` (flipped to `;` after the array-length semicolon), and
-  // `<`. Outside `$(...)`, Blood types never contain unbalanced `<`/`>`.
+  // `<`. Outside `$(...)`, WaterLife types never contain unbalanced `<`/`>`.
   char stack[MAX_NEST_DEPTH];
   size_t sp = 0;
   uint32_t pipes = 0;

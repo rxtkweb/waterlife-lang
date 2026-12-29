@@ -396,7 +396,7 @@ priv fn borrow_build_fail_star(kawaii: bool, mut c: web.Canvas2d) {
         c.offscreen_end()
         return
     }
-    // Crisp 45-degree Blood-red halftone cross-spark.
+    // Crisp 45-degree WaterLife-red halftone cross-spark.
     c.fill_style(BORROW_BLACK)
     borrow_disc(mut c, 0.0, 0.0, 4.2)
     c.fill_style("#f2304a")

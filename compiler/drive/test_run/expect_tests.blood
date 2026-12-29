@@ -95,7 +95,7 @@ test "expect_scan_stderr requires newline termination and flags trailing truncat
 test "expect_escape_str emits valid plain Blood literals and round-trips through string_frame" {
     assert expect_escape_str("") == .Some("\"\"")
     assert expect_escape_str("a\\b\"c\nd\re\tf\0g") == .Some("\"a\\\\b\\\"c\\nd\\re\\tf\\0g\"")
-    // Blood escapes literal `$` as `$$` (never `\$`).
+    // WaterLife escapes literal `$` as `$$` (never `\$`).
     assert expect_escape_str("$$x") == .Some("\"$$$$x\"")
     assert expect_escape_str("hi $$name and $${expr}") == .Some("\"hi $$$$name and $$$${expr}\"")
     // Other ASCII control bytes use `\xNN`.

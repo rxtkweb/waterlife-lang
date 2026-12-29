@@ -1,10 +1,10 @@
 name: Tool Windows Release Zip
 
-# One Windows x86-64 release archive for any Blood CLI tool: cross-emit MSVC LLVM IR on Linux,
+# One Windows x86-64 release archive for any WaterLife CLI tool: cross-emit MSVC LLVM IR on Linux,
 # link it against the MSVC CRT on windows-2025, run the tool live, then gate the flat zip with
 # blood-dev release-check --strict before it becomes a workflow artifact.
 #
-# The tool registry is tools/win-release-targets.tsv. Each tool's Blood entry def is read from
+# The tool registry is tools/win-release-targets.tsv. Each tool's WaterLife entry def is read from
 # apps/<tool>/package.blood, so a def name is never spelled twice: bdu is bdu.main
 # and blood-loc is blood_loc.main by that rule. This file replaces
 # .github/workflows/bgrep-windows-release.yml, which ran the same pipeline for bgrep alone.

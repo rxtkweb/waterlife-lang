@@ -1,7 +1,7 @@
 /// Process plumbing for `bdev bench-cli-suite`: the run's state, the child environment
 /// (`LC_ALL=C`, a found `BLOOD_CC`, `LD_PRELOAD` dropped where the script unsets it), direct
 /// `std.sys.Process` spawns with shell-style exit codes, `command -v` lookup, `--version` probes,
-/// file SHA-256 through `std.crypto.Sha256`, and building Blood tools.
+/// file SHA-256 through `std.crypto.Sha256`, and building WaterLife tools.
 namespace bdev;
 
 /// One finished stage of a run: the binaries, skips, errors and per-workload records so far.

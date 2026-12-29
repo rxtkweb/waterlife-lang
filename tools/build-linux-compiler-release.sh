@@ -1,5 +1,5 @@
 #!/bin/sh
-# tools/build-linux-compiler-release.sh — build, package and gate a Linux Blood compiler
+# tools/build-linux-compiler-release.sh — build, package and gate a Linux WaterLife compiler
 # release archive (linux-x86_64 or cross-compiled linux-arm64) from this checkout.
 #
 #   tools/build-linux-compiler-release.sh [--target linux-x86_64|linux-arm64] <seed-blood-bin> <almalinux8-sysroot> <out-dir>

@@ -1,4 +1,4 @@
-/// `mcp`: pure-Blood, zero-unsafe, sans-I/O Model Context Protocol (MCP) server core
+/// `mcp`: pure WaterLife, zero-unsafe, sans-I/O Model Context Protocol (MCP) server core
 /// layered on `pkg/jsonrpc` (`namespace mcp`).
 Package {
     name: "mcp"

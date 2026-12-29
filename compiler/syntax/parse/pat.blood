@@ -64,7 +64,7 @@ priv fn pat_one(mut c: ParseCursor, mut tree: Surface, braces: bool) -> SurfaceP
     pat_node(mut tree, parsed_span(c, tok_lo), move kind)
 }
 
-/// A `..` or `..=` right after a pattern's literal would open a range pattern, which Blood
+/// A `..` or `..=` right after a pattern's literal would open a range pattern, which WaterLife
 /// does not have: refuse it at the operator.
 priv fn refuse_pat_range(c: ParseCursor) fails { Rejected } {
     if at_punct(c, Punct.Range) { fail parse_gap_span(peek_span(c), Code.Syntax, PAT_RANGE_MSG) }

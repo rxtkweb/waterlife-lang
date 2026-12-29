@@ -1,7 +1,7 @@
 // Kernel: decompress_fast decodes raw Snappy using SIMD copies and overlap swizzle tables.
 // Reference: pkg/snappy/snappy_tests.blood#ref_decompress_raw
 // Test: pkg/snappy/snappy_tests.blood#raw decoder matches ref_decompress_raw on edges and errors
-/// Pure-Blood, zero-`unsafe` raw Snappy block compressor and decompressor.
+/// Pure WaterLife, zero-`unsafe` raw Snappy block compressor and decompressor.
 ///
 /// Compressor:
 /// - Continuous 65,535-byte Copy-2 sliding window without 64 KiB block-boundary resets.

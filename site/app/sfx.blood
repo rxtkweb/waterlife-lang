@@ -1,4 +1,4 @@
-/// Pure-Blood 48 kHz procedural SFX bank for blood-lang.org.
+/// Pure WaterLife 48 kHz procedural SFX bank for blood-lang.org.
 /// Ports the quiet paper-press foley (SfxVoice.ts / bloodSfx.ts), the stream micro-foley
 /// (StreamSfx.ts), the airlock chamber (AirlockSound.ts) and the drum-machine voices
 /// (BeatSfx.ts / BeatSound.blood) into one deterministic mono bank with no FFI.

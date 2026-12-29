@@ -1,4 +1,4 @@
-# Blood
+# WaterLife
 
 > A stupidly fast language for building anything. Blood is memory-safe and has no garbage collector. It is in early pre-alpha, with no backward compatibility before 1.0. Cryptography and TLS are unaudited. Do not use them in production.
 

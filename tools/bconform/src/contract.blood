@@ -1,5 +1,5 @@
 /// Universal CLI contract suite (`--suite contract`): black-box behavioral invariants that hold
-/// for every Blood CLI binary with no external counterpart needed. Covers `--help` / `--version`
+/// for every WaterLife CLI binary with no external counterpart needed. Covers `--help` / `--version`
 /// cleanliness (normal, poisoned config env, and `/dev/full`), unknown long and short flags,
 /// raw non-UTF-8 flag rejection without `U+FFFD` replacement, `--` option termination, and
 /// `--completions bash` validity (or explicit exit-2 refusal).

@@ -11,7 +11,7 @@ priv const CI_CLEAN_ROOM_CC_CANDIDATES: [str; 10] = [
     "clang", "cc",
 ]
 
-/// Default curated official package set covering pure-Blood packages and FFI/callback `pkg/ui`.
+/// Default curated official package set covering pure WaterLife packages and FFI/callback `pkg/ui`.
 pub fn ci_clean_room_default_pkgs() -> Vec<str> {
     ["toml", "csv", "ui"]
 }
@@ -286,7 +286,7 @@ priv fn ci_clean_room_check_shell_path(label: str, path: str) -> Result<(), str>
 }
 
 /// Renders a POSIX `#!/bin/sh` wrapper script for `BLOOD_CC` that strips any `-fuse-ld=...`,
-/// `--ld-path=...`, and `-Wl,--no-dependent-libraries` flags from Blood's link policy and pins
+/// `--ld-path=...`, and `-Wl,--no-dependent-libraries` flags from WaterLife's link policy and pins
 /// the linker on link invocations to `ld_target`: via `--ld-path=<ld_target>` when `use_ld_path`
 /// is true, or `-fuse-ld=bfd -B<ld_target>` (where `ld_target` holds `ld.bfd`) when false.
 pub fn ci_clean_room_bfd_wrapper(real_cc: str, ld_target: str, use_ld_path: bool, stamp_path: Option<str> = .None) -> Result<str, str> {
@@ -497,7 +497,7 @@ priv const CI_CLEAN_ROOM_NON_EXTERNAL_PKGS: [str; 7] = [
     "watch.cabi",
 ]
 
-/// Pure-Blood `pkg/**` wrappers (no `ffi:` block of their own) that forward a direct FFI
+/// Pure WaterLife `pkg/**` wrappers (no `ffi:` block of their own) that forward a direct FFI
 /// dependency's `extern service` in their declared `needs` (`http.h3` -> `quic.Native`,
 /// `ui.android` and `ui.app` -> `ui.WindowHost`). Because that FFI dependency is also a direct
 /// root `Dep` in `<tmp>/all-pkgs`, `provide_external_needs_ok` requires `allow_ffi: true` on the
@@ -733,7 +733,7 @@ priv fn ci_clean_room_parse_pkg_info(json_text: str, expected_name: str) -> Resu
     .Ok((info.caps, info.allow_ffi))
 }
 
-/// Promotes allowlisted pure-Blood `extern service` wrappers (`CI_CLEAN_ROOM_FFI_WRAPPER_PKGS`)
+/// Promotes allowlisted pure WaterLife `extern service` wrappers (`CI_CLEAN_ROOM_FFI_WRAPPER_PKGS`)
 /// to `allow_ffi: true` when they directly depend on a package in `ffi_pkgs` (does not widen any
 /// host capability and never seeds `ffi_pkgs` for 2-hop callers).
 priv fn ci_clean_room_propagate_wrapper_ffi(mut specs: Vec<CiCleanRoomPkgSpec>, ffi_pkgs: Set<str>) {

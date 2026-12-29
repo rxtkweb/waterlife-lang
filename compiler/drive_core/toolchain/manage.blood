@@ -2064,14 +2064,14 @@ pub fn toolchain_install_from_local(
     Result.Ok(bin_path)
 }
 
-/// Download, verify, and atomically install Blood toolchain `ver` from `repo` into `tc_root`.
+/// Download, verify, and atomically install WaterLife toolchain `ver` from `repo` into `tc_root`.
 /// Returns an already-complete install without touching the network; otherwise fails when
 /// `BLOOD_OFFLINE` is enabled.
 pub fn toolchain_install(tc_root: str, ver: str, repo: str, quiet: bool) -> Result<str, str> needs { std.os.Libc } {
     toolchain_install_verified(tc_root, ver, repo, Option<str>.None, quiet)
 }
 
-/// Download, verify, and atomically install Blood toolchain `ver` from `repo` into `tc_root`.
+/// Download, verify, and atomically install WaterLife toolchain `ver` from `repo` into `tc_root`.
 /// When `expected_sha256` is present it must be a 64-hex digest matching both the release
 /// manifest digest and the repository's `SHA256SUMS.txt` before the archive is downloaded.
 /// Fails before downloading when `BLOOD_OFFLINE` is enabled.

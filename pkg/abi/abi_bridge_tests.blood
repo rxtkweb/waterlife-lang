@@ -2523,11 +2523,11 @@ test "abi.C emits renamed @export symbol from FnSig.export_name and validates it
     let proto = emitted(plan)
     assert proto == "extern uint32_t public_step(uint64_t host, uint64_t now_ns, bool visible);\n"
 
-    // Reserved Blood fn name is accepted when renamed via export_name; None falls back to fn name.
+    // Reserved WaterLife fn name is accepted when renamed via export_name; None falls back to fn name.
     assert emitted(derive_c(ffi_schema(fn_decl_export("main", Option.Some("public_main"), [], 16, [])))) == "extern void public_main(void);\n"
     assert emitted(derive_c(ffi_schema(fn_decl_export("plain_step", Option.None, [], 16, [])))) == "extern void plain_step(void);\n"
 
-    // Invalid export_name is refused even when the Blood fn name is valid.
+    // Invalid export_name is refused even when the WaterLife fn name is valid.
     for bad in ["main", "environ", "__blood_x", "", "1bad"] {
         assert emitted(derive_c(ffi_schema(fn_decl_export("internal_step", Option.Some(bad.clone()), [], 16, [])))) == "!${bad}: exported symbol `${bad}` is not a legal non-reserved C identifier"
     }

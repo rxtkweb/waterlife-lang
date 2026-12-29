@@ -1,5 +1,5 @@
 /// Cross-checks hardware SHA-512 block compression (`try_crypto_sha512_blocks`, wired through
-/// `sha512_compress_hw`) against the pure-Blood compressor, and that it declines without touching
+/// `sha512_compress_hw`) against the pure WaterLife compressor, and that it declines without touching
 /// the chaining state where the target lacks it. FIPS 180-4 vectors and streaming parity for
 /// SHA-384/512 live in `sha256_tests.blood`.
 namespace std.crypto;

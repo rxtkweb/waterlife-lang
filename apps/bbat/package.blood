@@ -1,4 +1,4 @@
-/// `bbat`: a fast pure-Blood `bat` drop-in with compiled syntax highlighters.
+/// `bbat`: a fast pure WaterLife `bat` drop-in with compiled syntax highlighters.
 Package {
     name: "bbat"
     deps: [Dep { name: "ansi" }, Dep { name: "diff", caps: [] }, Dep { name: "git", caps: [.Env, .Fs] }]

@@ -1,4 +1,4 @@
-# seed-windows.ps1: resolves, preflights, and installs the Windows x86_64 Blood seed pinned in
+# seed-windows.ps1: resolves, preflights, and installs the Windows x86_64 WaterLife seed pinned in
 # .github/release/seed.json (sibling of seed.sh). Every mode fails closed on missing or invalid
 # metadata, missing release assets, or SHA-256 mismatches.
 param(

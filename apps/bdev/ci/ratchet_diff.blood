@@ -1766,7 +1766,7 @@ priv fn LintOptions.run_live_inner(
 /// skipped). When `blood-lint.json` changes, lints the collapsed `--scope` directories (or `"."`
 /// when unscoped) in one invocation per batch plus one retry per dropped `not_found` scope operand (one per side when all scopes fit in one batch and are loaded), prepending the root
 /// manifest when present so `blood lint` validates root `blood-lint.json` first. Commit mode
-/// reuses one detached worktree path and Blood store across HEAD and BASE.
+/// reuses one detached worktree path and WaterLife store across HEAD and BASE.
 priv fn LintOptions.run_live(
     root: str,
     resolved: ResolvedDiff,

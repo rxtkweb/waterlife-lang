@@ -1,5 +1,5 @@
 #!/bin/sh
-# run.sh [options]: builds the pure-Blood scheduler-eval runner outside the repository (when
+# run.sh [options]: builds the pure WaterLife scheduler-eval runner outside the repository (when
 # missing or stale) and execs it. Zero Python required.
 set -eu
 

@@ -1138,7 +1138,7 @@ priv fn access_causal_clause(d: blood.Diag, pres: Option<blood.Presentation>) ->
     }
 }
 
-/// Minimum Clang/LLVM major version supported by Blood's emitted IR (opaque `ptr`, `memory(...)`).
+/// Minimum Clang/LLVM major version supported by WaterLife's emitted IR (opaque `ptr`, `memory(...)`).
 pub const MIN_CLANG_MAJOR: u64 = 16
 
 priv const VM_TEST_HINT: str = "To run tests without Clang, try `blood test --engine vm`."

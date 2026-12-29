@@ -1,4 +1,4 @@
-// Internal C interface for Blood's owned Windows D3D12 + DirectWrite renderer (pkg/ui/win/).
+// Internal C interface for WaterLife's owned Windows D3D12 + DirectWrite renderer (pkg/ui/win/).
 // Shared between d3d12_win.c, text_win.c, smoke_win.c, and the Win32/DComp shell (shell_win.c).
 #pragma once
 #include "../ui_host_abi.h"
@@ -298,7 +298,7 @@ void     blood_win_wake_ui(void);
 // Returns the live Win32 HWND (opaque void*) owning host, or NULL when invalid or headless.
 // Safe to pass to blood_win_set_titlebar, blood_win_set_window_opacity, and blood_win_set_window_icon.
 void    *blood_win_hwnd_for_host(uint64_t host);
-// Sets whole-window opacity in [0.0f, 1.0f] for the live Blood UI window owning hwnd (opaque HWND)
+// Sets whole-window opacity in [0.0f, 1.0f] for the live WaterLife UI window owning hwnd (opaque HWND)
 // via DirectComposition (IDCompositionEffectGroup) or layered-window alpha on the HWND fallback.
 // Must be called on the window's owner thread. Clamps finite/infinite alpha; rejects NULL or NaN.
 // Returns 1 on success, 0 on failure.
@@ -309,7 +309,7 @@ uint32_t blood_win_set_window_opacity(void *hwnd, float alpha);
 #define BLOOD_WIN_TITLEBAR_SYSMENU           0x2u // Expose a 36x36 pt top-left HTSYSMENU icon hit region.
 #define BLOOD_WIN_TITLEBAR_NO_F11            0x4u // Deliver bare VK_F11 as UI_KEY_F11 instead of toggling fullscreen.
 #define BLOOD_WIN_TITLEBAR_MAX_RECTS         256u
-// Configures the unified titlebar (UI_WINDOW_UNIFIED_TOOLBAR) for the live Blood UI window owning
+// Configures the unified titlebar (UI_WINDOW_UNIFIED_TOOLBAR) for the live WaterLife UI window owning
 // hwnd (opaque HWND): drag-region height in logical points (0 disables HTCAPTION, max 16384),
 // BLOOD_WIN_TITLEBAR_* flags, and optional caller-owned HTCLIENT exclusion rects packed as
 // rect_count * [x, y, w, h] in logical points (up to BLOOD_WIN_TITLEBAR_MAX_RECTS).
@@ -319,7 +319,7 @@ uint32_t blood_win_set_titlebar(
     const float *client_rects_xywh, uint32_t rect_count
 );
 // Sets the per-window ICON_SMALL and ICON_BIG icons (DPI-scaled via CreateIconIndirect) from
-// straight-alpha RGBA8 pixels (1..1024 px per side) for the live Blood UI window owning hwnd
+// straight-alpha RGBA8 pixels (1..1024 px per side) for the live WaterLife UI window owning hwnd
 // (opaque HWND). Pass (hwnd, NULL, 0, 0) to restore the EXE's icon resource 1 at the window's DPI.
 // Must be called on the window's owner thread. Returns 1 on success, 0 on failure.
 uint32_t blood_win_set_window_icon(void *hwnd, const uint8_t *rgba, uint32_t w, uint32_t h);

@@ -8,7 +8,7 @@ priv fn next_rev_stamp() -> u64 {
 
 /// Sealed `(value, stamp)` representation for [[ui.Rev]].
 ///
-/// Blood's `priv` seals field writes, `mut` borrows, struct construction, updates, and
+/// WaterLife's `priv` seals field writes, `mut` borrows, struct construction, updates, and
 /// destructuring to `(package, namespace)`. Keeping the fields in the dedicated `ui.rev`
 /// namespace means even `namespace ui` internals cannot mutate `value` or forge `stamp`
 /// independently; plain reads remain accessible outside `std`/`blood`/`compiler` per the

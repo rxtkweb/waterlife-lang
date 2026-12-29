@@ -1127,7 +1127,7 @@ priv fn copy_consumer_post_safe(
             }
         }
         // Indirect callees can close over mutated roots; foreign and `@ptr` callees
-        // can alias or retain raw pointers outside Blood's borrow rules (matching
+        // can alias or retain raw pointers outside WaterLife's borrow rules (matching
         // `info.foreign || info.ptr_params != 0` in `copy_check_param_in_sig`).
         let opaque = match g.ops.rows[consumer.call_oi] {
             .Call { callee, .. } => {

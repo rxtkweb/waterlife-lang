@@ -1,4 +1,4 @@
-// Verifies `pkg/ui/web/js/abi.js` matches Blood's derived C ABI (`pkg/ui/mac/ui_types.h`),
+// Verifies `pkg/ui/web/js/abi.js` matches WaterLife's derived C ABI (`pkg/ui/mac/ui_types.h`),
 // `pkg/ui/*.blood`, `pkg/ui/linux/shaders.wgsl.inc`, `pkg/ui/web/surface.blood`, and
 // `tools/ui-preview/frame.blood`.
 // Run directly (`bun pkg/ui/web/js/abi_check.js`) or imported by `tools/ui-preview/replay.js`.

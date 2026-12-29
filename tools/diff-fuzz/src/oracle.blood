@@ -219,7 +219,7 @@ priv fn has_address_prefix(text: str, index: u64) -> bool {
         || ends_with_token(text, index, "bp=")
 }
 
-/// Matches Blood's runtime backtrace frame prefix (`^\s*#[0-9]+\s+`) immediately before `index`.
+/// Matches WaterLife's runtime backtrace frame prefix (`^\s*#[0-9]+\s+`) immediately before `index`.
 priv fn is_backtrace_frame_prefix(text: str, index: u64) -> bool {
     let cursor = index
     let saw_space = false

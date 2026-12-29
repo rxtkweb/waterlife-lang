@@ -9,7 +9,7 @@
 #   --ir-dir DIR          Reuse an existing --emit-ir directory (IR_DIR)
 #   --header PATH         Generated blood_sqlite.h path (BLOOD_HEADER)
 #   --obj-dir DIR         Persist/reuse compiled LLVM IR bitcode objects (OBJ_DIR)
-#   --db DIR              Reuse a Blood store directory instead of a temporary one (DB)
+#   --db DIR              Reuse a WaterLife store directory instead of a temporary one (DB)
 set -eu
 
 CALL_DIR=$(pwd)

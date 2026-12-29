@@ -1516,7 +1516,7 @@ test "printed internal runtime hook keeps @c_fn and resolves in std.rt" {
 }
 
 /// Sparse, reordered, mixed, or non-identifier braced pattern fields cannot be spelled as valid
-/// Blood (and without `Sigs` the printer cannot pad trailing `_`), so printing refuses them.
+/// WaterLife (and without `Sigs` the printer cannot pad trailing `_`), so printing refuses them.
 test "printer refuses non-contiguous or non-identifier pattern fields and keeps wildcard tuples" {
     let refs: Vec<blood.DefRef> = [.External { slot: 0 }]
     let pres = held_pres(["p.Shape"])

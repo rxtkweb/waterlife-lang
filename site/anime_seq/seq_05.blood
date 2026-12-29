@@ -1,7 +1,7 @@
 namespace bl_anime_seq
 
 /// DARK PHRYGIAN BLOOD-REQUIEM BOSS-BATTLE LEAD THEME (Bars 14..17 across all 7 route variants `0..6`!):
-/// Echoes Dark Mode's *Dies Irae* (`Eb -> Db -> Eb -> C`) & *Infinite Blood* Phrygian melisma (`C -> Db -> Eb -> Gb -> G -> Ab`)
+/// Echoes Dark Mode's *Dies Irae* (`Eb -> Db -> Eb -> C`) & *Infinite WaterLife* Phrygian melisma (`C -> Db -> Eb -> Gb -> G -> Ab`)
 /// colliding violently with the corrupted minor-Phrygian anime chorus motif over `i -> bII -> bvii -> i -> bVI -> bII -> V7b9`!
 pub fn requiem_boss_note_for_variant(variant: i32, bar: i32, step: i32) -> (i32, i32) {
     if bar == 17i32 {
@@ -507,7 +507,7 @@ pub fn requiem_boss_note_for_variant(variant: i32, bar: i32, step: i32) -> (i32,
             else if step == 14i32 { (92i32, 2i32) }
             else { (0i32, 0i32) }
         } else if bar == 15i32 {
-            // Bar 15 (Bbm -> Cm): *Infinite Blood* Phrygian melisma + tritone Gb6 slash!
+            // Bar 15 (Bbm -> Cm): *Infinite WaterLife* Phrygian melisma + tritone Gb6 slash!
             if step == 0i32 { (85i32, 2i32) }
             else if step == 2i32 { (84i32, 1i32) }
             else if step == 3i32 { (82i32, 2i32) }

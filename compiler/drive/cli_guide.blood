@@ -63,7 +63,7 @@ pub fn live_verbs() -> Vec<str> {
 
 /// Derived cold-start quick-reference (`blood guide`, strictly `<= 2.2 KB`): the canonical
 /// minimal package, a verb catalog synthesized directly from `VERB_SPECS`, stdlib roots, and
-/// Blood's 5 core laws and idioms.
+/// WaterLife's 5 core laws and idioms.
 pub fn guide_text() -> str {
     let verbs = live_verbs()
     let d = "$"
@@ -303,7 +303,7 @@ priv fn guide_has_checkout_marker(repo: blood.host.StageDir) -> bool needs { std
     ok
 }
 
-/// Probe `start` and up to `GUIDE_CHECKOUT_MAX_DEPTH - 1` ancestors for a Blood source checkout
+/// Probe `start` and up to `GUIDE_CHECKOUT_MAX_DEPTH - 1` ancestors for a WaterLife source checkout
 /// (identified by a regular `compiler/drive/cli_guide.blood`) and open its `docs/guide` directory
 /// without following symlinks. Uses `.Any` ownership so checkouts under permissive umasks work.
 priv fn guide_open_checkout(start: str) -> Result<Option<GuideSource>, str> needs { std.sys.Fs } {
@@ -340,7 +340,7 @@ priv fn guide_open_checkout(start: str) -> Result<Option<GuideSource>, str> need
 }
 
 /// Open the installed `share/guide` (or `../share/blood/guide`) directory beside `exe_path`,
-/// falling back to a Blood source checkout's `docs/guide` only when no installed guide exists.
+/// falling back to a WaterLife source checkout's `docs/guide` only when no installed guide exists.
 /// A group/other-writable candidate base (such as a dev binary placed directly in a sticky temp
 /// directory) is skipped only when its `share/guide` path is genuinely absent; any existing
 /// directory, symlink, or I/O error fails closed.
@@ -423,7 +423,7 @@ priv fn exec_guide_with(
 
 /// Execute `blood guide [topic|list]` (`StorePolicy.NoStore`).
 /// `overview` and `std` stay in memory with no filesystem reads; `list` and topic cards load from
-/// the installed `share/guide/` directory (or verbatim from a Blood source checkout's `docs/guide/`
+/// the installed `share/guide/` directory (or verbatim from a WaterLife source checkout's `docs/guide/`
 /// when uninstalled; `<!-- include: ... -->` expansion is owned solely by `bdev gen-guide`).
 pub fn exec_guide(topic: str, fmt: blood.diag.RenderFormat) -> blood.diag.Rendered needs { std.os.Libc } {
     if topic == "" || topic == "overview" {

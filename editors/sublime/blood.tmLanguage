@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>name</key>
-	<string>Blood</string>
+	<string>WaterLife</string>
 	<key>scopeName</key>
 	<string>source.blood</string>
 	<key>fileTypes</key>

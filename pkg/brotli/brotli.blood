@@ -1,4 +1,4 @@
-/// RFC 7932 Brotli decoding in Blood covers the stream header's window size (WBITS 10..=24),
+/// RFC 7932 Brotli decoding in WaterLife covers the stream header's window size (WBITS 10..=24),
 /// metadata, uncompressed and compressed meta-blocks, block type and block count switching for
 /// literals, insert-and-copy lengths and distances, simple and complex prefix codes (flat packed
 /// root and second-level tables), all four literal context modes with their context maps (zero-run

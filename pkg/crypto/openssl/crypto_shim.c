@@ -1,5 +1,5 @@
 /*
- * Narrow C11 shim bridging Blood's `pkg/crypto/openssl` to OpenSSL 3.0+ (`libcrypto`).
+ * Narrow C11 shim bridging WaterLife's `pkg/crypto/openssl` to OpenSSL 3.0+ (`libcrypto`).
  *
  * - Exports strictly the 9 `blood_crypto_*` entry points; all helpers are `static`.
  * - No global mutable state, no handle table, no lock, and no inline assembly.

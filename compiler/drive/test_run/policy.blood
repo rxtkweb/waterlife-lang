@@ -14,7 +14,7 @@ pub const TEST_ALL_REACHING_ENV: str = "BLOOD_TEST_ALL_REACHING"
 /// The paths a test file carries: the ones the driver and the dead-code query share.
 pub fn test_file_path(path: str) -> bool { blood.drive_core.is_test_file_path(path) }
 
-/// Candidate sibling `*_tests` source paths beside a non-test Blood source file (one per entry in
+/// Candidate sibling `*_tests` source paths beside a non-test WaterLife source file (one per entry in
 /// [[blood.host.BLOOD_SOURCE_EXTS]]); empty for a test file or a non-source path.
 pub fn sibling_test_paths(rel: str) -> Vec<str> {
     if test_file_path(rel) { return [] }

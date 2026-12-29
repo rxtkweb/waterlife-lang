@@ -391,7 +391,7 @@ priv fn jt_ext_abs() -> BirFunctionEntry {
         [jslot(0, "x", JT_I64)], regs, [b0])
 }
 
-/// `a / b` with Blood's checked divide: `b == 0` or `MIN / -1` hits `brk #1`.
+/// `a / b` with WaterLife's checked divide: `b == 0` or `MIN / -1` hits `brk #1`.
 /// `i8_cmp(x, y) = x < y`: a signed compare of two negative-capable `i8` values.
 /// `i8_div`: `i8(-128) / i8(-1)` must trap like every other `MIN / -1`.
 priv fn binary_judge_function(
@@ -1906,7 +1906,7 @@ test "the arm64 buffer-to-str conversion bounds by length and keeps the new leng
     assert jt_words_have(words, 0xAA02_03E3) // mov x3, x2
 }
 
-/// The mixed-IR judge names internal Blood functions explicitly.
+/// The mixed-IR judge names internal WaterLife functions explicitly.
 fn jt_shape_object(i: u64) -> ObjImage fails { NativeGap } {
     let m = xt_fixture(i).module
     let syms = [AsmSymbol { def: n.def, symbol: n.name.clone() } for n in m.names]

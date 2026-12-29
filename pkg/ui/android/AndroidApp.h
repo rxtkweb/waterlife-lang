@@ -1,4 +1,4 @@
-// C23 ABI contract between a Blood app cdylib and an Android ANativeActivity host
+// C23 ABI contract between a WaterLife app cdylib and an Android ANativeActivity host
 // driving `ui.android.Surface<Msg>` (main / UI thread only).
 //
 // Coordinates are encoded in 1/16 logical density-independent points (dp); timestamps
@@ -85,7 +85,7 @@ uint32_t blood_android_event(
 // and retry), or 0 on error.
 uint64_t blood_android_snapshot(uint64_t handle, uint8_t *out, size_t cap);
 
-// Thread-local trap record emitted by Blood cdylibs: 1-based trap kind, or 0 for none
+// Thread-local trap record emitted by WaterLife cdylibs: 1-based trap kind, or 0 for none
 // (inspect after a 0 handle or failed call; cleared on the next trap-checked entrypoint).
 int32_t blood_last_trap_code(void);
 

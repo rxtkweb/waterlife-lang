@@ -163,7 +163,7 @@ test "@repr and @align move the layout hash per-unit caches key on, and equal de
 
 /// `@repr(C, union)`: every member at offset 0, the whole as wide as its widest
 /// member rounded up to its most aligned one. Win32 `INPUT_RECORD`, Wayland `wl_argument` and OLE
-/// `VARIANT` are built here as Blood lays them out; [[ru_clang_oracle]] then makes clang-23 hold
+/// `VARIANT` are built here as WaterLife lays them out; [[ru_clang_oracle]] then makes clang-23 hold
 /// the same `sizeof`/`_Alignof`/`offsetof` for each on four targets.
 priv fn ru_push(mut m: BirModule, move t: BirTypeNode) -> u32 { m.types.push(t); (m.types.len() - 1).to_u32() }
 
@@ -252,7 +252,7 @@ test "a @repr(C, union) passes in C's registers: wl_argument as i64, mixed membe
 }
 
 /// The C declarations of the three unions, each followed by `_Static_assert`s that clang holds the
-/// numbers Blood's layout gave: `ru_clang_oracle` compiles it for four targets.
+/// numbers WaterLife's layout gave: `ru_clang_oracle` compiles it for four targets.
 priv fn ru_oracle_c(m: BirModule, u: Vec<u32>) -> str {
     let (input, event, wl, variant, value, tagged, key, uchar) = (u[0], u[1], u[2], u[3], u[4], u[5], u[6], u[7])
     let src = "#include <stddef.h>\n#include <stdint.h>\n"
@@ -668,7 +668,7 @@ test "@repr(C, uN) enum payloads compact C pointer fields on wasm32 and match cl
     assert mx64.total == TypeLayout { size: 40, align: 8 }
     assert mxp64.offsets == [0u64, 16, 24]
 
-    // Default enums keep declaration order and 8-byte Blood handles on both widths.
+    // Default enums keep declaration order and 8-byte WaterLife handles on both widths.
     let dp32 = variant_plan(m, mut m32.abi, rl_def(m, def_e), 0) ?? fail BodyGap { reason: "dp32" }
     let dp64 = variant_plan(m, mut m64.abi, rl_def(m, def_e), 0) ?? fail BodyGap { reason: "dp64" }
     assert dp32.offsets == [0u64, 8, 16]
@@ -682,7 +682,7 @@ test "@repr(C, uN) enum payloads compact C pointer fields on wasm32 and match cl
     assert z32.payload_offset == 4
     assert z64.total == TypeLayout { size: 16, align: 8 }
     assert compact_variant_field(m, m32.abi, rl_def(m, zst_e), 0, arr0) == .Some(0u64)
-    // Option<Ptr> and recursive cell variants keep 8-byte Blood handles.
+    // Option<Ptr> and recursive cell variants keep 8-byte WaterLife handles.
     assert compact_variant_field(m, m32.abi, rl_def(m, with_opt), 0, opt) is .None
     assert type_size_align(m, mut m32.abi, with_opt).size == 24
     assert compact_variant_field(m, m32.abi, rec_def, 0, ptr) is .None

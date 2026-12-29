@@ -46,7 +46,7 @@ test "std.sys.Thread.spawn checks closure literals and named fns under BodyAmbie
     assert cs_status_pkg(w, "namespace app\npub fn f() -> u64 needs { app.Log } { std.sys.Thread.spawn(1u64, app.log_one) }", "apps/app/a2.blood", "app.f", app_pkg, vouched_rows) == "ok"
     assert cs_status_pkg(w, "namespace app\npub fn f() -> u64 { provide { app.PureLog } { std.sys.Thread.spawn(1u64, app.log_one) } }", "apps/app/a3.blood", "app.f", app_pkg, vouched_rows) == "ok"
 
-    // Unmarked Blood service is rejected under BodyAmbient.Parallel for both literal and named fn.
+    // Unmarked WaterLife service is rejected under BodyAmbient.Parallel for both literal and named fn.
     for call in [
         "std.sys.Thread.spawn(1u64, { move x => app.Ping.hit() + x })",
         "std.sys.Thread.spawn(1u64, app.ping_one)",

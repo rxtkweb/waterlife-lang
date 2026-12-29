@@ -1,4 +1,4 @@
-name = "Blood"
+name = "WaterLife"
 grammar = "blood"
 path_suffixes = ["blood"]
 line_comments = ["// ", "/// "]
@@ -11,4 +11,4 @@ brackets = [
   { start = "\"", end = "\"", close = true, newline = false, not_in = ["string"] },
 ]
 
-# Blood has no /* */ comments, so no block comment pair here.
+# WaterLife has no /* */ comments, so no block comment pair here.

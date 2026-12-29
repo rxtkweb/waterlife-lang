@@ -12,10 +12,10 @@ namespace abi
 /// The Metal Shading Language declaration of `Self` with its layout asserts.
 @deriver(abi.derive_metal) pub trait Metal { fn metal_decl(probe: Option<Self>) -> str }
 
-/// The WGSL declaration of `Self` verified against Blood's layout (storage-buffer rules).
+/// The WGSL declaration of `Self` verified against WaterLife's layout (storage-buffer rules).
 @deriver(abi.derive_wgsl) pub trait Wgsl { fn wgsl_decl(probe: Option<Self>) -> str }
 
-/// The HLSL declaration of `Self` verified against Blood's layout (SM 6.x `StructuredBuffer` / scalar-packed rules).
+/// The HLSL declaration of `Self` verified against WaterLife's layout (SM 6.x `StructuredBuffer` / scalar-packed rules).
 @deriver(abi.derive_hlsl) pub trait Hlsl { fn hlsl_decl(probe: Option<Self>) -> str }
 
 @derive(Copy)
@@ -257,7 +257,7 @@ pub fn derive_hlsl(s: std.meta.Schema) -> std.meta.DerivePlan { plan(s, Dialect.
 /// The Swift binding declaration of `Self`, or of a function being derived: the one typed fact
 /// `blood_swift derive` reads to write the C wire shim and the Swift surface. A plain struct is
 /// `record Name flat` with one line per field, a fieldless enum is `enum Name u32 wire`, and a
-/// function is `fn name(params) -> ret as symbol` plus its `via` Blood path. Records cross as
+/// function is `fn name(params) -> ret as symbol` plus its `via` WaterLife path. Records cross as
 /// their flattened fields, so no `@repr` and no hand-written shim are required.
 @deriver(abi.derive_swift) pub trait Swift { fn swift_decl(probe: Option<Self>) -> str }
 
@@ -308,7 +308,7 @@ pub fn abi.internal.is_swift_reserved_type(name: str) -> bool {
     }
 }
 
-/// Whether `name` is one of the file-scope names reserved by Blood's generated Swift wrapper
+/// Whether `name` is one of the file-scope names reserved by WaterLife's generated Swift wrapper
 /// (not Swift stdlib builtins).
 /// Not public API and carries no stability promise; shared with `tools/blood-swift`.
 pub fn abi.internal.is_swift_reserved_value(name: str) -> bool {

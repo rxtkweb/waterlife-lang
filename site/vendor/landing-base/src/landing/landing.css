@@ -140,7 +140,7 @@ html:has(.blood-sheet), body:has(.blood-sheet) {
   color: #fff;
 }
 
-/* Charts: single-canvas WebGL2 "saved-time void"; text and rows move on Blood springs (bloodUi) */
+/* Charts: single-canvas WebGL2 "saved-time void"; text and rows move on WaterLife springs (bloodUi) */
 .bs-charts {
   width: 100%;
   container-type: inline-size;
@@ -629,7 +629,7 @@ html:has(.blood-sheet), body:has(.blood-sheet) {
   .bs-vis-block { border-left: 0; border-top: 1px solid #1e1e1e; padding-left: 0; padding-top: 16px; }
   .bs-stat-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* Blood-driven rolling numbers (bloodUi BloodNumber): the real text lays out and selects; while
+/* WaterLife-driven rolling numbers (bloodUi BloodNumber): the real text lays out and selects; while
    a number changes, the wheels drawn over it come from Blood springs. A value (BloodMetricVal)
    is its number and the unit beside it on one baseline. */
 .bn-val { display: inline-flex; align-items: baseline; white-space: pre; }
@@ -651,7 +651,7 @@ html:has(.blood-sheet), body:has(.blood-sheet) {
   -webkit-mask-image: var(--bm-window);
   mask-image: var(--bm-window);
 }
-/* Blood FLIP underline: at rest plain CSS, in flight translate3d + scaleX from the left edge */
+/* WaterLife FLIP underline: at rest plain CSS, in flight translate3d + scaleX from the left edge */
 .bs-tab-line, .bs-install-line { transform-origin: 0 0; }
 .bs-panel-head .bs-chart-tabs { font-size: 13px; }
 
@@ -878,7 +878,7 @@ html:has(.blood-sheet), body:has(.blood-sheet) {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Above-the-fold Hero: centered Blood masthead + clean lead & install right beneath */
+/* Above-the-fold Hero: centered WaterLife masthead + clean lead & install right beneath */
 .bs-hero {
   display: flex;
   flex-direction: column;
@@ -1143,7 +1143,7 @@ html:has(.blood-sheet), body:has(.blood-sheet) {
 .bs-foot-detail { color: var(--bs-red) !important; }
 .bs-foot-detail:hover { color: #fff !important; }
 
-/* Why Blood beats Rust: airy 2-column grid with crisp 1px SVG mini-icons */
+/* Why WaterLife beats Rust: airy 2-column grid with crisp 1px SVG mini-icons */
 .bp-why-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1248,7 +1248,7 @@ html:has(.blood-sheet), body:has(.blood-sheet) {
   .bp-bvr-grid { grid-template-columns: 24px 136px minmax(0, 1fr) 62px; }
   .bp-bvr-grid > :nth-child(n+5) { display: none; }
 }
-/* Blood motion lab (/wasm-motion): Blood-driven runs inside the landing page's own .bs-roll window */
+/* WaterLife motion lab (/wasm-motion): WaterLife-driven runs inside the landing page's own .bs-roll window */
 .bm-host { --bm-smear: color-mix(in srgb, currentColor 28%, transparent); }
 .bm-static { grid-area: 1 / 1; white-space: pre; }
 .bs-roll-right > .bm-static { justify-self: end; }
@@ -1692,7 +1692,7 @@ a.bs-lockup:hover, a.bs-lockup:focus-visible { color: #f23652 !important; }
 .bs-full .bs-wide-main .bs-doc-head h1 { margin-bottom: calc(0.6 * var(--bs-fs)); }
 /* A section of a document keeps the document's own space above and below it. */
 .bs-full .bs-wide-main .bs-doc-prose h2 { margin-bottom: calc(0.7 * var(--bs-fs)); }
-/* Tabs: labels sit dim; one white window glides under the row on two Blood springs and lights
+/* Tabs: labels sit dim; one white window glides under the row on two WaterLife springs and lights
    the selected label (BloodTabSpot sets --spot-l/--spot-r on the row, --spot-o on each tab).
    Before hydration the selected label is simply white. On a desktop there are no lines and no red;
    at 1024px and below, where a thumb wants a target, a crimson underline in the stamps' worn ink
@@ -1728,7 +1728,7 @@ a.bs-lockup:hover, a.bs-lockup:focus-visible { color: #f23652 !important; }
 .bs-dec-right > .bs-dec-live { left: auto; right: 0; }
 .bs-tx-move { position: absolute; top: 0; left: 0; white-space: pre; }
 
-/* What Blood is: four ideas with inline 14 px marks */
+/* What WaterLife is: four ideas with inline 14 px marks */
 .bs-full .bs-ideas {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2.6em var(--bs-col-gap); margin: 0;
@@ -1865,12 +1865,12 @@ a.bs-lockup:hover, a.bs-lockup:focus-visible { color: #f23652 !important; }
   .bs-full .bs-band-first { padding-top: 0; }
   .bs-full .bs-foot { flex-wrap: wrap; }
 }
-/* The bar column is a few characters wide in a narrow chart: the rival's name runs into Blood's
+/* The bar column is a few characters wide in a narrow chart: the rival's name runs into WaterLife's
    there, so it steps out until the chart itself is wide enough to hold both. */
 @container (max-width: 720px) {
   .bs-full .bs-ch-rival { display: none; }
 }
-/* On a phone the bar column holds one name only, and that name is Blood's. */
+/* On a phone the bar column holds one name only, and that name is WaterLife's. */
 @media (max-width: 600px) {
   .bs-full .bs-ch-blood { display: none; }
 }
@@ -1880,7 +1880,7 @@ a.bs-lockup:hover, a.bs-lockup:focus-visible { color: #f23652 !important; }
   .bs-full .bg-caveats > div { grid-template-columns: minmax(0, 1fr); }
   .bs-full .bs-ideas { grid-template-columns: minmax(0, 1fr); }
   .bs-full .bs-charts-head { height: auto; flex-wrap: wrap; }
-  /* The bar column is a few characters wide on a phone: it keeps Blood's name and drops the rival's. */
+  /* The bar column is a few characters wide on a phone: it keeps WaterLife's name and drops the rival's. */
   .bs-full .bs-ch-rival { display: none; }
   /* Tabs that wrap stay one group, and a hint about arrow keys has no keyboard to speak to. */
   .bs-full .bs-chart-tabs, .bs-full .bs-tabs { row-gap: 0.2em; }
@@ -2385,7 +2385,7 @@ html[data-groove="2"] .rd-tab-bar:nth-child(7) .rd-ink-bar { animation-delay: 13
   .bs-full .bs-hero { padding-top: 38px; }
   .bs-full .bs-hero-sub { gap: 1.65em; }
 
-  /* A chart row is two lines: the workload and its gain, then a full-width bar and Blood's value
+  /* A chart row is two lines: the workload and its gain, then a full-width bar and WaterLife's value
      (useChartRow puts the bar's centre on the second line). The rival's value steps out. */
   .bs-full .bs-col-head, .bs-full .bs-bar-anchor, .bs-full .bs-row-text {
     grid-template-columns: minmax(0, 1fr) 13ch; gap: 0 2ch;

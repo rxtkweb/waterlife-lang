@@ -58,7 +58,7 @@ test "Wayland uses the advertised role for panels and HUDs and keeps standard wi
 
 test "Window.panel_has_key_focus forwards without CAP_PANEL_ORIGIN" {
     // macOS and Windows headless hosts return 1 from blood_ui_panel_has_key_focus, so clearing
-    // caps proves the Blood wrapper does not gate on CAP_PANEL_ORIGIN.
+    // caps proves the WaterLife wrapper does not gate on CAP_PANEL_ORIGIN.
     if std.os.target_os() != 1u8 && std.os.target_os() != 2u8 { return }
     provide { ui.WindowHost } {
         let sh = ui.Window.open(64.0, 64.0, "pkf", .Dark, .Headless {})

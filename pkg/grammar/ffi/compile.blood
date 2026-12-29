@@ -2,7 +2,7 @@
 namespace grammar;
 
 // ============================================================================
-// Pure-Blood Internal API (used by both `@export` C11 wrappers & `blood test`)
+// Pure WaterLife Internal API (used by both `@export` C11 wrappers & `blood test`)
 // ============================================================================
 
 priv fn impl_vocab_new_ex(

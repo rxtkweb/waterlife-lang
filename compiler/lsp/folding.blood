@@ -1,4 +1,4 @@
-/// Pure linear-time LSP 3.17 folding-range scanner for Blood source text.
+/// Pure linear-time LSP 3.17 folding-range scanner for WaterLife source text.
 ///
 /// Scans UTF-8 bytes iteratively (`O(n)` time, zero recursion) using a single typed delimiter
 /// stack (including `${...}` interpolation boundaries) so arbitrarily deep nesting cannot
@@ -16,7 +16,7 @@
 /// `${...}` interpolation holes), multiline `"""..."""` block strings, `b"..."`/`c"..."`
 /// strings, `r"..."`/`r#"..."#` raw strings (with unbounded `#` delimiter counts, matching
 /// `compiler/syntax/parse/string/scan.blood`), valid single-line character literals, and `//` line
-/// comments are ignored. Blood has no `/* ... */` block comments (`compiler/syntax/parse/lex.blood`),
+/// comments are ignored. WaterLife has no `/* ... */` block comments (`compiler/syntax/parse/lex.blood`),
 /// so `/` not followed by `/` is scanned as an ordinary character. Unmatched or mismatched closing
 /// delimiters and unclosed openers or strings at EOF are ignored cleanly.
 ///

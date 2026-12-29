@@ -441,8 +441,8 @@ priv fn expect_push_escaped(mut out: str, s: str, quotes: QuoteEscape, max_bytes
     if n > run { expect_push_within(mut out, s[run..n], max_bytes) } else { true }
 }
 
-/// Encode `s` as a valid plain Blood double-quoted string literal (`"..."`) matching
-/// `compiler/syntax/parse/string/scan.blood`: `\\`, `\"`, `\n`, `\r`, `\t`, `\0`, `$$` (Blood
+/// Encode `s` as a valid plain WaterLife double-quoted string literal (`"..."`) matching
+/// `compiler/syntax/parse/string/scan.blood`: `\\`, `\"`, `\n`, `\r`, `\t`, `\0`, `$$` (WaterLife
 /// writes `$$` for a literal `$`, never `\$`), and `\xNN` for other ASCII control bytes,
 /// returning `.None` when the encoded literal would exceed `max_bytes`.
 priv fn expect_escape_str(s: str, max_bytes: u64 = std.u64.MAX) -> Option<str> {
@@ -454,7 +454,7 @@ priv fn expect_escape_str(s: str, max_bytes: u64 = std.u64.MAX) -> Option<str> {
     .Some(out)
 }
 
-/// Encode `s` as a Blood `"""..."""` block string preserving the closer's `margin` and `eol`.
+/// Encode `s` as a WaterLife `"""..."""` block string preserving the closer's `margin` and `eol`.
 /// Rejects margin/EOL repetition and unescaped minimum length above `max_bytes` before allocating,
 /// then bounds escape expansion incrementally while writing. Empty lines omit `margin` so no
 /// trailing whitespace is written; runs of three or more `"` are escaped as `\"` while single and
@@ -505,7 +505,7 @@ priv fn expect_format_block_str(s: str, margin: str, eol: str, max_bytes: u64) -
     .Some(out)
 }
 
-/// Encode `s` as a Blood raw string (`r"..."`, `r#"..."#`, ...), preserving at least `min_hashes`
+/// Encode `s` as a WaterLife raw string (`r"..."`, `r#"..."#`, ...), preserving at least `min_hashes`
 /// and widening `#` count whenever `s` contains `"` followed by that many `#` bytes. Falls back to
 /// a bounded plain quoted string when `s` contains ASCII control bytes other than `\n` and `\t`
 /// (such as NUL, `\r`, ESC, or DEL), and returns `.None` when the result would exceed `max_bytes`.

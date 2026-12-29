@@ -34,7 +34,7 @@ CTGRIND_NOINLINE uint32_t blood_ctgrind_running(void) {
     /* When LLD places two contiguous RW PT_LOAD segments with zero .relro_padding on a 4 KiB
      * page boundary, Valgrind 3.22 skips loading the binary's symtab/DWARF (all frames print as
      * `???`). Keeping one 16-byte relocated object shifts the first RW segment off
-     * the page boundary so LLD emits non-empty .relro_padding without altering Blood codegen. */
+     * the page boundary so LLD emits non-empty .relro_padding without altering WaterLife codegen. */
     static void (*const pad[2])(void *, size_t) = { blood_ctgrind_poison, NULL };
     __asm__ volatile("" : : "r"(pad));
 #endif

@@ -988,7 +988,7 @@ test "pkg_native_link resolves win_res for user Windows builds only and preserve
         assert pkg_native_link(mut d, "ws", "app/main.blood", "linux-x64")?.win_res is .None
         assert pkg_native_link(mut d, "ws", "app/main.blood", "macos-arm64")?.win_res is .None
         assert pkg_native_validated(mut d, "ws", "app/main.blood", "windows-x64", .None, true)?.win_res is .None
-        // Vouched compiler package keeps default Blood VERSIONINFO metadata.
+        // Vouched compiler package keeps default WaterLife VERSIONINFO metadata.
         assert pkg_native_link(mut d, "ws", "compiler/main.blood", "windows-x64")?.win_res is .None
 
         // Default user package without a windows block still gets Package.name and Package.version.

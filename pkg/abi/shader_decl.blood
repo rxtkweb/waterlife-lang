@@ -2,7 +2,7 @@
 /// `c_layout.blood`'s C/Blood `Placement` and `type_spell.blood`'s `Lane`/`Spelled` types.
 ///
 /// - **WGSL (`storage` rules):** `u32`, `i32`, `f32`, `f16`, `vec2`/`vec3`/`vec4`, `array<T, N>`,
-///   `@repr(C)` structs (with `@align` / `@size` emitted only where needed to match Blood's offset,
+///   `@repr(C)` structs (with `@align` / `@size` emitted only where needed to match WaterLife's offset,
 ///   alignment, and size; `vec3<T>` has natural align `4 * sizeof(T)` and size `3 * sizeof(T)`),
 ///   `@repr(transparent)` `alias`, and fieldless `@repr(u32)`/`@repr(i32)` enums. Note that WGSL
 ///   `uniform` buffers additionally require 16-byte array strides and 16-byte alignment on nested
@@ -10,7 +10,7 @@
 /// - **HLSL (SM 6.x `StructuredBuffer` / scalar-packed rules):** `uint`, `int`, `float`, `double`,
 ///   `float16_t`, `uint16_t`, `int16_t`, `uint64_t`, `int64_t`, 2..4-lane vectors, `T name[N]`,
 ///   `@repr(C)` structs with explicit padding fields (`uint16_t` / `uint`) for every inter-field
-///   hole and tail pad so D3D12 `StructuredBuffer` and DXC `-fvk-use-scalar-layout` match Blood
+///   hole and tail pad so D3D12 `StructuredBuffer` and DXC `-fvk-use-scalar-layout` match WaterLife
 ///   byte-for-byte (not `cbuffer` 16-byte packing), `@repr(transparent)` `typedef`, and fieldless
 ///   `@repr(u16|i16|u32|i32|u64|i64)` enums.
 namespace abi
@@ -243,10 +243,10 @@ priv fn wgsl_wrapper_decl(name: str, e: Spelled, field: str) -> str fails { std.
 /// Verified per-field effective `@align` and `@size` values for one WGSL struct.
 priv struct WgslPlan { priv eff_align: Vec<u64>, priv eff_size: Vec<u64> }
 
-/// Verify that a Blood/C `Placement` is representable as a WGSL `storage` struct (since WGSL
+/// Verify that a WaterLife/C `Placement` is representable as a WGSL `storage` struct (since WGSL
 /// `@align` and `@size` can only widen above a member's natural alignment and size, never shrink),
 /// and compute the minimal effective `@align` / `@size` per field so every offset, `AlignOf(S)`,
-/// and `SizeOf(S)` equals Blood's layout.
+/// and `SizeOf(S)` equals WaterLife's layout.
 priv fn wgsl_struct_plan(name: str, p: Placement) -> WgslPlan fails { std.meta.Refused } {
     let n: u64 = p.fields.len()
     if n == 0u64 { fail refuse("", "an empty struct has no WGSL layout") }
@@ -327,7 +327,7 @@ priv fn hlsl_next_pad(mut seen: std.Set<str>, mut pad_idx: u64) -> str {
 }
 
 /// Emit explicit `uint16_t` / `uint` padding fields spanning `[from, to)` so D3D12
-/// `StructuredBuffer` and DXC `-fvk-use-scalar-layout` both match Blood's offsets with no
+/// `StructuredBuffer` and DXC `-fvk-use-scalar-layout` both match WaterLife's offsets with no
 /// implicit padding. Fails closed on odd-byte holes since HLSL has no 1-byte scalar type.
 priv fn hlsl_push_pad(mut lines: str, mut seen: std.Set<str>, mut pad_idx: u64, mut scalar_align: u64, from: u64, to: u64, field: str) fails { std.meta.Refused } {
     let cur: u64 = from

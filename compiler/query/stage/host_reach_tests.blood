@@ -4358,7 +4358,7 @@ priv fn default_call_assert_omitted_owner_demanded(move owner_node: blood.SigNod
 test "host_reach: default call catches diverging arguments and omitted owner ops" {
     provide { std.sim.SimDisk } {
         provide { std.sys.SimFs, std.sys.Process.Test } {
-            // Surface Blood has no `Never` declaration type; test both a looping second default and
+            // Surface WaterLife has no `Never` declaration type; test both a looping second default and
             // diverging `return` arguments (type `Never`) that omit `Op.Call`/`Op.Make`.
             let ext_source = """
 namespace ext

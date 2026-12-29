@@ -1,7 +1,7 @@
 namespace blood.check;
 
 /// A service is the single owner of all bodies it declares. The receiver is
-/// a bound Blood need, even when no layer inherits this particular method.
+/// a bound WaterLife need, even when no layer inherits this particular method.
 /// `seen` must be pre-sized to `ctx.d.exprs.len()` and carries any prior parameter-default visits.
 pub fn service_ops_subject(
     ctx: Env,

@@ -2951,8 +2951,8 @@ test "bulk 32-byte range skip past line 33 and fused mid-line bailout parity" {
     let r60: [LineRange; 1] = [LineRange { start: 60, end: 65 }]
     let sgr: ThemeSgr = bake_theme_sgr(theme_palette(Theme.MonokaiExtended), .Truecolor)
 
-    // 1. 80-line bulk range skip parity (JSON, TOML, Plaintext, Blood quote-free w/ 32B-aligned NL,
-    //    Blood with raw string across line 60, Blood with /*, C with #include <dir//hdr.h> /*, no-color).
+    // 1. 80-line bulk range skip parity (JSON, TOML, Plaintext, WaterLife quote-free w/ 32B-aligned NL,
+    //    WaterLife with raw string across line 60, WaterLife with /*, C with #include <dir//hdr.h> /*, no-color).
     let b_json: Vec<u8> = []
     let b_toml: Vec<u8> = []
     let b_pt: Vec<u8> = []

@@ -176,7 +176,7 @@ priv fn pkg_url_ok(url: str, allow_local: bool) -> bool {
     allow_local && pkg_local_target(url)
 }
 
-/// Official first-party Blood package catalog repository.
+/// Official first-party WaterLife package catalog repository.
 pub const PKG_OFFICIAL_REPO_URL: str = "https://github.com/anomalyco/blood.git"
 
 /// Whether `url` is exactly [[PKG_OFFICIAL_REPO_URL]]. Use this instead of `==`: on x86-64-v3 a
@@ -188,7 +188,7 @@ pub fn pkg_is_official_url(url: str) -> bool {
         && url[8u64..url.len()] == PKG_OFFICIAL_REPO_URL[8u64..PKG_OFFICIAL_REPO_URL.len()]
 }
 
-/// Resolved official Blood package repository URL for fetching `DepSource.Blood` (never
+/// Resolved official WaterLife package repository URL for fetching `DepSource.Blood` (never
 /// recorded in `package.lock`, which always stores `PKG_OFFICIAL_REPO_URL`).
 /// Checks `BLOOD_PKG_OFFICIAL_REPO` first, then derives `https://github.com/<repo>.git` from
 /// `BLOOD_TOOLCHAIN_REPO`, falling back to `PKG_OFFICIAL_REPO_URL`.

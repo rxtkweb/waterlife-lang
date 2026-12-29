@@ -2817,7 +2817,7 @@ test "wasm32 cdylib skips desktop callbacks and runs C-only callbacks (#1695)" {
             "Workspace { members: [\"std\", \"kit\", \"web\", \"cb_dep\", \"cb_app\"] }\n"
         })?
 
-        // 1. Negative control (ui-preview shape): pure-Blood wasm32 cdylib depending on a reached
+        // 1. Negative control (ui-preview shape): pure WaterLife wasm32 cdylib depending on a reached
         //    allow_ffi package with common c_sources and an unreferenced desktop @c_fn.
         hot_build_write("$wdir/kit/package.blood", """
 Package {

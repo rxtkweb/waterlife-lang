@@ -1,4 +1,4 @@
-/// Unit tests for the pure-Blood bounded-backtracking `-P` regex engine (`regex_pcre.blood`).
+/// Unit tests for the pure WaterLife bounded-backtracking `-P` regex engine (`regex_pcre.blood`).
 namespace regex
 
 priv fn pcre_refused(pat: str) -> bool {

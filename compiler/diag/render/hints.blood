@@ -1,4 +1,4 @@
-/// Fix hints: the one sentence a diagnostic adds about what to write, in the spelling Blood
+/// Fix hints: the one sentence a diagnostic adds about what to write, in the spelling WaterLife
 /// accepts, read from the `Diag`'s code and structured arguments.
 namespace blood.diag;
 
@@ -330,7 +330,7 @@ priv fn linear_not_consumed_hint(d: blood.Diag, pres: Option<blood.Presentation>
 }
 
 /// The sentence the diagnostics that cost real models an extra turn did not say: what to
-/// write, in the spelling Blood accepts. Empty for every other code, so no fault grows a line
+/// write, in the spelling WaterLife accepts. Empty for every other code, so no fault grows a line
 /// it did not earn.
 pub fn diag_hint(d: blood.Diag, names: blood.drive_core.SlotNames) -> str {
     match d.code {

@@ -51,7 +51,7 @@ priv fn symbol_mismatch(index: u64, op: str, name: str, why: str) -> blood.Rejec
     reject(at, .ExternSignature, [.Word { text }])
 }
 
-/// Both @c_fn and @export publish the same C entry signature. Their Blood-only service
+/// Both @c_fn and @export publish the same C entry signature. Their WaterLife-only service
 /// requirements do not cross that boundary; parameter binders do (e.g. u32 vs u32 *).
 pub fn check_foreign_symbol(env: blood.Sigs, service: u32, index: u64, target: u32, name: str) fails { blood.Rejected } {
     let sig = env.sig_view(service.to_u64())

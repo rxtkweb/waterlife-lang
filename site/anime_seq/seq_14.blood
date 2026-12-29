@@ -111,7 +111,7 @@ pub fn render_section_voices(mut s: SeqState, mut c: RenderCtx, wn: f32) {
                             c.lead_bus_in_l = c.lead_bus_in_l + out_s * lv[li].pan_l
                             c.lead_bus_in_r = c.lead_bus_in_r + out_s * lv[li].pan_r
                         } else if kind == LK_REQUIEM_LEAD {
-                            // Screaming Distorted Minor-Phrygian Blood-Requiem Boss Lead (wide +/-14c saws + sub-pulse + asymmetric blood-overdrive)!
+                            // Screaming Distorted Minor-Phrygian WaterLife-Requiem Boss Lead (wide +/-14c saws + sub-pulse + asymmetric blood-overdrive)!
                             lv[li].ph0 = wrap01(lv[li].ph0 + dt * DET_M14)
                             lv[li].ph1 = wrap01(lv[li].ph1 + dt)
                             lv[li].ph2 = wrap01(lv[li].ph2 + dt * DET_P14)
@@ -191,7 +191,7 @@ pub fn render_section_voices(mut s: SeqState, mut c: RenderCtx, wn: f32) {
             c.rev_send_r = c.rev_send_r + lr * 0.22
         }
 
-        // ---- E2. Pure-Blood Lush Human Vocoder Singing Solo & Slow Stereo Cloud-Rain Bed (Bars 12..13)
+        // ---- E2. Pure WaterLife Lush Human Vocoder Singing Solo & Slow Stereo Cloud-Rain Bed (Bars 12..13)
         let (voc_l, voc_r) = vocoder_step(mut s, c.inv_sr, wn)
         if voc_l != 0.0 || voc_r != 0.0 {
             c.lead_l = c.lead_l + voc_l
@@ -434,7 +434,7 @@ pub fn render_section_voices(mut s: SeqState, mut c: RenderCtx, wn: f32) {
 
         // Choir Vowel Formant Filter Bank:
         // - Chorus (Bars 8..11): bright euphoric "La-ahh!" ([380 -> 790 Hz, 1400 -> 1200 Hz, 2580 Hz])
-        // - Blood Moon (Bars 14..17): ominous Gothic Latin "OOH -> DIES / OHM" cathedral chant ([340 -> 475 Hz, 740 -> 885 Hz, 2220 Hz])!
+        // - WaterLife Moon (Bars 14..17): ominous Gothic Latin "OOH -> DIES / OHM" cathedral chant ([340 -> 475 Hz, 740 -> 885 Hz, 2220 Hz])!
         s.choir_attack_age = s.choir_attack_age + c.inv_sr
         let vowel_open: f32 = 1.0 - fast_exp_neg(s.choir_attack_age / (if s.blood_moon { 0.055 } else { 0.032 }))
         let f1_hz: f32 = if s.blood_moon { 340.0 + 135.0 * vowel_open } else { 380.0 + 410.0 * vowel_open }

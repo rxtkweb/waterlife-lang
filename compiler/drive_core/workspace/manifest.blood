@@ -8,7 +8,7 @@
 /// An `include` or `unloaded` pathspec that names no walked file is refused, and so is a path two
 /// plans claim; a batch `exclude` that names no walked file is a no-op.
 ///
-/// package.blood, workspace.blood, package.lock and .blood/local.blood are plain Blood values:
+/// package.blood, workspace.blood, package.lock and .blood/local.blood are plain WaterLife values:
 /// one `Package { .. }` in a file, read by `blood.parse_data_expr` with the compiler's own lexer and
 /// no item grammar. This module names the shapes such a value may hold, refuses a field it does
 /// not know (so a typo is never dropped), canonicalises the lock so it cannot merge-conflict, and
@@ -291,7 +291,7 @@ priv fn is_test_file_slash_path(path: str, scope: TestFileScope) -> bool {
 }
 
 /// Whether a module path holds tests (`*_tests`, `*_test`, `*_spec`, `tests`, and optionally
-/// `*_fixtures` under either Blood source extension, or anything under a `tests/` directory).
+/// `*_fixtures` under either WaterLife source extension, or anything under a `tests/` directory).
 /// Zero-alloc when `path` contains no backslash. Shared by inferred `.Test` batches, test
 /// selection, lint, cdylib export filtering, and driver queries.
 pub fn is_test_file_path(path: str, scope: TestFileScope = .TestsOnly) -> bool {
@@ -490,7 +490,7 @@ priv fn pkg_has_root_manifest(mut disk: Disk, path: str) -> bool needs { std.os.
 }
 
 /// Whether `path` holds a `workspace.blood` manifest entry rather than an absent path, a directory
-/// literally named `workspace.blood/`, or a Blood source file named `workspace.blood` (including
+/// literally named `workspace.blood/`, or a WaterLife source file named `workspace.blood` (including
 /// empty, comment-only, or syntactically incomplete source files). Symlinks, special files,
 /// lookup/read errors, oversized files, non-UTF-8 files, and valid or malformed `Workspace { ... }`
 /// manifests stay visible (return `true`) without following links or opening non-regular entries.
@@ -540,7 +540,7 @@ pub fn pkg_is_confined_workspace_manifest(mut disk: Disk, root: str, rel: str) -
 }
 
 /// Whether `child/workspace.blood` under `root` is a nested `Workspace { ... }` manifest
-/// boundary (rather than a Blood source file named `workspace.blood`).
+/// boundary (rather than a WaterLife source file named `workspace.blood`).
 priv fn pkg_is_nested_workspace(mut disk: Disk, root: str, child: str) -> bool needs { std.os.Libc } {
     pkg_is_regular_workspace_manifest(mut disk, join_root_rel(root, "$child/workspace.blood"))
 }
@@ -1232,7 +1232,7 @@ pub enum PkgRootBoundary {
 /// `package.blood` when an enclosing `workspace.blood` parses cleanly and excludes it), else the
 /// nearest holding `package.blood`, else None. `workspace.blood` is probed with
 /// [[pkg_has_workspace_manifest]] and `package.blood` with [[pkg_has_manifest_entry]], so
-/// directories literally named `workspace.blood/` or `package.blood/` and Blood source modules
+/// directories literally named `workspace.blood/` or `package.blood/` and WaterLife source modules
 /// named `workspace.blood` are skipped while symlink entries stay visible. On a system disk a
 /// relative
 /// `dir` climbs past the working directory (`..`, `../..`), so a verb run inside a member
@@ -1319,7 +1319,7 @@ pub fn pkg_nearest_git_root(mut disk: Disk, dir: str) -> Option<str> needs { std
 /// subdirectory, or nested repository/worktree never climbs past it into an unrelated parent
 /// directory's `package.blood`. Probes `package.blood` with [[pkg_has_manifest_entry]] and
 /// `workspace.blood` with [[pkg_has_workspace_manifest]], so a directory literally named
-/// `package.blood/` or `workspace.blood/` or a Blood source module named `workspace.blood` never
+/// `package.blood/` or `workspace.blood/` or a WaterLife source module named `workspace.blood` never
 /// stops the walk, and follows the host path flavor: POSIX keeps a literal `\` inside segment
 /// names and resolves a symlinked
 /// `..` physically, while Windows keeps UNC and `\\?\` verbatim roots intact.
@@ -1793,7 +1793,7 @@ priv fn pkg_file_of(root: str, dir: str) -> str {
 
 /// Whether a package walk is anchored at the checkout root (where root `workspace.blood` is
 /// always the checkout's own workspace manifest) or at a read-only fetched external dependency
-/// tree (where a root `workspace.blood` may be either a `Workspace { ... }` manifest or a Blood
+/// tree (where a root `workspace.blood` may be either a `Workspace { ... }` manifest or a WaterLife
 /// source module, matching virtual `.blood/pkgs/<hash>/workspace.blood`).
 @derive(Copy, Eq)
 priv enum PkgWalkRoot {
@@ -1816,7 +1816,7 @@ priv enum PkgListMode {
 /// directories. `rel`'s own components are `lstat`ed first, so a `src` that names a link is
 /// refused before it is listed. A symbolic link entry is refused wherever it stands (it points
 /// another tree's code or files into the load). A real directory is descended even when its name
-/// ends in a Blood source extension (including `package.blood/` or `workspace.blood/`), while a
+/// ends in a WaterLife source extension (including `package.blood/` or `workspace.blood/`), while a
 /// non-directory name ending in one is a module only when it is a regular file (a FIFO, socket or
 /// device would block the load or read something no module is), so a cloned checkout can neither
 /// escape nor wedge a load. Manifest data files ([[manifest_data_file]]: root `workspace.blood`
@@ -2064,7 +2064,7 @@ priv fn pkg_merge_virtual_paths(
     }
 }
 
-/// Whether raw entry bytes name a Blood source module (either accepted extension).
+/// Whether raw entry bytes name a WaterLife source module (either accepted extension).
 priv fn pkg_blood_name(raw: [u8]) -> bool {
     blood.host.ends_with_blood_source_ext(raw)
 }

@@ -1434,7 +1434,7 @@ test "appearance theme filter follows active polarity and segmented/slider contr
     let list_id = app_id.child("theme_col").child("themes").child("list")
     let text = ui.OutlineText {}
 
-    // Light mode defaults to the Light segment with Blood Light (index 1) immediately visible.
+    // Light mode defaults to the Light segment with WaterLife Light (index 1) immediately visible.
     let m = cht_model()
     m.is_dark = false
     m.theme = ui.terminal.Theme.light()

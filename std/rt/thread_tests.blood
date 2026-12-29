@@ -585,7 +585,7 @@ priv fn thread_test_check_linux_stack_min_child() -> u8 {
     if linux_sigaction_abi_load() != tag { return 3 }
     let .Some(key) = thread_linux_stack_min_key(tag) else { return 4 }
     let sys_raw = provide { ThreadSys } { ThreadSys.config(key) }
-    // musl reports PTHREAD_STACK_MIN = 2048, below Blood's 16 KiB floor; require only a positive
+    // musl reports PTHREAD_STACK_MIN = 2048, below WaterLife's 16 KiB floor; require only a positive
     // libc value here and enforce the architecture floor on the resolved stack size below.
     if sys_raw <= 0 { return 5 }
     let arch_min = if std.os.host_cpu() is .Aarch64 {

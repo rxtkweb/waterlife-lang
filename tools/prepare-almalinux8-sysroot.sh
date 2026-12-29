@@ -1,6 +1,6 @@
 #!/bin/sh
 # tools/prepare-almalinux8-sysroot.sh — make an isolated AlmaLinux 8 root filesystem for
-# linking Linux Blood release ELFs against glibc 2.28.
+# linking Linux WaterLife release ELFs against glibc 2.28.
 #
 #   tools/prepare-almalinux8-sysroot.sh [--arch x86_64|aarch64] <out-dir>
 #

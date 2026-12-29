@@ -31,7 +31,7 @@ priv fn hash_wipe_find_fn(ir: str, sym: str) -> Option<str> {
     .None
 }
 
-/// Returns whether `body` contains a non-cold call to the mangled Blood symbol prefix `sym`.
+/// Returns whether `body` contains a non-cold call to the mangled WaterLife symbol prefix `sym`.
 priv fn hash_wipe_calls(body: str, sym: str) -> bool {
     let quoted = "@\"blood$$"
     quoted.push(sym)

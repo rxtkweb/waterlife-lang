@@ -1,7 +1,7 @@
 /* Shared Darwin (macOS and iOS) Keychain C ABI for `pkg/ui/desktop` (`namespace ui.desktop`).
  *
  * Implemented in `darwin/keychain_darwin.m` using only `Foundation` and `Security`
- * (no AppKit or UIKit dependency). Blood validates keys and secrets before crossing FFI;
+ * (no AppKit or UIKit dependency). WaterLife validates keys and secrets before crossing FFI;
  * the Darwin implementation repeats all boundary, NUL, and UTF-8 checks as defense-in-depth.
  */
 #pragma once

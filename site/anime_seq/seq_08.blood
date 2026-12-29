@@ -76,7 +76,7 @@ pub fn kit_vels_at(bar: i32, step: i32) -> (f32, f32, f32, f32, f32, f32) {
         // Bar 13: Drums stay hushed in steps 0..7; steps 8..13 unleash the accelerating 16th->32nd avalanche in `arrange_step_in`!
         (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
     } else if bar == 14i32 {
-        // Bar 14 (Blood Moon Ignites!): Heavy industrial metal double-kick + crushing cavernous snare!
+        // Bar 14 (WaterLife Moon Ignites!): Heavy industrial metal double-kick + crushing cavernous snare!
         (
             pat_vel("X.x.X.xxX.x.X.xx", step),
             pat_vel("....X.......X...", step),

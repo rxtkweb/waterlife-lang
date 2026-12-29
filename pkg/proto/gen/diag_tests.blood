@@ -374,7 +374,7 @@ test "cross-package type shadowed by child namespace is rejected with E04" {
     assert rpc_grpc.diagnostics[1].message.contains("shadowed by 'app.common.Status'")
     assert rpc_grpc.diagnostics[0].span.line != rpc_grpc.diagnostics[1].span.line
 
-    // Blood does not walk parent namespaces, and multi-segment std.* paths are absolute (unlike stdlib.*).
+    // WaterLife does not walk parent namespaces, and multi-segment std.* paths are absolute (unlike stdlib.*).
     let parent_ok = build_schema([
         source_of("common.proto", common),
         source_of("a_common.proto", "syntax = \"proto3\";\npackage a.common;\nmessage Status { int64 id = 1; }\n"),

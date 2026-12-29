@@ -1,5 +1,5 @@
-/// The `--cdylib` embedding contract: a host process Blood does not own `dlopen`s the library and
-/// calls its `@export` entry points from threads Blood never spawned. Two runtime guarantees make
+/// The `--cdylib` embedding contract: a host process WaterLife does not own `dlopen`s the library and
+/// calls its `@export` entry points from threads WaterLife never spawned. Two runtime guarantees make
 /// that safe. Keeping the arena across calls, the trap firewall, and the five host C entry points
 /// belong to `RtMode.Library` alone (a program traps to `_exit(101)`), while the thread-exit hook
 /// itself is shared with every native runtime-owning image ([[thread_exit_hook]]) so C-started
@@ -29,7 +29,7 @@
 /// scopes and arena scratch — and the wrapper puts the saved boundary back and returns a zero
 /// sentinel after recording the trap's kind (`@__blood_trap_code`) and its 1 KiB message
 /// (`@__blood_export_err`). This is the one firewall on ELF, Mach-O and COFF, and it never unwinds a
-/// foreign frame: an entry C calls from inside another Blood call (a `@c_fn` callback, a nested
+/// foreign frame: an entry C calls from inside another WaterLife call (a `@c_fn` callback, a nested
 /// `@export`) is refused at its own wrapper and C carries on, rather than being jumped over. A
 /// wrapper that returns normally clears the record, so `blood_cdylib_last_trap()` answers whether
 /// the last call on this thread was refused, and an inner refusal C recovered from is gone once the
@@ -40,7 +40,7 @@
 /// `blood_cdylib_last_trap`. They are ordinary runtime definitions with default visibility (and
 /// `dllexport` on COFF) so a `dlsym`/`GetProcAddress` finds them beside the `@export`s. A
 /// build with `--rt-prefix <p>` publishes them as `<p>_thread_enter` ... `<p>_cdylib_last_trap`
-/// instead (the link aliases them and keeps the `blood_` spellings local), so two Blood libraries
+/// instead (the link aliases them and keeps the `blood_` spellings local), so two WaterLife libraries
 /// in one process each keep their own surface (`blood.drive_core.cdylib_host_hooks_for`).
 namespace compiler;
 
@@ -62,7 +62,7 @@ priv fn thread_exit_attach(target: LlvmTarget) -> bool {
 }
 
 /// Native images that own a runtime unit emit the thread-exit hook so threads started outside
-/// Blood (a `--cdylib` host or C calling a `@c_fn` in a program) free their arena and flush their
+/// WaterLife (a `--cdylib` host or C calling a `@c_fn` in a program) free their arena and flush their
 /// buffer cache on exit. `RtMode.Shared` borrows its host's runtime, and Wasm has no host
 /// thread-exit destructor.
 pub fn thread_exit_hook(mode: RtMode, target: LlvmTarget) -> bool {
@@ -162,7 +162,7 @@ priv fn buf_flush_call_ir(buf_flush: Option<UnitSym>) -> str {
 /// its TLS, so this runs `@__blood_arena_foreign_exit` and then `buf_flush` (when linked) to drain
 /// `%BufCacheExt`, free lists and owned slabs. Darwin clears the registration mark afterward so
 /// `buf_flush` cannot re-register `_tlv_atexit`, while a later exit hook that calls back into
-/// Blood registers again.
+/// WaterLife registers again.
 pub fn write_thread_arena_dtor(
     mut out: str, link: str, target: LlvmTarget, buf_flush: Option<UnitSym>,
 ) {

@@ -1,4 +1,4 @@
-/// Blood's AST, written in Blood: `Type` and its parts, and `Expr`, `ExprKind`, `Pattern` and
+/// WaterLife's AST, written in WaterLife: `Type` and its parts, and `Expr`, `ExprKind`, `Pattern` and
 /// theirs. A type in `syntax.hand` names a leaf written by hand; its body here is empty.
 ///
 /// Variants are listed in canonical tag order and fields in wire order: a variant's tag is its
@@ -518,7 +518,7 @@ pub enum ListItem {
     /// Unreachable from source; kept to match the positional Reflect ABI and `std.meta.ListItem`
     /// until the variant is removed from the AST and codec.
     Keyed { key: Expr, value: Expr }
-    /// Blood's alone: an enum on a recursive cycle needs a base variant of its own.
+    /// WaterLife's alone: an enum on a recursive cycle needs a base variant of its own.
     @syntax.Canon(skip: true)
     Base
 }
@@ -571,7 +571,7 @@ pub enum ForSource {
         access: syntax.hand.Access
         seq: Expr
     }
-    /// Blood's alone: an enum on a recursive cycle needs a base variant of its own.
+    /// WaterLife's alone: an enum on a recursive cycle needs a base variant of its own.
     @syntax.Canon(skip: true)
     Base
 }
@@ -606,7 +606,7 @@ pub struct Closure {
 }
 
 /// Hand-written in Rust (`ast.rs`, `from.rs`, `quote.rs`); named here so the types above check
-/// as Blood.
+/// as WaterLife.
 @derive(Copy)
 pub struct syntax.hand.ScalarType {}
 @derive(Copy)

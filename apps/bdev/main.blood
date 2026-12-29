@@ -1,4 +1,4 @@
-/// `bdev`: pure-Blood developer utility replacing ad-hoc PowerShell/bash scripts for building,
+/// `bdev`: pure WaterLife developer utility replacing ad-hoc PowerShell/bash scripts for building,
 /// verifying, 3-stage reproducibility-checking (`B0 -> B1 -> B2 -> B3`), and Strobe/ABBA
 /// benchmarking on Windows, macOS, and Linux. Zero `unsafe`, zero `.copy()`, zero C files.
 namespace bdev;
@@ -65,7 +65,7 @@ pub enum StrobeMode {
     StrobeDelegated,
 }
 
-/// Developer utility for building, verifying, benchmarking, checking, and releasing Blood.
+/// Developer utility for building, verifying, benchmarking, checking, and releasing WaterLife.
 @derive(cli.Command)
 pub enum Cmd {
     /// Run 3-stage self-hosting fixed-point verification (`B0 -> B1 -> B2 -> B3`, gating on `B2 == B3`).
@@ -174,13 +174,13 @@ pub enum Cmd {
         @cli.Command(positional: true, help: "Manifest to validate (default: <repo>/bench/manifest.json)", value_name: "MANIFEST")
         manifest: Option<str>,
     },
-    /// Run benchmark suites over `bench/manifest.json` (`bench/run` in Blood); flags are parsed raw.
+    /// Run benchmark suites over `bench/manifest.json` (`bench/run` in WaterLife); flags are parsed raw.
     @cli.Command(help: "Run bench/manifest.json suites, list, validate, lock or check rivals, or compare reports (see bench-run --help)")
     BenchRun {
         @cli.Command(positional: true, help: "bench/run arguments", value_name: "ARG")
         args: Vec<str>,
     },
-    /// Run Blood CLI tools against system rivals (using the built-in runner); flags are parsed raw.
+    /// Run WaterLife CLI tools against system rivals (using the built-in runner); flags are parsed raw.
     @cli.Command(help: "Benchmark Blood CLI tools against system rivals (see bench-cli-suite --help)")
     BenchCliSuite {
         @cli.Command(positional: true, help: "bench-cli-suite arguments", value_name: "ARG")
@@ -226,7 +226,7 @@ pub enum Cmd {
         @cli.Command(help: "Stage (or with --check, verify) topics.tsv and expanded cards in DIR", value_name: "DIR")
         out: Option<str>,
     },
-    /// Regenerate or check the first-party package catalog Markdown and embedded Blood table.
+    /// Regenerate or check the first-party package catalog Markdown and embedded WaterLife table.
     @cli.Command(help: "Generate or check skills/blood/references/packages.md and compiler/drive/packages/catalog_data.blood")
     GenPackages {
         @cli.Command(help: "Repository root (default: .)", value_name: "DIR")

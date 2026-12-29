@@ -574,7 +574,7 @@ priv fn pop(mut a: X64Asm, r: Reg64) {
 /// `ret`.
 priv fn ret(mut a: X64Asm) { a.bytes.push(0xC3) }
 
-/// `ud2`: the instruction Blood's `trap` lowers to.
+/// `ud2`: the instruction WaterLife's `trap` lowers to.
 priv fn ud2(mut a: X64Asm) {
     a.bytes.push(0x0F)
     a.bytes.push(0x0B)

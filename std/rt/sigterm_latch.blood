@@ -12,9 +12,9 @@ priv const RUN_SIG_EXT_BIT: u32 = 1
 priv const RUN_SIG_BATCH_BIT: u32 = 2
 priv const RUN_SIG_ALL: u32 = RUN_SIG_EXT_BIT | RUN_SIG_BATCH_BIT
 
-/// Async-signal-safe `SIGTERM` handler. Calls zero shared Blood helpers (only `@intrinsic`s
+/// Async-signal-safe `SIGTERM` handler. Calls zero shared WaterLife helpers (only `@intrinsic`s
 /// `rt_root_addr` and `atomic_store_at`) so it cannot inherit a `@budget(max_steps)` cone or touch
-/// Blood TLS, arenas, `errno`, or trap paths.
+/// WaterLife TLS, arenas, `errno`, or trap paths.
 @target(os: "linux", os: "macos")
 @c_fn("blood_run_on_signal", signal_safe: true)
 @overflow(wrap)

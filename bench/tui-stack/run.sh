@@ -1,5 +1,5 @@
 #!/bin/sh
-# bench/tui-stack/run.sh — standalone release-tracking benchmark runner for the Blood TUI stack
+# bench/tui-stack/run.sh — standalone release-tracking benchmark runner for the WaterLife TUI stack
 # (`bfzf`). POSIX sh + awk + jq + perl (zero Python, zero eval).
 #
 # Appends one compact `blood.app-bench/1` JSONL row per app to `--out`

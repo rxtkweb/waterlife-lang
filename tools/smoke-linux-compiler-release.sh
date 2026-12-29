@@ -1,5 +1,5 @@
 #!/bin/sh
-# tools/smoke-linux-compiler-release.sh — extract a Linux Blood compiler release archive on the
+# tools/smoke-linux-compiler-release.sh — extract a Linux WaterLife compiler release archive on the
 # current host or container and run the packaged blood from the archive root.
 #
 #   tools/smoke-linux-compiler-release.sh [--compile-run] <archive> [expected-version]

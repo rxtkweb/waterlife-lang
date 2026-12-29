@@ -1024,7 +1024,7 @@ priv fn cap_env_force_truecolor() -> bool needs { std.sys.Env } {
 
 /// Terminal capabilities read from the shell environment (`NO_COLOR` non-empty selects
 /// `std.sys.ColorDepth.Mono`). Under SSH/mosh (`remote = true`), inherited local terminal identity is
-/// isolated while preserving explicit Blood user overrides (`BLOOD_TERM_GLYPHS`, `BLOOD_TERM_*`,
+/// isolated while preserving explicit WaterLife user overrides (`BLOOD_TERM_GLYPHS`, `BLOOD_TERM_*`,
 /// `OPENTUI_FORCE_*`, `FORCE_HYPERLINK`). Use `caps_from_remote_env()` for strict OpenTUI
 /// `forwardEnvKeys` isolation (which also drops `BLOOD_TERM_GLYPHS` and `ZELLIJ*`).
 pub fn caps_from_env() -> Caps needs { std.sys.Env } {

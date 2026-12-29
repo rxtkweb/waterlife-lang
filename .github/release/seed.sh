@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# seed.sh <platform>: fetches the Blood seed pinned in .github/release/seed.json for <platform>,
+# seed.sh <platform>: fetches the WaterLife seed pinned in .github/release/seed.json for <platform>,
 # checks its SHA-256 and puts `blood` on PATH. Build jobs only, plus contributors bootstrapping
 # from source.
 #

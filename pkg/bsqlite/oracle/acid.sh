@@ -1,6 +1,6 @@
 #!/bin/sh
 # Linux and Apple Darwin interop and crash oracle. Drives the pinned sqlite3
-# executable and bsqlite CLI via the pure-Blood runner in acid/.
+# executable and bsqlite CLI via the pure WaterLife runner in acid/.
 #
 # Usage:
 #   sh pkg/bsqlite/oracle/acid.sh BSQLITE SQLITE3

@@ -1,7 +1,7 @@
 /// EARLY PRE-ALPHA and UNAUDITED. Do not use in production.
 /// APIs will change.
 ///
-/// Opt-in, unaudited pure-Blood TLS 1.3 `Tls` layers (`Unaudited`, `UnauditedFromStore`) and
+/// Opt-in, unaudited pure WaterLife TLS 1.3 `Tls` layers (`Unaudited`, `UnauditedFromStore`) and
 /// shared store (`UnauditedStore`) backed by `TlsHandshake` and `Session`.
 /// Tests: service_tests.blood.
 namespace tls
@@ -582,7 +582,7 @@ priv fn unaudited_close(store: UnauditedStore, move c: Conn) {
 
 /// EARLY PRE-ALPHA and UNAUDITED. Do not use in production.
 ///
-/// Unaudited pure-Blood TLS 1.3 `Tls` layer borrowing an existing `UnauditedStore`.
+/// Unaudited pure WaterLife TLS 1.3 `Tls` layer borrowing an existing `UnauditedStore`.
 ///
 /// Holds a shared reference to `store` for the duration of the `provide` scope without creating a
 /// new `Conn.Issuer` and without draining `store` when `provide` exits; only the last
@@ -634,7 +634,7 @@ pub layer UnauditedFromStore(store: UnauditedStore): Tls {
     fn close(move c: Conn) { unaudited_close(held, move c) }
 }
 
-/// Unaudited pure-Blood TLS 1.3 `Tls` layer. Do not use in production.
+/// Unaudited pure WaterLife TLS 1.3 `Tls` layer. Do not use in production.
 ///
 /// Opt-in backend for development, tests, and `wasm32`, requiring no host capabilities. Each
 /// `provide { tls.Unaudited }` scope creates an isolated `UnauditedStore` (a mutex-guarded

@@ -20,7 +20,7 @@ pub fn link_optional_lib_name(entry: str) -> Option<str> {
 
 /// `SHF_COMPRESSED`: a section whose payload is a compressed-section header, never a name table.
 priv const ELF_SHF_COMPRESSED: u64 = 0x800u64
-/// NUL-terminated name of Blood's asm-free ELF dependent-library section (emitted with C data
+/// NUL-terminated name of WaterLife's asm-free ELF dependent-library section (emitted with C data
 /// attributes so external packages compiled with `-fno-gnu-inline-asm` can declare optional libs).
 priv const BLOOD_DEPLIBS_SECTION_CSTR: str = ".blood.deplibs\0"
 

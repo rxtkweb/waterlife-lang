@@ -1,5 +1,5 @@
 #!/bin/sh
-# tools/build-macos-tarball.sh — cut the macOS arm64 release tarball for one Blood app in one command.
+# tools/build-macos-tarball.sh — cut the macOS arm64 release tarball for one WaterLife app in one command.
 #
 #   tools/build-macos-tarball.sh [--channel <channel>] [--app <dir>] <tool> <version> <blood-bin> <out-dir>
 #

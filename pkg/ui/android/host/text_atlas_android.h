@@ -3,7 +3,7 @@
 //
 // Shapes single-line `TextRun` entries into normalized textured quads backed by an R8 mask
 // and a lazy RGBA8 atlas (1 px outer zero-alpha border and 1 px gutter between packed
-// runs, safe for `CLAMP_TO_EDGE` linear filtering). Blood wraps and ellipsizes before submission.
+// runs, safe for `CLAMP_TO_EDGE` linear filtering). WaterLife wraps and ellipsizes before submission.
 //
 // Threading and lifetime contract:
 // - Instances are NOT internally synchronized; callers must serialize all access on the

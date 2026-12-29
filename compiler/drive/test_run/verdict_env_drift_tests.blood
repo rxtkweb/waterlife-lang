@@ -326,7 +326,7 @@ priv fn verdict_env_scan_tokens(rel: str, tokens: [blood.LexToken], outer_fn: st
 priv fn verdict_env_scan_source(rel: str, text: str, mut report: VerdictEnvScanReport) {
     report.files += 1
     // Only `\x` and `\u` escapes in `string_escape_bytes` can encode ASCII identifier bytes such
-    // as `B`/`L`/`O`/`D`/`_` (Blood has no line-continuation escapes), so include them too.
+    // as `B`/`L`/`O`/`D`/`_` (WaterLife has no line-continuation escapes), so include them too.
     if !text.contains("BLOOD_")
         && !text.contains("env_knob")
         && !text.contains("build_in_process_for")

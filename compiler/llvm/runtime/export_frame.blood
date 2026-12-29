@@ -361,7 +361,7 @@ priv fn write_ctx_restore_unwind(mut out: str, link: str, rt_mode: RtMode, targe
 /// On 64-bit native targets it dispatches to `@blood_rt_scope_unwind`: `std/rt_sync.blood`'s
 /// `@lang("scope_unwind")` strong definition overrides this weak single-threaded fallback whenever
 /// `std.tasks` is linked, keeping binaries without `std.tasks` small while multi-threaded ones
-/// drain deques/injectors/blocking queues and quiesce all workers in typechecked Blood code.
+/// drain deques/injectors/blocking queues and quiesce all workers in typechecked WaterLife code.
 /// The 64-bit wrapper (and the inline fallback's cleanup call) suspends `@__blood_steps_left`,
 /// `@__blood_heap_deadline`, and `@__blood_copy_deadline` to `-1` across teardown and restores
 /// their prior values on return (matching `@__blood_stack_cap_unwind`), so an exhausted budget

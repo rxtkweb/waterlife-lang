@@ -1,7 +1,7 @@
 /// EARLY PRE-ALPHA and UNAUDITED. Do not use in production.
 /// APIs will change.
 ///
-/// Opt-in, stateless, unaudited pure-Blood `crypto.Crypto` layer delegating to `std.crypto`.
+/// Opt-in, stateless, unaudited pure WaterLife `crypto.Crypto` layer delegating to `std.crypto`.
 namespace crypto
 
 @inline
@@ -47,7 +47,7 @@ priv fn to_std_argon2_params(params: crypto.argon2.Params) -> std.crypto.Argon2P
     }
 }
 
-/// Unaudited pure-Blood `Crypto` layer backed by `std.crypto`.
+/// Unaudited pure WaterLife `Crypto` layer backed by `std.crypto`.
 ///
 /// **Not for production.** Stateless and capability-free (`needs {}`); callers must opt in
 /// explicitly with `provide { crypto.Unaudited }`.

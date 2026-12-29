@@ -1,12 +1,12 @@
 /// EARLY PRE-ALPHA and UNAUDITED bindings. Do not treat as audited or FIPS-validated.
-/// APIs will change. Upstream OpenSSL `libcrypto` is maintained separately; these Blood bindings
+/// APIs will change. Upstream OpenSSL `libcrypto` is maintained separately; these WaterLife bindings
 /// and `crypto_shim.c` are unaudited.
 ///
 /// `crypto.openssl`: Linux-only OpenSSL 3.0+ backend for `crypto.Crypto`
 /// (`namespace crypto.openssl`), providing `crypto.openssl.Sys` and `crypto.openssl.Live`.
 ///
 /// Trust boundary: `ffi` compiles `crypto_shim.c` and links native `libcrypto`, which executes as
-/// trusted native code with host process privileges; Blood does not sandbox foreign C code.
+/// trusted native code with host process privileges; WaterLife does not sandbox foreign C code.
 /// Declares `caps: []` (all 10 `crypto.Crypto` operations are deterministic), uses zero
 /// `std.Unsafe`, and restricts `ffi.symbols` to the exact 9 `blood_crypto_*` entry points.
 /// Downstream packages must opt in with `Dep { name: "crypto.openssl", allow_ffi: true }` (or a

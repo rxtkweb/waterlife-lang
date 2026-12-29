@@ -234,7 +234,7 @@ pub struct SeqState {
     pub piano_lp_l: f32,
     pub piano_lp_r: f32,
 
-    // Pure-Blood Rainy Spotlight Multi-Formant Vocoder & Stereo Cloud-Rain Ambience (Bars 12..13)
+    // Pure WaterLife Rainy Spotlight Multi-Formant Vocoder & Stereo Cloud-Rain Ambience (Bars 12..13)
     pub voc: VocoderState,
     pub rain: CloudRainState,
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build blood-lang.org (pure Blood via anomalyco/blood-web, zero Node/npm/Bun).
+# Build blood-lang.org (pure WaterLife via anomalyco/blood-web, zero Node/npm/Bun).
 # Outputs dist/assets/ and dist/worker/ for site/thermite.js.
 set -eu
 

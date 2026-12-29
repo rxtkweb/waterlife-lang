@@ -1,6 +1,6 @@
 /// Recursive delegating `provide` cycle detection over service-evidence flow in `Phase.Access`.
 ///
-/// Blood specializes every function and layer with evidence-bearing `needs` on its concrete
+/// WaterLife specializes every function and layer with evidence-bearing `needs` on its concrete
 /// `Evidence` tree without collapsing `Evidence.Impl`. A directed graph over `(member, op, need)`
 /// gives pass-through `Evidence.Bound` arguments weight 0 and `Evidence.Impl` arguments wrapping a
 /// caller-supplied `Evidence.Bound` weight 1; any cycle containing a weight-1 edge grows evidence

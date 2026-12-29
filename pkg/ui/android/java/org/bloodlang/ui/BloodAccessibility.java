@@ -22,7 +22,7 @@ import java.util.LinkedHashMap;
 
 import static android.view.accessibility.AccessibilityNodeInfo.*;
 
-/** Virtual descendants in Blood's reading order. Android ids survive re-layout. */
+/** Virtual descendants in WaterLife's reading order. Android ids survive re-layout. */
 final class BloodAccessibility extends AccessibilityNodeProvider {
     private static final String[] CLASSES = {
         "ViewGroup", "GridView", "ScrollView", "ListView", "TextView", "TextView",
@@ -124,7 +124,7 @@ final class BloodAccessibility extends AccessibilityNodeProvider {
         int depth = data.getInt();
         LinkedHashMap<Long, Integer> previous = new LinkedHashMap<>();
         for (Node n : nodes.values()) previous.put(n.key, n.id);
-        // The opener is absent from the sheet, so keep its Blood key.
+        // The opener is absent from the sheet, so keep its WaterLife key.
         Node opener = nodes.get(focused);
         long openerKey = opener != null ? opener.key : (previous.containsKey(lastClickKey) ? lastClickKey : 0L);
         if (openers.size() < depth) {

@@ -34,7 +34,7 @@ function toBasisU64(basis, fallback) {
   throw RangeError(`Invalid edit basis (${basis})`)
 }
 
-// The control names, ordering, values and clipped positions all come from Blood.
+// The control names, ordering, values and clipped positions all come from WaterLife.
 // Every plane buffer grows lazily on demand via `blood_alloc` / `blood_free` so no
 // fixed item cap exists and unused planes allocate nothing.
 export async function openWindow(bytes, width, height, reduced) {

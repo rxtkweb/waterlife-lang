@@ -292,7 +292,7 @@ priv fn lp_plan_output_companions(
 /// Because `LinkPlan` carries no `ld_flags`, Windows `<stem>.pdb` is inspected as
 /// [[blood.drive_core.WinPdbMode.Managed]] so an unexpected sibling `.pdb` fails closed when
 /// `!keep_syms`; staged links with explicit `/PDB:` flags go through [[link_package_with_proof]].
-/// Blood manages no PDB for other COFF targets, so a `.pdb` beside their image is ignored.
+/// WaterLife manages no PDB for other COFF targets, so a `.pdb` beside their image is ignored.
 pub fn capture_output_receipt(
     plan: blood.drive_core.LinkPlan,
     header_path: Option<str>,

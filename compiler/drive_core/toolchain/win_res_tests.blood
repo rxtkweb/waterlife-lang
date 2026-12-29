@@ -1,4 +1,4 @@
-/// Unit tests for the pure-Blood 32-bit Windows `.res` binary emitter (`win_res.blood`):
+/// Unit tests for the pure WaterLife 32-bit Windows `.res` binary emitter (`win_res.blood`):
 /// exact `.res` header/entry framing, `VS_VERSION_INFO` node alignment & UTF-16LE decoding,
 /// EXE vs DLL rules, GUI `PerMonitorV2` detection, `/MANIFEST`/`.res` opt-out, and determinism.
 namespace blood.drive_core;

@@ -1,5 +1,5 @@
 /// Hemo-chan rig part A: constants, HemoRig state, deterministic math/PRNG, lifecycle,
-/// confetti particle pool and flat Float32 draw-command emitters (pure Blood, no FFI).
+/// confetti particle pool and flat Float32 draw-command emitters (pure WaterLife, no FFI).
 namespace bl_req
 
 // ================================================================== Capacities & Constants

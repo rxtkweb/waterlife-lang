@@ -1,4 +1,4 @@
-/// Staging, building, verifying, and smoke-testing the pure-Blood BINSEC ELF harness.
+/// Staging, building, verifying, and smoke-testing the pure WaterLife BINSEC ELF harness.
 namespace blood_binsec;
 
 pub struct BuildConfig {

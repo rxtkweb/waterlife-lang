@@ -600,7 +600,7 @@ test "SwapPlaces charges aggregate temporaries against cumulative and wasm32 sta
     // 0: (), 1: u8, 2: u64, 3: [u8; 16777216] (exact 16 MiB), 4: [u8; 16777217] (16 MiB + 1),
     // 5: [u8; 9000000], 6: [u8; 1048576] (1 MiB), 7: [u8; 600000],
     // 8: @repr(transparent) Handle { priv raw: u64 },
-    // 9: [Handle; 200000] (800,000 B compact vs 1,600,000 B Blood),
+    // 9: [Handle; 200000] (800,000 B compact vs 1,600,000 B WaterLife),
     // 10: [Handle; 262144] (1,048,576 B compact),
     // 11: @repr(C) CompactOk { arr: [Handle; 200000] },
     // 12: @repr(C) CompactOver { arr: [Handle; 262144] },

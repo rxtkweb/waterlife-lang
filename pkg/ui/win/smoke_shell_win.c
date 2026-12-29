@@ -1,4 +1,4 @@
-// Live empirical judge for Blood's Windows native shell (pkg/ui/win/shell_win.c + uia_win.c):
+// Live empirical judge for WaterLife's Windows native shell (pkg/ui/win/shell_win.c + uia_win.c):
 // Exercises all 43 blood_ui_* exports, offscreen D3D12 present & readback, DirectWrite text
 // measurement, IMM32 cursor, C23 UI Automation COM provider (QueryInterface / GetPropertyValue /
 // Navigate / ElementProviderFromPoint / GetFocus / IInvokeProvider::Invoke / SetFocus),

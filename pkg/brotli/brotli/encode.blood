@@ -1,4 +1,4 @@
-/// Pure-Blood RFC 7932 encoder: LSB-first stream framing, uncompressed meta-blocks,
+/// Pure WaterLife RFC 7932 encoder: LSB-first stream framing, uncompressed meta-blocks,
 /// greedy hash-chain LZ77 commands, and canonical simple/complex prefix codes.
 namespace brotli
 

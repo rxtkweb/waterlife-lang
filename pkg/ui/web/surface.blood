@@ -505,7 +505,7 @@ priv fn settle_step_event<Msg>(
     }
 
     // Clear pointer_focus on the zero-key modality sentinel (`EV_KEY` with `a == 0, b == 0`),
-    // which `HostEvent.input` returns `.None` for so native browser Tab/nav switches Blood back
+    // which `HostEvent.input` returns `.None` for so native browser Tab/nav switches WaterLife back
     // to keyboard modality without routing a key, clearing focus, or waking animations.
     if kind == ui.engine.EV_KEY && snap.ev.a == 0 && snap.ev.b == 0 && s.win.eph.pointer_focus {
         s.win.eph.pointer_focus = false

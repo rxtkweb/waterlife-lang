@@ -1,10 +1,10 @@
 /**
- * Tree-sitter grammar for the Blood language.
+ * Tree-sitter grammar for the WaterLife language.
  *
  * Mirrors the compiler's canonical syntax (compiler/syntax/parse_token_kinds.blood
  * and compiler/syntax/parse_*.blood).
  *
- * Blood treats newlines as statement separators; whitespace (including newlines)
+ * WaterLife treats newlines as statement separators; whitespace (including newlines)
  * stays in `extras`, while `src/scanner.c` enforces the compiler's line-break
  * guards for postfix `[`, `(`, closure-header `{`, and `.Variant`/`.{`
  * (matching `parse/expr.blood`). Other line-leading `-`, `|`, and `{` remain lenient.

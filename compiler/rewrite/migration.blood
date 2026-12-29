@@ -330,7 +330,7 @@ priv fn parse_optional_origin(
     }
 }
 
-/// Validate a dotted Blood symbol path (no whitespace, comments, or tuple indices) and return its
+/// Validate a dotted WaterLife symbol path (no whitespace, comments, or tuple indices) and return its
 /// canonical store spelling with any `r#` raw-identifier prefixes stripped.
 priv fn validate_symbol_path(raw: str, field: str, at: blood.TextSpan) -> str fails { Error } {
     if raw.len() == 0 {

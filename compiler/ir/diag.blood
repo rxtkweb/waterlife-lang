@@ -55,7 +55,7 @@ pub enum ServiceRefusal {
     ScopeBlock { token: str },
     /// a program root (`main`) called
     ProgramRoot { name: str },
-    /// a `@c_fn` or `@export` function called from Blood where that isn't allowed
+    /// a `@c_fn` or `@export` function called from WaterLife where that isn't allowed
     ExportRoot,
     /// `provide { ... }` written inside a `const`
     ConstProvide,
@@ -702,7 +702,7 @@ pub fn worker_violation_fix(name: str, extra: str) -> str {
     else { "" }
 }
 
-/// What to write instead of a `dyn Trait` trait object, which Blood does not have yet: resolve
+/// What to write instead of a `dyn Trait` trait object, which WaterLife does not have yet: resolve
 /// prints it after the refused `dyn Name`, and `unsupported_fix` after a `trait_object` gap.
 pub const TRAIT_OBJECT_FIX: str = "Blood has no trait objects yet: use a closed `enum` with one variant per case, a generic parameter `<T: Trait>` (monomorphized, no vtable), or a `service` with one `layer` per implementation"
 

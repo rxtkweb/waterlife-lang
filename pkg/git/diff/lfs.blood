@@ -1,4 +1,4 @@
-/// Pure-Blood Git LFS v1 pointer matching and `.gitattributes` `filter=lfs` lookup for
+/// Pure WaterLife Git LFS v1 pointer matching and `.gitattributes` `filter=lfs` lookup for
 /// index-to-worktree comparisons (`needs { std.sys.Fs }`, zero FFI, zero shell-outs).
 namespace git.diff
 

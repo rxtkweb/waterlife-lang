@@ -349,7 +349,7 @@ pub fn render_dead(rep: DeadReport, fmt: blood.diag.RenderFormat) -> blood.diag.
     }
 }
 
-/// One expanded `@derive`-generated impl formatted as Blood source.
+/// One expanded `@derive`-generated impl formatted as WaterLife source.
 @derive(std.Json)
 pub struct ExpandedImplItem {
     name: str
@@ -388,7 +388,7 @@ priv fn expanded_def_has_error(rep: ExpandedDefReport) -> bool {
     } else { false }
 }
 
-/// Render an `ExpandedDefReport` in human Blood source or structured JSON (ready for `blood show --expanded`).
+/// Render an `ExpandedDefReport` in human WaterLife source or structured JSON (ready for `blood show --expanded`).
 pub fn render_expanded_def(rep: ExpandedDefReport, fmt: blood.diag.RenderFormat) -> blood.diag.Rendered {
     let code: u8 = if expanded_def_has_error(rep) { 1 } else { 0 }
     match fmt {

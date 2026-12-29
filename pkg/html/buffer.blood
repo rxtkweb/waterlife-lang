@@ -147,7 +147,7 @@ priv struct Buffer.Scope {
 ///
 /// Scoped `mut` callbacks lazily mint a nonzero `u64` ID via [[std.sync.next_unique_id]] (unique
 /// until 64-bit wraparound; `Buffer.new` and hole-free templates leave it `0`) to detect replacing
-/// a callback's `mut` builder with a distinct builder. Because `std.Clone` is structural in Blood
+/// a callback's `mut` builder with a distinct builder. Because `std.Clone` is structural in WaterLife
 /// 0.0.22, cloning a builder duplicates its ID; this guards against swapping in a distinct builder,
 /// not adversarial cloning (callbacks are trusted code with [[Buffer.raw_trusted]] in scope).
 pub struct Buffer {

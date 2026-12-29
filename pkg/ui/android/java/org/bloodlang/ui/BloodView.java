@@ -40,7 +40,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
-/** Load the application's Blood library before constructing this view. */
+/** Load the application's WaterLife library before constructing this view. */
 public final class BloodView extends FrameLayout implements SurfaceHolder.Callback, DisplayManager.DisplayListener {
     private static native long open(Context context, byte[] state, boolean encoded, boolean translucent);
     private static native android.graphics.Typeface typeface(long token, int face);
@@ -1116,7 +1116,7 @@ public final class BloodView extends FrameLayout implements SurfaceHolder.Callba
         requestFrame();
     }
 
-    // Tab changes Blood's focus on the render thread. Hold subsequent keys until
+    // Tab changes WaterLife's focus on the render thread. Hold subsequent keys until
     // a frame that includes the Tab installs the new Editable on this thread.
     private final ArrayDeque<KeyEvent> pendingKeys = new ArrayDeque<>();
     private boolean changingFocus;
@@ -2573,7 +2573,7 @@ public final class BloodView extends FrameLayout implements SurfaceHolder.Callba
     }
 
     // Keep the samples for VelocityTracker, but deliver a single displacement
-    // to Blood per refresh. A terminal event must never pass a pending move.
+    // to WaterLife per refresh. A terminal event must never pass a pending move.
     private MotionEvent latestMove;
 
     private void flushMove() {

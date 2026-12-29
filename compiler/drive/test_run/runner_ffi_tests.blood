@@ -163,7 +163,7 @@ test "native host cache triggers C-only auto-prune, rejects fast-receipt opt-out
         blood.drive_core.host_setenv("CLANG_NO_DEFAULT_CONFIG", "1")
         bp_unsetenv("BLOOD_VERIFY")
 
-        // Warm Blood shards + 1st C object, drop .prune.lock, then edit only .c -> auto-prune runs.
+        // Warm WaterLife shards + 1st C object, drop .prune.lock, then edit only .c -> auto-prune runs.
         let rel = TestRequest { engine: .Release }
         assert ffi_run(mut disk, "$dir/db", repo, rel)?.ok
         assert ffi_c_objects(hc).len() == 1 && ffi_c_objects("$dir/db/k2-objects").len() == 0

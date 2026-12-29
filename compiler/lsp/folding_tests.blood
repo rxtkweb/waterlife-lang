@@ -204,7 +204,7 @@ test "lsp folding: groups consecutive line comments and treats /* */ as code" {
     assert got[2] == lsp_fold_range(10, 11)
     assert got[3] == lsp_fold_comment(15, 16)
 
-    // Blood has no `/* ... */` block comments: `/*` emits no comment fold, does not hide
+    // WaterLife has no `/* ... */` block comments: `/*` emits no comment fold, does not hide
     // braces, and breaks a consecutive `//` comment run like any other non-comment token.
     assert compute_folding_ranges("/*\nline\n*/\n").len() == 0u64
     assert compute_folding_ranges("/*/\n{\n*/\n").len() == 0u64
@@ -375,7 +375,7 @@ test "lsp folding: interpolation boundaries isolate delimiters and escapes" {
     assert esc_bs_brace[0] == lsp_fold_range(0, 3)
     assert esc_bs_brace[1] == lsp_fold_range(1, 2)
 
-    // Blood's `$$` escape stays literal; `$$${` emits a literal `$` then starts interpolation.
+    // WaterLife's `$$` escape stays literal; `$$${` emits a literal `$` then starts interpolation.
     let dd_no_interp: Vec<FoldingRange> = compute_folding_ranges("(\n\"$$$${{\n1\n}}\"\n)")
     assert dd_no_interp.len() == 1u64
     assert dd_no_interp[0] == lsp_fold_range(0, 3)

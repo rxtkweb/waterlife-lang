@@ -1,11 +1,11 @@
-/* A C program that calls the Blood library in words.blood. */
+/* A C program that calls the WaterLife library in words.blood. */
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "words.h"
 
-/* A Blood slice is a pointer and a length. */
+/* A WaterLife slice is a pointer and a length. */
 #define TEXT(s) (const uint8_t *)(s), strlen(s)
 
 static void fail(const char *why) {
@@ -18,7 +18,7 @@ static void check_trap(void) {
     if (blood_last_trap_code() != 0) fail(blood_last_trap_msg());
 }
 
-/* Blood calls this for each word. `context` is what `main` passed to `words_each`. */
+/* WaterLife calls this for each word. `context` is what `main` passed to `words_each`. */
 static void add_length(void *context, const uint8_t *word, size_t len) {
     (void)word;
     *(size_t *)context += len;

@@ -2936,7 +2936,7 @@ test "B7: MakeStackFn by-value >23B heap str capture runs with 0 UAF and 0 leaks
         let refused_move = try { let _ = emit_fn_unit(bad_inp)?; false } catch { BodyGap { .. } => true, Malformed { .. } => false }
         assert refused_move
 
-        // Emit all 4 Blood units and compile + execute live under clang-23 -O3 with 0xDD poison-on-free!
+        // Emit all 4 WaterLife units and compile + execute live under clang-23 -O3 with 0xDD poison-on-free!
         let u_cl0 = fixture_unit_input(wire.clone(), 0, StepCount.Off, false)?
         let u_cl1 = fixture_unit_input(wire.clone(), 1, StepCount.Off, false)?
         let u_c4 = fixture_with_runtime(fixture_unit_input(wire.clone(), 4, StepCount.Off, false)?, m.clone(), ["std.rt.str_clone_val", "std.rt.str_free_val"])?

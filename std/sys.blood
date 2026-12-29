@@ -303,7 +303,7 @@ pub struct std.sys.Command {
     cwd: str,
     /// `.None` inherits this process's environment. POSIX copies it byte for byte and leaves out
     /// `BLOOD_PROFILE_STATS_FD`, `BLOOD_PROFILE_ALLOC_SITES`, and `BLOOD_PROFILE_STATS_PPID` (which
-    /// carry Blood's profiling channel). `.Some(entries)` replaces all of
+    /// carry WaterLife's profiling channel). `.Some(entries)` replaces all of
     /// it with `KEY=VALUE` strings, and fails `IoKind.Invalid` on a missing `=`, an empty key or a
     /// NUL.
     env: std.Option<std.Vec<str>> = std.Option.None,

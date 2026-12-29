@@ -1,6 +1,6 @@
 namespace bl_anime_seq
 
-// Real-time stereo 48 kHz Blood -> wasm32-unknown-unknown Step-Sequencer Clock/State Kernel
+// Real-time stereo 48 kHz WaterLife -> wasm32-unknown-unknown Step-Sequencer Clock/State Kernel
 // & Polyphonic Studio Synthesizer Engine for blood-lang.org (/requiem-lab `08 HEMO ANIME OP`).
 //
 // Zero unsafe, zero host imports, zero heap allocations per 128-frame audio quantum.
@@ -8,7 +8,7 @@ namespace bl_anime_seq
 //
 // Bars 12..13 are HEMO-CHAN'S RAINY SPOTLIGHT VOCODER SOLO & SKY-SHATTERING CLIMAX BELT:
 // Bar 12 hushes drums, guitars, slap-bass, and brass into slow stereo cloud-rain patter, velvet
-// celesta chords, and an intimate pure-Blood multi-formant solo voice (`vocoder_step`). Bar 13
+// celesta chords, and an intimate pure WaterLife multi-formant solo voice (`vocoder_step`). Bar 13
 // climbs emotionally (`C6 -> D6 -> Eb6 -> G6`) as 4-voice vocoded choir harmonies bloom wide, then
 // soars into a held high climax belt (`A6 -> Bb6 -> C7`!) over accelerating 16th->32nd snare/tom
 // thunder, dark brass, and a splitting white-noise riser before a razor-sharp 108 ms breath cut
@@ -18,7 +18,7 @@ namespace bl_anime_seq
 // obliterated by dark Phrygian / harmonic-minor boss-battle harmony (`i -> bII -> bvii -> i ->
 // bVI -> bII -> V7b9`), crushing sidechained stereo Super-Reese & saturated doom sub, relentless
 // 16th/32nd industrial double-kick & cavernous Requiem snares, tolling cathedral bronze iron-bells,
-// wide-stereo dark Gregorian choir, and a screaming distorted minor-Phrygian Blood-Requiem lead!
+// wide-stereo dark Gregorian choir, and a screaming distorted minor-Phrygian WaterLife-Requiem lead!
 //
 // Bars 18..21 are THE DARK TURN back to the serious sheet: a music box rings the C-major cheer for
 // one beat and the tape stops a tritone down into a sub-bass drone and a hummed tritone choir (18),
@@ -199,7 +199,7 @@ pub const CH_G_MIN11: u8 = 23u8
 pub const CH_EB_ON_G: u8 = 24u8
 pub const CH_F_ADD9: u8 = 25u8
 pub const CH_AB_CLIMAX: u8 = 26u8
-/// Dark Phrygian / Harmonic-Minor Blood-Requiem Boss-Battle Chords (Bars 14..17: i -> bII -> bvii -> i -> bVI -> bII -> V7b9):
+/// Dark Phrygian / Harmonic-Minor WaterLife-Requiem Boss-Battle Chords (Bars 14..17: i -> bII -> bvii -> i -> bVI -> bII -> V7b9):
 pub const CH_CP_I: u8 = 27u8
 pub const CH_CP_BII: u8 = 28u8
 pub const CH_CP_BVII: u8 = 29u8
@@ -264,7 +264,7 @@ pub const LEAD_IN_GLOCK: [i32; 24] = [
     86i32, 89i32, 91i32, 94i32, 96i32, 94i32, 91i32, 89i32,
 ]
 
-/// Pure-Blood vocoded solo syllable spec: MIDI pitch, duration in 16ths, vowel shape, and velocity.
+/// Pure WaterLife vocoded solo syllable spec: MIDI pitch, duration in 16ths, vowel shape, and velocity.
 @derive(Copy)
 pub struct VocNoteSpec {
     pub midi: i32,
@@ -477,7 +477,7 @@ pub struct MicroEvent {
     pub pan: f32,
 }
 
-/// 100% Pure-Blood Multi-Formant Analysis-Synthesis Polyphonic Vocoder State (Bars 12..13 solo):
+/// 100% Pure WaterLife Multi-Formant Analysis-Synthesis Polyphonic Vocoder State (Bars 12..13 solo):
 /// - Human-register glottal + aspirated breath modulator analyzed through 4 morphing ZDF formant SVFs,
 /// - Polyphonic synth carrier: gliding 3-saw lead supersaw + sub-octave glottal pulse + vocal-chest saw
 ///   + 4-voice stereo chord carrier (Ebmaj9 -> Fadd9 -> Dm7 -> Gm9 -> F#dim7 -> G7) + +12st angelic shimmer,

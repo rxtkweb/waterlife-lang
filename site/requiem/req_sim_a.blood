@@ -1,5 +1,5 @@
 /// Requiem simulation state, deterministic math, and body setup kernels.
-/// Pure Blood 0.0.23 port (no FFI, no hot singleton, std.Storable).
+/// Pure WaterLife 0.0.23 port (no FFI, no hot singleton, std.Storable).
 namespace bl_req
 
 // ================================================================== Capacities, Modes & Constants

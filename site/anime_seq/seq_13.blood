@@ -288,7 +288,7 @@ pub fn render_block_in(mut s: SeqState, req_frames: i32) -> i32 {
 }
 
 pub fn render_section_drums_bass(mut s: SeqState, mut c: RenderCtx, wn: f32) {
-        // ---- B. Built-in Blood Studio Drums
+        // ---- B. Built-in WaterLife Studio Drums
         if s.kick_active {
             let t: f32 = s.kick_age
             if t >= 0.48 {

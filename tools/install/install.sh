@@ -1,5 +1,5 @@
 #!/bin/sh
-# POSIX installer for Blood compiler toolchains.
+# POSIX installer for WaterLife compiler toolchains.
 #
 # Layout under $HOME/.blood (or --root DIR):
 #   default -> toolchains/v<ver>
@@ -160,7 +160,7 @@ secure_temp_dir() {
 }
 
 # Snapshot only the opened regular file, never an unbounded stream. Match the
-# Blood toolchain manager's limits; one extra byte detects growth while reading.
+# WaterLife toolchain manager's limits; one extra byte detects growth while reading.
 copy_local_input() (
   kind=$1
   source_path=$2

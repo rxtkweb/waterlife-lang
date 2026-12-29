@@ -4,7 +4,7 @@
 /// Fused `Matcher` prefilter `find_all` verification for `pkg/regex/teddy.blood`.
 ///
 /// Implements the private `CandidateSink` trait directly for `Matcher` (borrowed in place, zero
-/// clone, since Blood structs cannot hold borrowed references to owned structs) so every batch and
+/// clone, since WaterLife structs cannot hold borrowed references to owned structs) so every batch and
 /// fused-prefilter SIMD scan loop is shared with `batch.blood` (single-match SIMD loops remain in
 /// `teddy/scan.blood`).
 namespace regex

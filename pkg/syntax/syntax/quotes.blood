@@ -44,7 +44,7 @@ priv enum BloodInner {
     Raw { hashes: u64 },
 }
 
-/// Resumes a Blood `.QuoteDouble` state (either plain `b"..."`/`c"..."` or interpolated `"..."`).
+/// Resumes a WaterLife `.QuoteDouble` state (either plain `b"..."`/`c"..."` or interpolated `"..."`).
 priv fn syntax_scan_blood_quote_double(mut lexer: Lexer, bytes: [u8], from: u64, n: u64) -> Run {
     if (lexer.flags & SYNTAX_FLAG_BLOOD_PLAIN_QUOTE) != 0 {
         return syntax_blood_plain_quote(mut lexer, bytes, from, n)
@@ -60,7 +60,7 @@ priv fn syntax_blood_finish_closed(mut lexer: Lexer, end: u64) -> Run {
     Run { end, tone: .StringLit }
 }
 
-/// Scans a non-interpolated, backslash-escaped Blood `b"..."` or `c"..."` literal starting at
+/// Scans a non-interpolated, backslash-escaped WaterLife `b"..."` or `c"..."` literal starting at
 /// `from` (byte after the opening `"` or line start when resuming `.QuoteDouble`).
 priv fn syntax_blood_plain_quote(mut lexer: Lexer, bytes: [u8], from: u64, n: u64) -> Run {
     let scan = syntax_scan_quote_from(bytes, from, n, '"', .Escaped)
@@ -73,7 +73,7 @@ priv fn syntax_blood_plain_quote(mut lexer: Lexer, bytes: [u8], from: u64, n: u6
     Run { end: scan.end, tone: .StringLit }
 }
 
-/// Starts or resumes a Blood ordinary `"..."` or block `"""..."""` string at nesting depth 1.
+/// Starts or resumes a WaterLife ordinary `"..."` or block `"""..."""` string at nesting depth 1.
 priv fn syntax_scan_blood_open(
     mut lexer: Lexer,
     bytes: [u8],
@@ -85,7 +85,7 @@ priv fn syntax_scan_blood_open(
     syntax_scan_blood_string(mut lexer, bytes, from, n, 1, blocks, .Plain, [0; 8])
 }
 
-/// Resumes a Blood string paused inside a `${...}` hole packed into `State.Template`.
+/// Resumes a WaterLife string paused inside a `${...}` hole packed into `State.Template`.
 priv fn syntax_scan_blood_template(
     mut lexer: Lexer,
     bytes: [u8],
@@ -119,7 +119,7 @@ priv fn syntax_scan_blood_template(
     syntax_scan_blood_string(mut lexer, bytes, from, n, depth, blocks, inner, braces_in)
 }
 
-/// Scans an interpolating Blood `"..."` or `"""..."""` string (matching
+/// Scans an interpolating WaterLife `"..."` or `"""..."""` string (matching
 /// `compiler/syntax/parse/string/scan.blood`: multiline quotes, `\` escapes, `$$`, nested `${...}`
 /// up to `SYNTAX_TEMPLATE_MAX_DEPTH`, and `r#<ident>` / `r#*"..."#*` / `b"..."` / `c"..."` / `'c'`
 /// inside holes). Depth overflow resets to `.Normal` at EOL (matching `syntax_shell_scan`), and

@@ -71,7 +71,7 @@ pub fn trigger_pad(mut s: SeqState, chord: ChordSpec, vel: f32, dur: f32, bright
     }
 }
 
-/// Triggers a screaming distorted minor-Phrygian Blood-Requiem boss-battle lead voice (`LK_REQUIEM_LEAD`).
+/// Triggers a screaming distorted minor-Phrygian WaterLife-Requiem boss-battle lead voice (`LK_REQUIEM_LEAD`).
 pub fn trigger_requiem_lead(mut s: SeqState, midi: i32, dur: f32, vel: f32, from_midi: i32, pan_at: f32) {
     if s.solo_mode { return }
     s.stem_hits[STEM_LEAD] = s.stem_hits[STEM_LEAD] + 1.0

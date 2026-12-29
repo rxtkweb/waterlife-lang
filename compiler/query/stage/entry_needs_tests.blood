@@ -704,7 +704,7 @@ pub fn plain() -> u8 { 0 }
             )
             // Even an FFI-enabled root package cannot link a non-`main` program entry with `needs`.
             // Under `.HotImage`, an `@export`ed root entry may carry granted non-`@indirect`
-            // `extern service` needs, while unexported, ungranted, `Unsafe`, Blood-service, and
+            // `extern service` needs, while unexported, ungranted, `Unsafe`, WaterLife-service, and
             // non-root targets stay refused.
             let ffi_bit = blood.Cap.Ffi.bit()
             let ffi_pkgs: Vec<(str, blood.PkgMeta)> = [

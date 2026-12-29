@@ -1,7 +1,7 @@
 /* POSIX transfer helper for local Kitty graphics `t=f`, `t=t`, and `t=s` loads (`pkg/ui/terminal`).
  *
  * Exposes an opaque, mutex-guarded table of 16 bounded result slots keyed by monotonic
- * nonzero tokens so Blood never handles raw pointers or faces double-free races.
+ * nonzero tokens so WaterLife never handles raw pointers or faces double-free races.
  * `mmap(2)` is used for `t=s` on macOS because Darwin XNU rejects `read()`/`pread()` on
  * `shm_open(3)` descriptors and prevents resizing after `ftruncate`; non-Apple POSIX uses a
  * bounded `pread(2)` loop (avoiding `SIGBUS` on concurrent peer truncation). Regular files

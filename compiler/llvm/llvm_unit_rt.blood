@@ -744,7 +744,7 @@ pub fn track_tls(mut memo: EmitMemo, symbols: Vec<str>) {
 /// Where glue writers put shared definitions. A writer opens one with its typed head, streams
 /// its body into `body`, names each global the body reaches with [[glue_use]] as it writes it, and
 /// the next open (or `glue_close`) closes it into an `IrGlueDef`: no header is ever written as text
-/// and no body is read back. `types` are the named types the writer's Blood types spell
+/// and no body is read back. `types` are the named types the writer's WaterLife types spell
 /// ([[glue_types_of]]), shared by every definition written for them. `comdat` is the target's
 /// (ELF) grouping.
 pub struct GlueOut { defs: Vec<IrGlueDef> = Vec.new(), head: Option<IrGlueHead> = Option.None, body: str = "", uses: Vec<str> = Vec.new(), types: Vec<str> = Vec.new(), comdat: bool }
@@ -759,7 +759,7 @@ pub fn glue_open(mut out: GlueOut, mut memo: EmitMemo, move head: IrGlueHead) {
 /// The open definition's body names global `sym` (`@name`).
 pub fn glue_use(mut out: GlueOut, sym: str) { out.uses.push(sym.clone()) }
 
-/// The named types the writer spells for Blood types `tys`: each by-value struct, tagged enum and
+/// The named types the writer spells for WaterLife types `tys`: each by-value struct, tagged enum and
 /// enum variant they reach, so a glue shard declares every name a body and its typedefs spell.
 pub fn glue_types_of(m: BirModule, mut memo: EmitMemo, tys: Vec<u32>) -> Vec<str> {
     let was_tracking = memo.track_types

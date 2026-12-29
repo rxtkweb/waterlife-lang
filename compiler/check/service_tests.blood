@@ -1,8 +1,8 @@
-/// Services written in Blood: a provide names a stateless layer or a bundle, and each
-/// call of a Blood op carries its provider as evidence.
+/// Services written in WaterLife: a provide names a stateless layer or a bundle, and each
+/// call of a WaterLife op carries its provider as evidence.
 namespace blood.check;
 
-/// Slot 0: a Blood service `Count { fn get() -> u8 }`; slot 1: a stateless layer for it. The
+/// Slot 0: a WaterLife service `Count { fn get() -> u8 }`; slot 1: a stateless layer for it. The
 /// layer's own slot 0 reaches the service (row 0). Expression 1 names the layer, expression 2
 /// calls `Count.get()`, expression 3 names the layer again.
 pub fn svc_fx_env() -> Env {
@@ -212,7 +212,7 @@ test "service a layer op whose result differs from its service op is a type mism
     }
 }
 
-/// Slots 0-2: Blood services A, B, C, each `fn get() -> u8`; slots 3-5: layers LA: A, LB: B and
+/// Slots 0-2: WaterLife services A, B, C, each `fn get() -> u8`; slots 3-5: layers LA: A, LB: B and
 /// LC: C. LA needs B; LB needs `b_needs` (row 2 is C, row 0 is A, a cycle); LC needs nothing.
 /// Expression 1 names LA, 2 calls `A.get()`, 3 names LC, 4 names LB.
 pub fn svc_graph_env(b_needs: u32) -> Env {

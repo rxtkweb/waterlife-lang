@@ -6,7 +6,7 @@
 // caller is on the stack; retired renderers, deferred host teardown, and deferred window
 // configures drain in FIFO order when the outermost pin unwinds. Monotonic non-zero
 // `window_gen` and `input_queue_gen` counters guard against stale pointers and ABA reuse.
-// Blood `WindowHost` callbacks are resolved only while an event dispatch is actively in
+// WaterLife `WindowHost` callbacks are resolved only while an event dispatch is actively in
 // flight on the host's UI thread through a bounded, handle-keyed borrow table
 // (`UI_MAX_WINDOWS` slots). Queued `AChoreographer` and `ALooper` callbacks hold a
 // generation-tagged slot token rather than a raw pointer so callbacks arriving after

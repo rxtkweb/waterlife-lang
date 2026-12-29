@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Build, bundle, sign, verify, and optionally install `Blood Terminal.app` on macOS.
+# Build, bundle, sign, verify, and optionally install `WaterLife Terminal.app` on macOS.
 #
 # Usage:
 #   bash apps/bterm/scripts/package-mac.sh [OPTIONS]
 #
 # Options:
-#   --dev                  Build `Blood Terminal Dev.app` (com.anomaly.blood-terminal.dev)
+#   --dev                  Build `WaterLife Terminal Dev.app` (com.anomaly.blood-terminal.dev)
 #   --release              Require timestamped hardened-runtime signing (no ad-hoc/dev fallback)
 #   --no-build             Reuse the existing staged binary at `<out>/bterm.stage`
 #   --stage-only <bin> <app.app>  Package an already-built binary into `<app.app>` without compiling
@@ -13,9 +13,9 @@
 #   --install [DIR]        Copy the verified bundle into DIR (default: /Applications) and register
 #   --update-bin <path>    Atomically install a standalone signed copy of the binary at <path>
 #   --out <dir>            Output staging directory (default: `<repo>/target/bterm-mac`)
-#   --blood <path>         Blood compiler binary (default: BLOOD env, `blood` on PATH, or
+#   --blood <path>         WaterLife compiler binary (default: BLOOD env, `blood` on PATH, or
 #                          `~/.blood/toolchains/<tag>/blood` from `.github/release/seed.json`)
-#   --db <dir>             Blood store directory (default: `<out>/store`)
+#   --db <dir>             WaterLife store directory (default: `<out>/store`)
 #   --id <bundle-id>       Override CFBundleIdentifier (also reads BTERM_BUNDLE_ID)
 #   --version <ver>        Override CFBundleShortVersionString (default: 0.1.0; BTERM_VERSION)
 #   --build-number <n>     Override CFBundleVersion (default: 1; BTERM_BUILD_NUMBER)

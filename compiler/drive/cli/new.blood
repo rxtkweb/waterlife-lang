@@ -1,4 +1,4 @@
-/// `blood new [PATH] [--name PKG] [--lib | --workspace]`: scaffold a new standalone Blood package, library, or workspace with NTFS-safe path
+/// `blood new [PATH] [--name PKG] [--lib | --workspace]`: scaffold a new standalone WaterLife package, library, or workspace with NTFS-safe path
 /// validation, strictly UTF-8 LF files, per-file exclusive file creation, and OS-aware next
 /// steps. Runs under `StorePolicy.NoStore` before any project store or `--db` gate.
 namespace blood.drive;
@@ -82,7 +82,7 @@ pub fn new_validate_path(path: str) fails { NewError } {
 }
 
 /// Converts `-` to `_` and lowercases ASCII letters in a directory leaf when deriving a default
-/// Blood package identifier.
+/// WaterLife package identifier.
 pub fn new_derive_pkg_name(leaf: str) -> str {
     let bs: [u8] = leaf
     let out = std.bytes.Bytes.with_capacity(bs.len())
@@ -93,8 +93,8 @@ pub fn new_derive_pkg_name(leaf: str) -> str {
     try { out.to_str()? } catch { std.Malformed { .. } => leaf.clone() }
 }
 
-/// Validates `raw` as a Blood package identifier (1..=128 ASCII bytes of dot-separated
-/// `[A-Za-z_][A-Za-z0-9_]*` segments, with no leading/trailing/empty `.`, no `_` segment, no Blood
+/// Validates `raw` as a WaterLife package identifier (1..=128 ASCII bytes of dot-separated
+/// `[A-Za-z_][A-Za-z0-9_]*` segments, with no leading/trailing/empty `.`, no `_` segment, no WaterLife
 /// keyword or contextual keyword segment, no reserved root `std`/`blood` first segment, and no
 /// Windows reserved device name segment). Binary packages additionally require
 /// `blood.check.provide_entry_name("$raw.main")` (enforced in `new_resolve_pkg_name`).
@@ -776,7 +776,7 @@ priv fn new_prepare_target(flavor: std.path.PathFlavor, path: str, explicit_name
     (pkg, entries)
 }
 
-/// Scaffolds a new Blood package, library, or workspace (selected by `kind`) at `path` under path
+/// Scaffolds a new WaterLife package, library, or workspace (selected by `kind`) at `path` under path
 /// flavor `flavor`, refusing to overwrite any existing scaffold file, conflicting manifest, or
 /// symlink, and rejecting reserved/unsafe Windows paths.
 pub fn scaffold_package_in(flavor: std.path.PathFlavor, path: str, explicit_name: Option<str>, kind: NewKind) -> NewPlan needs { std.sys.Fs } fails { NewError } {

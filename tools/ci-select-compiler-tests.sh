@@ -569,7 +569,7 @@ pick_std_tests_prefix() {
 }
 
 # Match U+1FA78 alias paths (raw and core.quotePath=true octal) so they fall through to the
-# unsupported-character refusal below instead of being skipped as non-Blood files.
+# unsupported-character refusal below instead of being skipped as non-WaterLife files.
 alias_ext=$(printf '.\360\237\251\270')
 while IFS= read -r f; do
   case $f in

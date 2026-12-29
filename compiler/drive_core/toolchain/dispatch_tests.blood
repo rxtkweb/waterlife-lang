@@ -242,7 +242,7 @@ test "toolchain_plan_dispatch handles skip guards, climbing, precedence, miss, a
         let solo_install = toolchain_plan_dispatch(mut disk, solo, ["check"], "", "", .None, tc_root, "0.0.15", .Auto)
         assert solo_install is ToolchainDispatchPlan.Install { version: "0.0.77", source: ToolchainPinSource.Manifest { path }, .. } && path == "$solo/package.blood"
 
-        // A Blood source file named workspace.blood inside a subdirectory does not hide the standalone package pin.
+        // A WaterLife source file named workspace.blood inside a subdirectory does not hide the standalone package pin.
         provide { std.sys.SystemFs } { std.sys.Fs.make_dir_all("$solo/src")? }
         tc_test_write("$solo/src/workspace.blood", "namespace solo\n\npub fn ok() -> u64 { 1 }\n")?
         let solo_sub_ws = toolchain_plan_dispatch(mut disk, "$solo/src", ["check"], "", "", .None, tc_root, "0.0.15", .Auto)

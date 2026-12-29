@@ -1,9 +1,9 @@
-/// Blood's answer to a spelling from another language. Only a refused source or an unbound name
+/// WaterLife's answer to a spelling from another language. Only a refused source or an unbound name
 /// looks here, so accepted code never pays for it. `foreign_name` runs on a refused `::` path, when a
 /// `Code.UnboundName` hint is rendered, and when "did you mean" names are chosen
 /// ([[blood.resolve.near_bound_new]]).
 /// `foreign_tests.blood` checks `foreign_syntax_tokens`, `foreign_name`, `blood.diag.diag_hint`
-/// (`UnboundName`, `DotCall`, `LiteralOutOfRange`, `TraitImpl`), and that the recommended Blood snippets
+/// (`UnboundName`, `DotCall`, `LiteralOutOfRange`, `TraitImpl`), and that the recommended WaterLife snippets
 /// compile and run.
 namespace blood;
 
@@ -380,7 +380,7 @@ priv fn foreign_macro(word: str) -> str {
     }
 }
 
-/// What the foreign syntax at byte `at` of `src` is in Blood, or "" when nothing here matches.
+/// What the foreign syntax at byte `at` of `src` is in WaterLife, or "" when nothing here matches.
 priv fn foreign_syntax_tokens(src: str, at: u64, tokens: [LexToken]) -> str {
     if at > src.len || (at < src.len && (src.byte(at) & 0xC0u8) == 0x80u8) { return "" }
     let b = fs_byte(src, at)
@@ -566,7 +566,7 @@ priv fn foreign_syntax_tokens(src: str, at: u64, tokens: [LexToken]) -> str {
         if opener == '(' || opener == '=' || (opener == ',' && line.contains("(")) { return "a closure takes braces: `{ $prior => .. }`" }
     }
     if b == ':' && next == ':' {
-        // `use(..)` and `use = ..` are Blood, where `use` is a name like any other.
+        // `use(..)` and `use = ..` are WaterLife, where `use` is a name like any other.
         let opener = fs_word(line, 0)
         let after = fs_byte(line, fs_skip_ws(line, opener.len()))
         if (opener == "use" || opener == "using") && (after == 0 || fs_ident_start(after)) { return foreign_item(opener) }
@@ -845,7 +845,7 @@ priv fn foreign_path(src: str, at: u64) -> str {
     if end > at { path } else if path == "" { "mod.name" } else { "$path.name" }
 }
 
-/// Blood's answer for a type-only foreign spelling (primitive/scalar types and omitted return
+/// WaterLife's answer for a type-only foreign spelling (primitive/scalar types and omitted return
 /// types), or "" when `name` is not one. Kept separate so expression and callee positions do not
 /// suggest replacing `number("12")` or `number + 1` with `f64`.
 pub fn foreign_type_name(name: str) -> str {
@@ -867,9 +867,9 @@ pub fn foreign_type_name(name: str) -> str {
     }
 }
 
-/// What the unbound foreign name `name` is in Blood, or "" when nothing here matches.
+/// What the unbound foreign name `name` is in WaterLife, or "" when nothing here matches.
 pub fn foreign_name(name: str) -> str {
-    // Blood has neither module, so every name in one gets the same answer.
+    // WaterLife has neither module, so every name in one gets the same answer.
     if name.starts_with("std.fs.") { return foreign_name("std.fs") }
     if name.starts_with("std.random.") { return foreign_name("std.random") }
     let ty = foreign_type_name(name)

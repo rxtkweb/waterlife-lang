@@ -1,5 +1,5 @@
 /// The manifest value shapes and the decoder that reads them: a `Package { .. }` or
-/// `Workspace { .. }` file is plain Blood data, read with the compiler's own lexer and no item
+/// `Workspace { .. }` file is plain WaterLife data, read with the compiler's own lexer and no item
 /// grammar, and a field this schema does not know is refused rather than dropped. Also the bytes
 /// and text one manifest file may be read through.
 namespace blood.drive_core;
@@ -40,7 +40,7 @@ pub struct LinkSpec {
 }
 
 /// Optional Windows PE resource metadata declared by `Package { windows: Windows { .. } }`.
-/// Kept outside `Ffi` so pure-Blood packages can embed an icon and `VERSIONINFO` strings without
+/// Kept outside `Ffi` so pure WaterLife packages can embed an icon and `VERSIONINFO` strings without
 /// enabling `ffi` or `allow_ffi`. `icon` is relative to the package's own directory; `product`,
 /// `description`, `company`, and `copyright` map 1:1 to `ProductName`, `FileDescription`,
 /// `CompanyName`, and `LegalCopyright`.
@@ -67,7 +67,7 @@ pub struct WinResMeta {
 }
 
 /// Whether `l` links native C/ObjC sources, native libraries, frameworks, or linker flags that
-/// may reference Blood `@c_fn`/`@export` symbols directly by C name.
+/// may reference WaterLife `@c_fn`/`@export` symbols directly by C name.
 pub fn LinkSpec.has_native_code(l: LinkSpec) -> bool {
     l.c_sources.len() != 0 || l.libs.len() != 0 || l.frameworks.len() != 0 || l.ld_flags.len() != 0
 }
@@ -133,7 +133,7 @@ pub struct Batch {
 }
 
 /// Where a dependency comes from: a workspace member by name (`.Workspace`), an official
-/// toolchain-lockstep Blood package (`.Blood`), a local path (`.Path`), or a Git remote (`.Git`,
+/// toolchain-lockstep WaterLife package (`.Blood`), a local path (`.Path`), or a Git remote (`.Git`,
 /// with `url`, at most one selector `rev`/`tag`/`branch`, optional `version`/`hash`, and optional
 /// confined subdirectory `path`).
 pub enum DepSource {
@@ -158,7 +158,7 @@ pub struct DepSpec {
     caps: Vec<Cap> = []
     allow_ffi: bool = false
     /// The exact `@export`/`@c_fn` C names an external (`.Blood` or `.Git`) dependency granted
-    /// `allow_ffi` may define: a native callback is a root no Blood caller wires, so only the root
+    /// `allow_ffi` may define: a native callback is a root no WaterLife caller wires, so only the root
     /// manifest's own word lets a fetched package write one (`pkg_check_cached`).
     allow_callbacks: Vec<str> = []
 }
@@ -212,7 +212,7 @@ pub struct PackageManifest {
     test_deps: Vec<DepSpec> = []
     /// Root-only approvals for transitive dependencies' authority (`Grant`); empty everywhere else.
     grants: Vec<Grant> = []
-    /// Optional root-only Blood compiler version pin (`X.Y.Z`, no leading `v`).
+    /// Optional root-only WaterLife compiler version pin (`X.Y.Z`, no leading `v`).
     /// Allowed only on standalone `package.blood`; rejected when `workspace.blood` is present.
     toolchain: str = ""
 }
@@ -224,7 +224,7 @@ pub struct WorkspaceManifest {
     members: Vec<str>
     default: Vec<str> = []
     grants: Vec<Grant> = []
-    /// Optional Blood compiler version pin (`X.Y.Z`, no leading `v`).
+    /// Optional WaterLife compiler version pin (`X.Y.Z`, no leading `v`).
     toolchain: str = ""
 }
 

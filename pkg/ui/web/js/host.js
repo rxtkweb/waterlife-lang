@@ -542,7 +542,7 @@ export function semantics(access, accessOverlay, send, commit, getPointerMode = 
     const code = keyCode(e.key)
     if (code || isNavKey(e.key)) setClass('pointer-focus', false)
     if (!code) {
-      // Emit zero-key sentinel when switching from pointer to keyboard so Blood clears
+      // Emit zero-key sentinel when switching from pointer to keyboard so WaterLife clears
       // pointer modality without preventing native Tab/Shift+Tab or arrow navigation.
       if (wasPointer && isNavKey(e.key)) send(ev.key, 0, 0)
       return

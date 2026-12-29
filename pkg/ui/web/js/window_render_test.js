@@ -5059,7 +5059,7 @@ function makeMockWindow() {
       inp.focus()
       inp.setSelectionRange(1, 4, 'forward')
 
-      // Scroll offscreen (c1 omitted, Blood retains focus: 1n) -> parked offscreen, still mounted & focused.
+      // Scroll offscreen (c1 omitted, WaterLife retains focus: 1n) -> parked offscreen, still mounted & focused.
       sync({ ring: false, focus: 1n, focusRev: 1n, selection: [1, 4], controls: [c2] }, false)
       assert.equal(inp.parentNode, access)
       assert.equal(doc.activeElement, inp)
@@ -5196,7 +5196,7 @@ function makeMockWindow() {
       assert.equal(compBlurInp.parentNode, null)
       assert.deepEqual(actions, [focusClear])
 
-      // Blood clearing focus (focus: 0n) drops parked non-composing editor without a spurious focus(0n).
+      // WaterLife clearing focus (focus: 0n) drops parked non-composing editor without a spurious focus(0n).
       sync({ ring: false, focus: 1n, focusRev: 1n, selection: [0, 0], controls: [c1] }, false)
       const inp2 = access.children[0]
       inp2.focus()
@@ -5207,7 +5207,7 @@ function makeMockWindow() {
       assert.equal(inp2.parentNode, null)
       assert.deepEqual(actions, [])
 
-      // Composing editor stays parked while composing even if Blood clears focus, then drops on compositionend (no extra 0n).
+      // Composing editor stays parked while composing even if WaterLife clears focus, then drops on compositionend (no extra 0n).
       sync({ ring: false, focus: 1n, focusRev: 1n, selection: [0, 0], controls: [c1] }, false)
       const inp3 = access.children[0]
       inp3.focus()
@@ -5219,7 +5219,7 @@ function makeMockWindow() {
       assert.equal(inp3.parentNode, null)
       assert.deepEqual(actions, [])
 
-      // compositionend while parked and unfocused (lastFocus === 1n) clears Blood focus once (both with and without sync on commit).
+      // compositionend while parked and unfocused (lastFocus === 1n) clears WaterLife focus once (both with and without sync on commit).
       for (const syncOnCommit of [false, true]) {
         sync({ ring: false, focus: 1n, focusRev: 1n, selection: [5, 5], controls: [c1] }, false)
         const inpUnfoc = access.children[0]
@@ -5819,7 +5819,7 @@ function makeMockWindow() {
     assert.equal(doc.activeElement, surface)
     assert.deepEqual(sent, [])
 
-    // Deferred target mount: Blood moves focus to 9n before 9n appears; focuses once mounted.
+    // Deferred target mount: WaterLife moves focus to 9n before 9n appears; focuses once mounted.
     sync(frame([btn(1n, 0, 'A')], 9n), false)
     assert.equal(doc.activeElement, surface)
     sync(frame([btn(1n, 0, 'A'), btn(9n, 0, 'Late')], 9n), false)
@@ -5846,7 +5846,7 @@ function makeMockWindow() {
     assert.deepEqual(sent, [[EV.a11yAction, A11Y_ACT.focus, 10, 0]])
     sent.length = 0
 
-    // Close modal with focus=0n -> restores #access attrs and b1 focus, syncing Blood focus back to 1n.
+    // Close modal with focus=0n -> restores #access attrs and b1 focus, syncing WaterLife focus back to 1n.
     sync(frame([btn(1n, 0, 'Open')], 0n, false), false)
     assert.equal(access.inert, false)
     assert.equal(access.getAttribute('aria-hidden'), null)

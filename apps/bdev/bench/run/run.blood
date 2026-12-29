@@ -1,4 +1,4 @@
-/// `bdev bench-run`: the unified benchmark runner over `bench/manifest.json`, a pure-Blood port
+/// `bdev bench-run`: the unified benchmark runner over `bench/manifest.json`, a pure WaterLife port
 /// of `bench/run` with byte-identical output and exit codes and no `jq`, `awk` or `sh -c`. This
 /// file holds the command line, mode dispatch, `--list` and `--validate` (which calls
 /// [[bench_validate]] in-process); rivals live in `rivals.blood`, suite execution in

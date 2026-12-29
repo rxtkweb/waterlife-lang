@@ -1,4 +1,4 @@
-/// Pure-Blood Cloudflare Worker for blood-lang.org (ported from site/worker.ts + stars.ts).
+/// Pure WaterLife Cloudflare Worker for blood-lang.org (ported from site/worker.ts + stars.ts).
 /// Pure core (`caps: []`): the host shim only runs the encoded `web.WorkerAction`.
 namespace bl_worker
 

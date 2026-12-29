@@ -1,4 +1,4 @@
-/// The build targets Blood compiles for, one canonical `Target` value each.
+/// The build targets WaterLife compiles for, one canonical `Target` value each.
 ///
 /// Every `Target` wraps one closed `compiler.TargetSpec`, projecting architecture, OS, object
 /// format, profile and canonical LLVM triple directly from `compiler/codegen/target_profile.blood`
@@ -55,7 +55,7 @@ pub const WASM32_WASI: Target = Target { spec: compiler.TargetSpec.wasm32(.WasiP
 /// ARM64 Android, API 28+ (Bionic libc).
 pub const ANDROID_ARM64: Target = Target { spec: .Android }
 
-/// Why `Target.parse` rejected its text: it names no target Blood builds for.
+/// Why `Target.parse` rejected its text: it names no target WaterLife builds for.
 @derive(std.Eq, std.Show)
 pub enum TargetInvalid {
     /// `text` is neither one of the eighteen short names nor a triple of a supported target.
@@ -110,7 +110,7 @@ pub fn Target.is_apple_app(t: Target) -> bool {
     t.profile().is_apple_app()
 }
 
-/// Whether `t` is one of Blood's ten arm64 Apple destinations.
+/// Whether `t` is one of WaterLife's ten arm64 Apple destinations.
 @budget(max_heap_allocs: 0)
 pub fn Target.is_apple_arm64(t: Target) -> bool {
     t.profile().is_apple_arm64()

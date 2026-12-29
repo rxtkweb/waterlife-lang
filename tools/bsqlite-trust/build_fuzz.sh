@@ -210,7 +210,7 @@ if [ -z "$BASE_CFLAGS" ]; then
     exit 1
 fi
 
-# Blood's IR shards carry attributes #0/#1 without ASan. Add sanitize_address
+# WaterLife's IR shards carry attributes #0/#1 without ASan. Add sanitize_address
 # to every non-runtime shard so clang instruments loads, stores and calls;
 # keep the *-rt.ll runtime shard uninstrumented because its arena/trap glue
 # longjmps out of recovered exports and must not carry ASan stack/coverage state.
@@ -318,7 +318,7 @@ for t in $TARGETS; do
         exit 1
     fi
 
-    # Prove a Blood trap returns BSQLITE_TRAP (0) through the export boundary and
+    # Prove a WaterLife trap returns BSQLITE_TRAP (0) through the export boundary and
     # trips the harness's abort path under libFuzzer.
     if env "${env_var}=1" "$out_path" -runs=1 -artifact_prefix="$TMP/" >"$TMP/trap-${t}.out" 2>"$TMP/trap-${t}.err"; then
         echo "build_fuzz.sh: trap self-test returned normally for $t" >&2

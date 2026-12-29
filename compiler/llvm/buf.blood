@@ -45,8 +45,8 @@ priv fn buf_place_is_non_empty(c: FnCtx, m: BirModule, memo: EmitMemo, place: Bi
 /// decode (`compiler/comptime/wire.blood`), and the BIR VM (`heap_rt_take_buf`). `@export` rejects
 /// `buf<T>`, `CCall` cannot pass/return raw `buf<T>`, `Bitcast` is scalar-only, and
 /// `agg_union_own_fields_plain` (`compiler/check/stage.blood`) forbids `buf<T>` in
-/// `@repr(C, union)` in Blood source; thin `view buf<T>` and `inout buf<T>` parameters inherit the
-/// invariant from their live initialized Blood referent/caller. The hand-written FFI out-sink
+/// `@repr(C, union)` in WaterLife source; thin `view buf<T>` and `inout buf<T>` parameters inherit the
+/// invariant from their live initialized WaterLife referent/caller. The hand-written FFI out-sink
 /// helpers (`blood_bytes_extend`/`blood_vec_extend`, clamping to `CAP_LIMIT - 1`) exist only in
 /// `llvm_unit_rt_tests.blood` and are not emitted in production builds; `extern` C callees receiving
 /// writable `Bytes`/`Vec` struct pointers (via `CParam.StructPtr`) must uphold

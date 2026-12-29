@@ -1,4 +1,4 @@
-/// Audit and invariant tests for the pure-Blood POSIX terminal exit runtime (`std/rt/term_exit/`).
+/// Audit and invariant tests for the pure WaterLife POSIX terminal exit runtime (`std/rt/term_exit/`).
 ///
 /// Always checks:
 /// - `pkg/terminal/package.blood` is readable (fails closed if missing), omits `c_sources` and all

@@ -2017,7 +2017,7 @@ int main(void) {
                         CHECK_EQ_INT(sqlite3_errcode(tdb), exp_sql[ei]);
                         g_mock_exec_rc = BSQLITE_OK;
                         g_mock_exec_poison = 0;
-                        /* Shim-local API clears errmsg_dirty without entering Blood. */
+                        /* Shim-local API clears errmsg_dirty without entering WaterLife. */
                         if (ci == 0) {
                             CHECK_EQ_INT(sqlite3_exec(tdb, "", NULL, NULL, NULL), SQLITE_OK);
                         } else if (ci == 1) {
@@ -4043,7 +4043,7 @@ static void test_bind_and_columns(void) {
     CHECK_EQ_INT(g_del_count, 4);
     CHECK_EQ_INT(sqlite3_errcode(db), SQLITE_MISUSE);
 
-    /* Huge 64-bit lengths must return SQLITE_TOOBIG + call xDel without tripping Blood slice trap. */
+    /* Huge 64-bit lengths must return SQLITE_TOOBIG + call xDel without tripping WaterLife slice trap. */
     CHECK_EQ_INT(sqlite3_bind_blob64(st, 8, blob_buf, UINT64_MAX, test_xdel), SQLITE_TOOBIG);
     CHECK_EQ_INT(g_del_count, 5);
     CHECK_EQ_INT(sqlite3_bind_text64(st, 5, txt_buf, UINT64_MAX, test_xdel, SQLITE_UTF8), SQLITE_TOOBIG);
@@ -8665,7 +8665,7 @@ static void test_w12_last_pbinds_and_point_pack(void) {
     CHECK(strcmp(exp, "INSERT INTO t VALUES(NULL,NULL,NULL)") == 0);
     sqlite3_free(exp);
 
-    /* CREATE TABLE exercises Blood-side rebind; sqlite3_deserialize below exercises bs_reprepare_idle_stmts_locked. */
+    /* CREATE TABLE exercises WaterLife-side rebind; sqlite3_deserialize below exercises bs_reprepare_idle_stmts_locked. */
     CHECK_EQ_INT(sqlite3_bind_int64(st, 1, 42), SQLITE_OK);
     CHECK_EQ_INT(sqlite3_bind_text(st, 2, "reprep", -1, SQLITE_STATIC), SQLITE_OK);
     CHECK_EQ_INT(sqlite3_bind_int64(st, 3, 420), SQLITE_OK);

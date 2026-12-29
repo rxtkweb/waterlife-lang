@@ -866,7 +866,7 @@ public static class BloodInstallerTestSparse {
     Assert-True (-not (Test-BloodUninstallOwnedTombstoneItem -Name ".notes.old-draft" -IsDirectory $true -Scope "root" -OwnedFiles @("LICENSE"))) "Uninstall tombstone classifier rejects unowned .notes.old-draft dir"
     Assert-True (Test-BloodUninstallOwnedTombstoneItem -Name ".blood.old-20261212T010203456Z.exe" -IsDirectory $false -Scope "bin" -OwnedFiles @("bin\blood.exe")) "Uninstall tombstone classifier accepts owned uninstall tombstone"
 
-    # Blood binary and std-store directory classifiers used to defer std-store while blood.exe runs
+    # WaterLife binary and std-store directory classifiers used to defer std-store while blood.exe runs
     Assert-True (Test-BloodUninstallBloodBinaryRelPath -RelativePath "bin\blood.exe") "Blood binary classifier accepts bin\blood.exe"
     Assert-True (Test-BloodUninstallBloodBinaryRelPath -RelativePath "bin/BLOOD.EXE") "Blood binary classifier accepts case-insensitive forward-slash bin/BLOOD.EXE"
     Assert-True (Test-BloodUninstallBloodBinaryRelPath -RelativePath "bin\blood-0.0.21.exe") "Blood binary classifier accepts versioned bin\blood-0.0.21.exe"
@@ -3312,8 +3312,8 @@ function Remove-BloodFileNonRecursive {
     Assert-True ($nestedNoParentUp.ExitCode -eq 0) "Nested-owned (without parent) upgrade exits 0"
     Assert-True ((Test-Path -LiteralPath (Join-Path $nestedNoParentRoot "share\blood\skill\references\std.md")) -and ([System.IO.File]::ReadAllText((Join-Path $nestedNoParentRoot "share\blood\skill\references\std.md")) -eq "std-ref-v2`n")) "Nested-owned (without parent) upgrade preserves newly installed share\blood\skill\references\std.md"
 
-    # Regression (#3048 R2): invalid or non-Blood prior manifests are ignored before accepting
-    # ownership (leaving referenced directories intact), while a valid Blood manifest without
+    # Regression (#3048 R2): invalid or non-WaterLife prior manifests are ignored before accepting
+    # ownership (leaving referenced directories intact), while a valid WaterLife manifest without
     # schema_version is still accepted.
     $badOwnRoot = Join-Path $WorkDir "install-invalid-prior-manifest"
     $badOwnNotes = Join-Path $badOwnRoot "notes\keep.txt"

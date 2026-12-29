@@ -1311,7 +1311,7 @@ test "toolchain_use chooses the manifest and updates it under the package mutati
         assert path2 == "$expected_pkg/package.blood" && changed2
         assert pkg_decode(tcm_read(path2)?)?.toolchain == "0.0.100"
 
-        // A Blood source file named workspace.blood inside a subdirectory resolves to package.blood.
+        // A WaterLife source file named workspace.blood inside a subdirectory resolves to package.blood.
         let src_ws = "namespace solo\n\npub fn ok() -> u64 { 1 }\n"
         provide { std.sys.SystemFs } { std.sys.Fs.make_dir_all("$pkg_dir/src")? }
         tcm_write("$pkg_dir/src/workspace.blood", src_ws)?

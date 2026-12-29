@@ -3535,7 +3535,7 @@ test "pkg_git locks and fetches shallow local repos without lazy fetches" {
         )?
 
         // Refuse before invoking real git if GIT_NO_LAZY_FETCH=1 is ever dropped, and cap
-        // Blood-initiated git calls (Git's own child processes bypass BLOOD_GIT and inherit
+        // WaterLife-initiated git calls (Git's own child processes bypass BLOOD_GIT and inherit
         // GIT_NO_LAZY_FETCH=1 and GIT_TRACE). Paths pass via env to avoid shell-quoting issues.
         let calls_log = "$root/calls.log"
         let trace_path = "$root/git.trace"

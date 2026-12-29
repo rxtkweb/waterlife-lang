@@ -1,7 +1,7 @@
 // Kernel: decompress_fast decodes raw LZ4 blocks using SIMD copies and overlap swizzle tables.
 // Reference: pkg/lz4/lz4_tests.blood#ref_decode_block
 // Test: pkg/lz4/lz4_tests.blood#block decoder matches ref_decode_block on slack and error edges
-/// LZ4 block compressor and decompressor (pure Blood, zero `unsafe`).
+/// LZ4 block compressor and decompressor (pure WaterLife, zero `unsafe`).
 ///
 /// Compressor:
 /// - 16 KiB L1D-resident Hash5 table (4,096 `u32` slots matching `liblz4 1.10.0` `LZ4_hash5`) with

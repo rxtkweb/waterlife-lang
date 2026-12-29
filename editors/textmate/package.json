@@ -1,7 +1,7 @@
 {
   "name": "blood",
-  "displayName": "Blood",
-  "description": "Blood language support: syntax highlighting via TextMate",
+  "displayName": "WaterLife",
+  "description": "WaterLife language support: syntax highlighting via TextMate",
   "version": "0.1.0",
   "publisher": "anomalyco",
   "license": "MIT",

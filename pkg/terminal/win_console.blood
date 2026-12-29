@@ -1,4 +1,4 @@
-/// Pure-Blood Win32 Console backend for `pkg/terminal` (`std.os.target() == .Windows`).
+/// Pure WaterLife Win32 Console backend for `pkg/terminal` (`std.os.target() == .Windows`).
 ///
 /// Replaces POSIX `<termios.h>` (`std/rt/term_exit/host.blood`, `std/rt/term_exit/`) on Windows with direct `kernel32` calls:
 /// - Viewport sizing via `GetConsoleScreenBufferInfo` using `srWindow` (`Right - Left + 1`,

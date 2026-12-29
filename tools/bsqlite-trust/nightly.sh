@@ -7,7 +7,7 @@
 # Options:
 #   --repo DIR                Repository root (default: parent of tools/bsqlite-trust)
 #   --out DIR                 Output report directory (default: ./bsqlite-trust-report)
-#   --blood BIN               Blood compiler binary (default: $BLOOD or blood on PATH)
+#   --blood BIN               WaterLife compiler binary (default: $BLOOD or blood on PATH)
 #   --lib PATH                Prebuilt bsqlite libsqlite3 shared library
 #   --ref-lib PATH            Stock libsqlite3 shared library for diff_fuzz --mode ref
 #   --slt-dir DIR             Pre-fetched sqllogictest corpus directory

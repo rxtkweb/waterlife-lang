@@ -1,6 +1,6 @@
 namespace bl_anime_seq
 
-/// Real-time 100% Pure-Blood Lush Human Singing Vocoder Engine (`vocoder_step`):
+/// Real-time 100% Pure WaterLife Lush Human Singing Vocoder Engine (`vocoder_step`):
 /// - Warm triangle-sine vocal core + silk-filtered detuned vocal saws (zero harsh buzz!)
 /// - 4-voice lush vocoded harmony chord bed (`root + 3rd + 5th + 9th`) breathing through the same vowels
 /// - 64 ms silky legato portamento pitch glide + continuous slewed vibrato flowing across legato phrases
@@ -201,7 +201,7 @@ pub fn vocoder_step(mut s: SeqState, inv_sr: f32, wn: f32) -> (f32, f32) {
     (out_l, out_r)
 }
 
-/// Real-time Pure-Blood Stereo Cloud-Rain Ambience Bed (1.8..4.5 kHz soft rain-mist + delicate droplet patter).
+/// Real-time Pure WaterLife Stereo Cloud-Rain Ambience Bed (1.8..4.5 kHz soft rain-mist + delicate droplet patter).
 pub fn rain_bed_step(mut s: SeqState, inv_sr: f32, wn: f32) -> (f32, f32) {
     let slew: f32 = minf(1.0, inv_sr * (if s.rain.target > s.rain.env { 11.76 } else { 18.18 }))
     s.rain.env = s.rain.env + (s.rain.target - s.rain.env) * slew
@@ -292,7 +292,7 @@ pub fn sing_hook_note(
     }
 }
 
-/// Screaming dual-octave + Phrygian-harmony distorted Blood-Requiem boss-battle lead stack (Bars 14..17)!
+/// Screaming dual-octave + Phrygian-harmony distorted WaterLife-Requiem boss-battle lead stack (Bars 14..17)!
 pub fn sing_requiem_note(
     mut s: SeqState,
     midi_base: i32,

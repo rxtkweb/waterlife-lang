@@ -3056,7 +3056,7 @@ uint64_t blood_ui_clipboard_write(uint64_t host, const uint8_t *text, uint64_t l
 }
 #endif
 
-// Linux has no native caret map: pkg/ui/field_offsets.blood lays the line out in Blood
+// Linux has no native caret map: pkg/ui/field_offsets.blood lays the line out in WaterLife
 // over blood_ui_measure_text when this returns 0.
 uint64_t blood_ui_field_offsets(uint64_t host, const uint8_t *text, uint64_t len, float size,
                                 uint64_t face, const uint64_t *bytes, uint64_t count,

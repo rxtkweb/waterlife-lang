@@ -1949,7 +1949,7 @@ priv fn link_lld_tlsdesc_for_target(
 }
 
 /// Whether the linker a Clang `cc_prog` link for `target` runs lowers x86 TLSDESC in its LTO
-/// backend: the linker the whole driver argv selects (Blood's own `lld` switch, then the
+/// backend: the linker the whole driver argv selects (WaterLife's own `lld` switch, then the
 /// package's `ld_flags`, which follow it, [[ld_flags_effective_linker_override]]), asked for its
 /// version ([[probe_lld_major_cached]] under `cache_dir`). Any `ld_flags` token that is not plain
 /// linker passthrough ([[link_ld_flag_passthrough]]) might move Clang's search or name another

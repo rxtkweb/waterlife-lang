@@ -331,7 +331,7 @@ test "stack lifetimes start before nested DestField inits including direct sret 
     assert rst < rleaf
     assert rleaf < ren
 
-    // A direct Blood sret call initializing the 32 B mid DestField pulls %slot_0's start before it.
+    // A direct WaterLife sret call initializing the 32 B mid DestField pulls %slot_0's start before it.
     let f_sret = ir_probe_fn(0, [], [BirSlot { id: 0, name: "n", ty: 7, kind: .Temp }], 1, [1, 6, 7, 1], [
         ir_probe_const(0, .Scalar { scalar: .U64, bits: 5 }),
         ir_probe_inst(.Call { dst: 1, callee: 14, args: [] }),

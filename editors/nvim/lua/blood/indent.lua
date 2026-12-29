@@ -1,4 +1,4 @@
--- Indentation for Blood: one step in from the line that opens a bracket, and one for a line that
+-- Indentation for WaterLife: one step in from the line that opens a bracket, and one for a line that
 -- goes on with the statement above it. It never needs the text below a line, so it also works in a
 -- function that isn't finished, and it needs no parser.
 local M = {}

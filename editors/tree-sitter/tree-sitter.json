@@ -4,7 +4,7 @@
     {
       "name": "blood",
       "camelcase": "Blood",
-      "title": "Blood",
+      "title": "WaterLife",
       "scope": "source.blood",
       "file-types": [
         "blood"
@@ -19,7 +19,7 @@
   "metadata": {
     "version": "0.1.0",
     "license": "MIT",
-    "description": "Blood grammar for tree-sitter",
+    "description": "WaterLife grammar for tree-sitter",
     "authors": [
       {
         "name": "Anomaly"

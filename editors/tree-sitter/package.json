@@ -1,7 +1,7 @@
 {
   "name": "tree-sitter-blood",
   "version": "0.1.0",
-  "description": "Blood grammar for tree-sitter",
+  "description": "WaterLife grammar for tree-sitter",
   "license": "MIT",
   "repository": {
     "type": "git",

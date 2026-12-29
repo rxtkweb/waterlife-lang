@@ -3339,7 +3339,7 @@ test "a root Grant crosses pure-Blood local members to the FFI and native link i
         pkg_test_put(mut d, "$ws/apps/other/package.blood", "Package { name: \"other\" }")?
         pkg_test_put(mut d, "$ws/apps/other/main.blood", "namespace other; fn main() -> u64 { 0 }")?
         pkg_test_put(mut d, "$ws/package.lock", render_package_lock(PackageLock { deps: [http.clone(), tls.clone()] }))?
-        // Pure-Blood `client` writes the `http` edge the grant's chain starts at, and `app` reaches
+        // Pure WaterLife `client` writes the `http` edge the grant's chain starts at, and `app` reaches
         // it only over an ordinary edge: as member `pkg/client`, or as the root `.` member itself.
         let roots: Vec<str> = [
             "Package { name: \"ws\", src: \"src\", grants: [$grant] }",
@@ -5311,7 +5311,7 @@ test "pkg_discover loads package source workspace.blood while excluding real nes
         assert entered
 
         // External mount root workspace.blood is excluded when it is a real Workspace manifest,
-        // and loaded when it is a Blood source module.
+        // and loaded when it is a WaterLife source module.
         let ext = mem_files()
         let m_ws = ".blood/pkgs/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
         pkg_test_put(mut ext, "r/$m_ws/package.blood", "Package { name: \"ext_ws\" }\n")?
@@ -5493,7 +5493,7 @@ test "upward and downward workspace.blood classification agree across source, em
         assert pkg_has_workspace_manifest(mut sys, "$root/outer/inner/workspace.blood")
         assert pkg_is_regular_workspace_manifest(mut sys, "$root/outer/inner/workspace.blood")
 
-        // Symlinked workspace.blood pointing at a valid Blood source file stays visible without reading.
+        // Symlinked workspace.blood pointing at a valid WaterLife source file stays visible without reading.
         std.os.mkdir_all("$root/sym_src/sub")?
         pkg_test_put(mut sys, "$root/sym_src/real_source.blood", "namespace sym\n\npub fn ok() -> u64 { 1 }\n")?
         provide { PkgMountLink } { let _ = PkgMountLink.symlink("$root/sym_src/real_source.blood", "$root/sym_src/workspace.blood")? }

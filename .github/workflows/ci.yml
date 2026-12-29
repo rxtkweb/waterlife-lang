@@ -1,7 +1,7 @@
 name: ci
 
 # The public CI for anomalyco/blood. Every non-draft pull request runs `check` (`blood-dev kaizen --strict`,
-# its Blood self-tests, and the public installer and shell-tool self-tests). A PR that touches
+# its WaterLife self-tests, and the public installer and shell-tool self-tests). A PR that touches
 # compiler inputs runs `stage1-build` (the pinned seed loads the bootstrap closure listed in
 # `tools/bootstrap-members.txt`, builds this PR's compiler and uploads `blood-stage1`), followed in
 # parallel by `compiler-build` (downstream validation), `compiler-tests` (PR compiler and std tests
@@ -24,7 +24,7 @@ name: ci
 # .github/release/seed.sh: unauthenticated curl first, checked against its SHA-256 pin.
 #
 # `stage1-build`, `apps-check`, and `ui-preview` run on 16 vCPU / 64 GB runners; the remaining
-# Linux Blood jobs run on 8 vCPU / 32 GB runners (the build peaks near 10 GB and focused tests
+# Linux WaterLife jobs run on 8 vCPU / 32 GB runners (the build peaks near 10 GB and focused tests
 # near 12.4 GB). Same-repo PRs perform restore-only exact-key lookups (no cache writes on PRs)
 # for Stage-1 and apt caches. `merge_group` restores exact-key Stage-1 only (apt stays cold);
 # fork PRs and `workflow_dispatch` restore nothing and build cold. Trusted `push`/`schedule` runs on `dev` of `anomalyco/blood` build cold and
@@ -1390,7 +1390,7 @@ jobs:
           blood --db "$RUNNER_TEMP/seed-check-db" load --stage-only .
 
   # Builds the ui-preview Wasm module and runs its replay harness, the host C header test, the
-  # Windows DXIL manifest check, and the pkg/ui* headless Blood tests on the PR's Stage-1 compiler.
+  # Windows DXIL manifest check, and the pkg/ui* headless WaterLife tests on the PR's Stage-1 compiler.
   ui-preview:
     name: ui-preview (wasm32 build + replay, Linux)
     needs: [scope, stage1-build]

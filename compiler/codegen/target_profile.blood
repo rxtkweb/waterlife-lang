@@ -1,6 +1,6 @@
-/// Single source of truth for Blood's eighteen machine profiles.
+/// Single source of truth for WaterLife's eighteen machine profiles.
 ///
-/// `TargetSpec` closes Blood's twenty supported targets, and `TargetSpec.profile` projects every
+/// `TargetSpec` closes WaterLife's twenty supported targets, and `TargetSpec.profile` projects every
 /// `TargetProfile` using pure `Copy` enum fields (zero `str` fields, zero heap allocation).
 /// `TARGET_PROFILES` lists the eighteen machine profiles in canonical order; both `compiler` and
 /// `blood.drive_core` project from here instead of repeating OS or triple switches.

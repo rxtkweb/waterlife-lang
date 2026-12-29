@@ -633,7 +633,7 @@ priv fn project_store_cache_anchor(db: str, mut ctx: HcSafeRootCtx) -> Option<st
 }
 
 /// Opens `db` (relative or absolute) when it is a real `euid`-owned
-/// Blood store with a `k2/` directory, populating `ps` with descriptors and allowed root specs
+/// WaterLife store with a `k2/` directory, populating `ps` with descriptors and allowed root specs
 /// for the rebuildable project-store caches that exist:
 /// - `k2-objects` (`o<64hex>.o`, `c<64hex>.o`, `o<64hex>.pgo` via `blood.emit.blob_path(..., BlobKind.Pgo, ...)`, matching `host_cache_objs_entry_ok`, plus plan/shard/scan metadata matching `host_cache_k2_objs_meta_entry_ok`)
 /// - `k2-objects/object_receipt` (`.k2r`, `.k2g`, and workspace-local `.glueset` evidence)
@@ -1434,7 +1434,7 @@ priv fn hc_render_err(msg: str, fmt: blood.diag.RenderFormat) -> blood.diag.Rend
 }
 
 /// Execute `blood cache prune [--max-gb N] [--dry-run]` (`StorePolicy.NoStore`), accounting
-/// for host cache roots and (when `db` is non-empty and an existing real Blood store) the active
+/// for host cache roots and (when `db` is non-empty and an existing real WaterLife store) the active
 /// project store's rebuildable caches (`k2-objects`, `k2-objects/object_receipt`,
 /// `k2-objects/finished`, `k2-objects/thinlto`, `k2-objects/dev-provider{,/objects}`,
 /// `k2-objects/dev-x64/provider`,

@@ -7,7 +7,7 @@
 @font-face{font-family:"HemoMono";src:url("../fonts/hemo/jbmono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:"HemoMono";src:url("../fonts/hemo/jbmono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;}
 @font-face{font-family:"HemoMono";src:url("../fonts/hemo/jbmono-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;}
-/* ═════════ MIDNIGHT COTTON-CANDY KAWAII MODE · Hemo-chan the Blood God ═════════ */
+/* ═════════ MIDNIGHT COTTON-CANDY KAWAII MODE · Hemo-chan the WaterLife God ═════════ */
 html[data-hemo-mode="1"] {
   --hm-display: "HemoFredoka", "HemoMPlus", ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", sans-serif;
   --hm-body: "HemoMPlus", ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", sans-serif;
@@ -632,7 +632,7 @@ html[data-hemo-mode="1"] :is(.bs-stamp, .bs-copy, .bs-rail-link, .bs-corner-btn,
   animation: hm-burst-ring 380ms cubic-bezier(.2, .8, .3, 1) both;
 }
 @keyframes hm-burst-ring { 0% { transform: scale(.25); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
-/* Each piece's arc is solved in Blood and arrives as way-points --p1..--p7. */
+/* Each piece's arc is solved in WaterLife and arrives as way-points --p1..--p7. */
 .hm-burst-piece { animation: hm-burst-fly 900ms linear both, hm-burst-pop 900ms linear both; }
 @keyframes hm-burst-fly {
   0% { translate: 0 0; } 7% { translate: var(--p1); } 14% { translate: var(--p2); } 26% { translate: var(--p3); }

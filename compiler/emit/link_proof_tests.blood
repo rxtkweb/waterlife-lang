@@ -2829,7 +2829,7 @@ test "lp_plan_output_companions Staged ok:false continues populating sidecars" {
         assert p_st.sidecars.pdb is .Some(blood.drive_core.StagedSidecar { present: .Some(true), .. })
         assert c_st.len() == 2
 
-        // External, the mode when Blood manages no PDB for a COFF target: the `.lib` is still published.
+        // External, the mode when WaterLife manages no PDB for a COFF target: the `.lib` is still published.
         let c_ext: Vec<OutputFileStamp> = []
         let a_ext: Vec<str> = []
         let p_ext = lp_plan_output_companions(plan, plan.knobs, st_dll, .External, .Staged, mut c_ext, mut a_ext, mut disk)

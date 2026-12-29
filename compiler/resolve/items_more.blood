@@ -385,7 +385,7 @@ pub fn item_target_mask(c: Ctx, attrs: Vec<blood.SurfaceAttr>) -> (u8, Vec<blood
 }
 
 /// Service operations keep source order and carry the symbol, C variadic boundary and
-/// suspension into the wire row. A Blood op's written `from` rides its row (b4188): access
+/// suspension into the wire row. A WaterLife op's written `from` rides its row (b4188): access
 /// judges the caller on the signature's own word (b3830) and the driver holds every layer to
 /// it. An extern-bound op's C body cannot be held to a row, so a `from` there stays refused.
 /// The enclosing service's own bound hash when `c.names` holds it. Services disable `allow_self`,

@@ -1,5 +1,5 @@
 /// Cross-checks hardware SHA-1 block compression (`try_crypto_sha1_blocks`, wired through
-/// `sha1_compress_hw`) against the pure-Blood compressor, and checks that it declines without
+/// `sha1_compress_hw`) against the pure WaterLife compressor, and checks that it declines without
 /// touching the chaining state where the target lacks it. FIPS 180-4 vectors and streaming parity
 /// live in `sha1_tests.blood`.
 namespace std.crypto;

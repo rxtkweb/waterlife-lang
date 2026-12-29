@@ -192,7 +192,7 @@ test "ANALYZE sqlite_stat tables allow writes and DROP while rejecting DDL" {
         defer std.r#test.TempDir.close_quiet(move tmp)
         let dir = std.r#test.TempDir.path(tmp)
 
-        // Pure-Blood path (independent of whether stock sqlite3 is installed).
+        // Pure WaterLife path (independent of whether stock sqlite3 is installed).
         let path = "$dir/stat-pure.sqlite"
         {
             let db = Database.open_writer(path, "")?
@@ -747,7 +747,7 @@ test "read-only metadata parses valid ON CONFLICT clauses while writes reject th
                 "ALTER TABLE t ALTER COLUMN a SET NOT NULL ON CONFLICT REPLACE",
             ) is .Some(.Unsupported)
         }
-        // Pure-Blood autoindex checks (run even when stock sqlite3 is absent).
+        // Pure WaterLife autoindex checks (run even when stock sqlite3 is absent).
         // Inject the implicit autoindex row with empty sql (stored as NULL) so
         // open_writer cannot fail solely from a missing autoindex reservation.
         let pure_rep = "$dir/pure-replace.sqlite"

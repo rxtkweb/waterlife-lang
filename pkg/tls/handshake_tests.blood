@@ -2237,7 +2237,7 @@ test "a session that neither sends nor receives data still refuses the KeyUpdate
     }
 }
 
-/// Both ends of one connection as Blood holds them, every direction at record 0: `a` writes
+/// Both ends of one connection as WaterLife holds them, every direction at record 0: `a` writes
 /// with the secret `b` reads with, and the other way round.
 priv fn hs_blood_pair(suite: CipherSuite) -> (Session, Session) {
     let a_to_b: [u8; 48] = [0x33; 48]

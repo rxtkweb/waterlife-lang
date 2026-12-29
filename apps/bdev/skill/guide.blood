@@ -1103,7 +1103,7 @@ priv fn guide_load_excluded_terms(root: str) -> Result<Vec<GuideExclude>, str> n
     .Ok(out)
 }
 
-/// The smallest Blood raw string literal that contains `s` (at least one `#`).
+/// The smallest WaterLife raw string literal that contains `s` (at least one `#`).
 priv fn guide_raw_str(s: str) -> str {
     let h: str = "#"
     while std.text.contains(s, std.text.concat("\"", h)) { h.push("#") }

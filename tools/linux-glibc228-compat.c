@@ -1,5 +1,5 @@
 /*
- * tools/linux-glibc228-compat.c — glibc 2.28 compatibility for Linux x86_64 and arm64 Blood compiler
+ * tools/linux-glibc228-compat.c — glibc 2.28 compatibility for Linux x86_64 and arm64 WaterLife compiler
  * release link only.
  *
  * The release link passes --wrap=posix_spawn_file_actions_addchdir_np (glibc 2.29+) so

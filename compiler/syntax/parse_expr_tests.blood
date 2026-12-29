@@ -295,7 +295,7 @@ test "catch arm lists keep every arm, the pass-on marker, and refuse an empty or
     assert expr_reject_at("try { f() } catch { x => ? }")? == 27;
 }
 
-/// `while c { body }` is stored as Blood stores it: `loop { if c { body; continue } else { break } }`.
+/// `while c { body }` is stored as WaterLife stores it: `loop { if c { body; continue } else { break } }`.
 /// resolve's control pass accepts any loop/block/recur shape, so a desugaring that dropped the
 /// `Recur` would compile as a single iteration with every test still green.
 test "a while keeps SurfaceExprKind.While with its condition and body block" {

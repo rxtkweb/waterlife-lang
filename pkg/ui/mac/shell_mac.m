@@ -14,8 +14,8 @@
 // - Headless offscreen Metal mode (--headless-render <png> [--frames N]); silent/inbox-only by
 //   default, or driven by a fixed smoke script when BLOOD_UI_HEADLESS_SCRIPT=1 (never wakes displays!)
 //
-// G5 landed, but an @export takes scalars only and cannot reach the Blood host it steps (ui.md G9),
-// so the Blood-owned poll loop drains this inbox; NSWindow/NSView callbacks will call
+// G5 landed, but an @export takes scalars only and cannot reach the WaterLife host it steps (ui.md G9),
+// so the WaterLife-owned poll loop drains this inbox; NSWindow/NSView callbacks will call
 // blood_ui_step(host) once G9 lands. HostEvent, QuadInst, ImageInst and TextRun keep the layouts
 // ui_types.h derives from pkg/ui/gpu_abi.blood.
 #if !__has_feature(objc_arc)
@@ -132,7 +132,7 @@ typedef struct MacShell {
     bool               overlay_hits_explicit;
     // Main-thread-only: true while pointer hover last routed to a hosted sibling (latches one leave event).
     bool               pointer_on_sibling;
-    // Drag owner latched at Left/Right/OtherMouseDown (main thread only): 0 none, 1 Blood, 2 hosted sibling.
+    // Drag owner latched at Left/Right/OtherMouseDown (main thread only): 0 none, 1 WaterLife, 2 hosted sibling.
     uint8_t            left_drag_owner;
     uint8_t            right_drag_owner;
     uint8_t            middle_drag_owner;
@@ -1440,7 +1440,7 @@ static _Thread_local bool     tl_test_ime_skip_saw_repeat = false;
 
 static uint32_t translate_mods(NSEventModifierFlags flags);
 
-// Maps standard Edit menu responder actions to the EV_KEY chords Blood handles for keyboard
+// Maps standard Edit menu responder actions to the EV_KEY chords WaterLife handles for keyboard
 // shortcuts (shared by action dispatch and NSUserInterfaceValidations).
 static bool ui_edit_action_key(SEL action, uint32_t *mods_out, int32_t *ch_out, int32_t *kc_out) {
     uint32_t mods = UI_MOD_CMD;
@@ -2098,7 +2098,7 @@ static bool visit_pick_reopen_shell(void *ptr, void *ctx_ptr) {
     (void)sender;
     // shell_mac.m pumps AppKit with nextEventMatchingMask: rather than [NSApp run], so returning
     // NSTerminateLater would block inside AppKit's nested NSModalPanelRunLoopMode loop; returning
-    // NSTerminateCancel returns immediately so Blood receives EV_QUIT(UI_QUIT_APP).
+    // NSTerminateCancel returns immediately so WaterLife receives EV_QUIT(UI_QUIT_APP).
     uint32_t live = fan_out_quit_app();
     return live > 0u ? NSTerminateCancel : NSTerminateNow;
 }
@@ -2112,7 +2112,7 @@ static bool visit_pick_reopen_shell(void *ptr, void *ctx_ptr) {
     (void)replyEvent;
     // AppKit's default kAEQuitApplication handler calls terminate:, which turns
     // applicationShouldTerminate:'s NSTerminateCancel into userCanceledErr (-128) even when
-    // Blood proceeds to exit. Deliver EV_QUIT(UI_QUIT_APP) directly and leave the reply at noErr;
+    // WaterLife proceeds to exit. Deliver EV_QUIT(UI_QUIT_APP) directly and leave the reply at noErr;
     // because the host has no async quit-reply callback, a quit later declined by the app also
     // answers noErr.
     // Skip fan_out_quit_app() when no live windowed shell is open so an open headless shell does
@@ -2573,7 +2573,7 @@ static bool event_matches_edit_char(NSEvent *e, unichar lower, bool has_cmd) {
     return ign.length == 1 && ascii_lower([ign characterAtIndex:0]) == lower;
 }
 
-// Matches one of the six nil-target Edit items Blood handles itself (ui_edit_action_key) and writes
+// Matches one of the six nil-target Edit items WaterLife handles itself (ui_edit_action_key) and writes
 // its canonical (mods, ch) chord so remapped equivalents and non-Latin layouts deliver the chord
 // edit_core.blood expects while other Edit items (Emoji & Symbols, Dictation, custom) still run.
 static bool match_blood_edit_key(NSEvent *e, uint32_t *mods_out, int32_t *ch_out) {
@@ -2617,8 +2617,8 @@ static bool match_blood_edit_key(NSEvent *e, uint32_t *mods_out, int32_t *ch_out
 }
 
 // Dispatches a Cmd or Globe key equivalent through the main menu bar. Stops before the Edit submenu
-// on Blood-owned Edit items (Cmd+Z/Shift+Z/X/C/V/A, or their remapped equivalents) so the caller
-// delivers their canonical chord to Blood instead of AppKit or an obscured hosted sibling view.
+// on WaterLife-owned Edit items (Cmd+Z/Shift+Z/X/C/V/A, or their remapped equivalents) so the caller
+// delivers their canonical chord to WaterLife instead of AppKit or an obscured hosted sibling view.
 // When `skip_close_key` is true (a Cmd chord addressed to a non-key tabbed window), skips the
 // Window submenu on W/keyCode 13 without mutating `g_close_menu_item` or closing the key window.
 static bool menu_bar_perform_key(NSEvent *e, bool skip_close_key) {
@@ -3480,7 +3480,7 @@ static uint64_t blood_ui_poll_impl(
                         NSView *hit_v = nil;
                         if (is_btn_drag && *owner_ptr != 0u) {
                             // Route drags by the owner latched at MouseDown so drags crossing the
-                            // Blood / hosted-NSView boundary never stall or get hijacked mid-gesture.
+                            // WaterLife / hosted-NSView boundary never stall or get hijacked mid-gesture.
                             NSView *drag_sib = (*owner_ptr == 2u && has_sibling)
                                 ? hosted_sibling_root(dst, *sib_ptr) : nil;
                             if (*owner_ptr == 2u && drag_sib == nil) *sib_ptr = nil;
@@ -3540,7 +3540,7 @@ static uint64_t blood_ui_poll_impl(
                             *owner_ptr = 1u;
                             *sib_ptr = nil;
                             dst->pointer_on_sibling = false;
-                            // Route clicks on an active Blood overlay straight to Blood without
+                            // Route clicks on an active WaterLife overlay straight to WaterLife without
                             // forwarding to AppKit so they never leak through to occluded sibling NSViews.
                             if (dst->metal_view) {
                                 NSPoint pt = [dst->metal_view convertPoint:e.locationInWindow fromView:nil];
@@ -3682,7 +3682,7 @@ static uint64_t blood_ui_poll_impl(
                         int32_t hw_kc = (int32_t)e.keyCode;
                         uint32_t ign_scalar = first_scalar(e.charactersIgnoringModifiers);
                         // Cmd and Globe chords owned by the menu bar run there and nowhere else;
-                        // Blood-owned Edit chords stay with Blood fields when no sibling has focus.
+                        // WaterLife-owned Edit chords stay with WaterLife fields when no sibling has focus.
                         // Release borrow before menu dispatch and re-borrow in case it closed.
                         bool by_menu = false;
                         bool is_edit = false;

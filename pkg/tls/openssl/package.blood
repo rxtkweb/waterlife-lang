@@ -9,8 +9,8 @@
 ///   `needs`, ignores `open_client`'s `seed`, and does not obey a mocked `std.sys.Random`.
 ///
 /// Trust boundary: `ffi` compiles `tls_shim.c` and dynamically links `libssl` and `libcrypto` on
-/// Linux. Native code executes with full host process privileges; Blood does not sandbox foreign
-/// libraries. Blood code in this package uses zero `std.Unsafe` and restricts `ffi.symbols` to the
+/// Linux. Native code executes with full host process privileges; WaterLife does not sandbox foreign
+/// libraries. WaterLife code in this package uses zero `std.Unsafe` and restricts `ffi.symbols` to the
 /// exact 12 `blood_tls_*` entry points. Consumers must opt in explicitly with
 /// `Dep { name: "tls.openssl", allow_ffi: true, caps: [.Fs, .Random] }` and wire
 /// `provide { tls.openssl.Sys, tls.openssl.Live }` at an authorized root.

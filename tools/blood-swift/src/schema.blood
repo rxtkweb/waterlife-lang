@@ -58,14 +58,14 @@ pub struct RecordDecl {
     name: str,
     fields: Vec<Field>,
     /// A flat record crosses as its fields in order, never as a C struct: `abi.Swift` derives
-    /// one for a plain Blood record with no `@repr`.
+    /// one for a plain WaterLife record with no `@repr`.
     flat: bool = false,
 }
 
 pub struct EnumCase {
     name: str,
     value: i64,
-    /// The Blood variant this Swift case came from, when a derive wrote the case.
+    /// The WaterLife variant this Swift case came from, when a derive wrote the case.
     blood: str = "",
 }
 
@@ -105,7 +105,7 @@ pub struct FnDecl {
     error: Option<str>,
     /// The exact C symbol the shim exports; the header must declare it with this signature.
     symbol: str,
-    /// The Blood definition a derived shim calls (`geometry.distance`).
+    /// The WaterLife definition a derived shim calls (`geometry.distance`).
     path: str = "",
 }
 

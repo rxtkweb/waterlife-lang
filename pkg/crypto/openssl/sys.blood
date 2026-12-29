@@ -1,16 +1,16 @@
 /// EARLY PRE-ALPHA and UNAUDITED bindings. Do not treat as audited or FIPS-validated.
-/// APIs will change. Upstream OpenSSL `libcrypto` is maintained separately; these Blood bindings
+/// APIs will change. Upstream OpenSSL `libcrypto` is maintained separately; these WaterLife bindings
 /// and `crypto_shim.c` are unaudited.
 ///
 /// Narrow C-ABI bindings to `crypto_shim.c` (Linux OpenSSL 3.0+ `libcrypto`).
 ///
 /// Trust boundary:
 /// - Linking this package compiles `crypto_shim.c` and runs trusted native code from `libcrypto`
-///   (`allow_ffi: true` in downstream `Dep` / `Grant`); Blood does not sandbox foreign C code.
+///   (`allow_ffi: true` in downstream `Dep` / `Grant`); WaterLife does not sandbox foreign C code.
 /// - Every raw operation on `Sys` is `priv fn`, so callers outside `pkg/crypto/openssl` can reach
 ///   `libcrypto` only through `Live`, which validates inputs, lengths, and context lifetime before
 ///   crossing the C boundary.
-/// - Zero `std.Unsafe` in Blood code: all crossings use slices, integer scalars, and a private
+/// - Zero `std.Unsafe` in WaterLife code: all crossings use slices, integer scalars, and a private
 ///   opaque handle.
 /// - `Sys` is `shareable` assuming a thread-safe OpenSSL 3 `libcrypto` build: each per-`provide`
 ///   context holds an isolated `OSSL_LIB_CTX` and immutable pre-fetched algorithm handles, every

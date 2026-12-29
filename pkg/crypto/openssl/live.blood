@@ -1,5 +1,5 @@
 /// EARLY PRE-ALPHA and UNAUDITED bindings. Do not treat as audited or FIPS-validated.
-/// APIs will change. Upstream OpenSSL `libcrypto` is maintained separately; these Blood bindings
+/// APIs will change. Upstream OpenSSL `libcrypto` is maintained separately; these WaterLife bindings
 /// and `crypto_shim.c` are unaudited.
 ///
 /// Linux OpenSSL 3.0+ `crypto.Crypto` layer (`Live`) backed by `Sys`.
@@ -214,7 +214,7 @@ priv fn run_aes_gcm_open(
 ///   fails closed with `crypto.Error.Backend` after input validation (`ed25519_verify` returns
 ///   `false`).
 /// - **Concurrency and teardown:** `Live` holds the immutable, thread-safe context handle in a
-///   non-copyable `std.sync.Atomic<u64>` with no per-call Blood-side lock (OpenSSL's
+///   non-copyable `std.sync.Atomic<u64>` with no per-call WaterLife-side lock (OpenSSL's
 ///   `OPENSSL_thread_stop_ex` may acquire an internal OpenSSL lock), never lets it escape, and
 ///   consumes it once via `defer` when the `provide` scope exits. Forked tasks borrow that state
 ///   rather than copying it, so the compiler rejects tasks that could outlive `provide` into an

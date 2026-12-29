@@ -1,4 +1,4 @@
-/// Pure-Blood Windows ConPTY backend for `pkg/pty` (`std.os.target() is .Windows`).
+/// Pure WaterLife Windows ConPTY backend for `pkg/pty` (`std.os.target() is .Windows`).
 ///
 /// Calls `kernel32.dll` directly through the `@target(os: "windows")` entries on `PtySys` with
 /// zero `unsafe` and zero C glue:

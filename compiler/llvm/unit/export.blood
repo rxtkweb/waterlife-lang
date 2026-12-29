@@ -518,7 +518,7 @@ priv struct ExportWrapperCtx {
 
 priv fn ExportWrapperCtx.bare() -> ExportWrapperCtx { ExportWrapperCtx {} }
 
-/// Emit an external `ccc` C-callable entry wrapper `@<c_name>` calling Blood's `fastcc` `fn_sym`.
+/// Emit an external `ccc` C-callable entry wrapper `@<c_name>` calling WaterLife's `fastcc` `fn_sym`.
 /// Pure leaf exports skip TLS and frame setup entirely. All other exports adopt any foreign-thread
 /// arena lazily on first `std.rt.arena_alloc` (matching C callback trampolines), emitting zero
 /// `posix_memalign` calls in the wrapper and skipping restore/teardown whenever `@__blood_arena_base`
@@ -955,7 +955,7 @@ priv fn push_cont_restore_blocks(
 /// stack-cap unwind and write it back afterward). A Darwin EH unwind from the body's `invoke`
 /// reaches the same `%csnode`; it cannot run during the plain `call`s to the `noinline nounwind`
 /// arena teardown helpers. This keeps `EXPORT_FRAME_WORDS == 12`; host and `--emit dylib` must be
-/// built by the same Blood version (both agree on the 512-byte `@__blood_rt_tls` layout, via a
+/// built by the same WaterLife version (both agree on the 512-byte `@__blood_rt_tls` layout, via a
 /// `[512 x i8]` direct import or the host TLS accessor on Mach-O). Wasm traps
 /// (`WebAssembly.RuntimeError`) bypass `done:` and this restore on the single-threaded target.
 /// Together with static `own` rejection of `may_interrupt` `@export`/`@c_fn` bodies,
@@ -1130,7 +1130,7 @@ priv fn export_framed_wrapper(
 }
 
 /// A runtime hook that emits a bare wrapper with no `_setjmp` trap firewall and no export frame.
-/// Each variant stays bare because its symbol is called from inside an existing Blood frame or
+/// Each variant stays bare because its symbol is called from inside an existing WaterLife frame or
 /// runs as a runtime-internal dispatch target:
 /// - `ScopeUnwind`: `blood_rt_scope_unwind` unwinds a scope while the caller's frame is live.
 /// - `Atfork`: `blood_rt_lockdep_atfork_child` runs in the child after `fork`.
@@ -1258,7 +1258,7 @@ priv fn emit_export_wrapper_plan_at(m: BirModule, mut e: Emit, target: LlvmTarge
     // An embedded library refuses one call instead of killing its host: every entry the process can
     // reach gets the trap firewall, and an arena the thread opened stays with the thread. Each
     // guarded entry arms its own boundary even under an outer one, so a trap never `_longjmp`s
-    // across the C frames between two Blood entries ([[cdylib_firewall]]). The exceptions are
+    // across the C frames between two WaterLife entries ([[cdylib_firewall]]). The exceptions are
     // `signal_safe` callbacks and bare runtime hooks ([[bare_runtime_export_hook]]), which
     // emit a bare wrapper, and a provably trap-free pure leaf ([[export_trap_free_leaf]]), which
     // skips the boundary because it cannot trap but still calls `@__blood_trap_guard_reset()`.

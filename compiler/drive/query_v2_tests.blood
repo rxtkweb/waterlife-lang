@@ -7911,11 +7911,11 @@ test "member hint, checkout manifest probe, and dir build entry distinguish sour
         assert hint_src is .Some(msg) && msg.contains("blood load .")
         assert query_v2_load_member_hint(mut disk, "$ws/pkg/dual", ws) is .None
 
-        // checkout_dir_has_manifest rejects a dir holding only a Blood source workspace.blood, and accepts real manifests.
+        // checkout_dir_has_manifest rejects a dir holding only a WaterLife source workspace.blood, and accepts real manifests.
         assert !checkout_dir_has_manifest("$ws/pkg/repro/src")
         assert checkout_dir_has_manifest(ws)
 
-        // qv2_read_dir_build_entry reports missing package.blood for a dir holding a Blood source workspace.blood,
+        // qv2_read_dir_build_entry reports missing package.blood for a dir holding a WaterLife source workspace.blood,
         // and reports workspace root without package.blood for a real Workspace manifest (System and Mem "." disks).
         match qv2_read_dir_build_entry(mut disk, "$ws/pkg/repro/src", "pkg/repro/src") {
             .Err { error } => assert error.contains("no package.blood found") && !error.contains("workspace root without a package.blood")

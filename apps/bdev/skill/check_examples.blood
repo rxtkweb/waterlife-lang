@@ -1,4 +1,4 @@
-/// `blood-dev check-examples [--idioms] [--blood BIN]`: proves what the Blood skill teaches.
+/// `blood-dev check-examples [--idioms] [--blood BIN]`: proves what the WaterLife skill teaches.
 /// Copies `std`, `pkg/abi` and the skill's examples into a fresh
 /// temporary snapshot with a fresh `--db` store, then checks and tests every example with the
 /// ordinary unfrozen verbs of `$BLOOD` (default `blood` on `PATH`; `--blood` overrides), run

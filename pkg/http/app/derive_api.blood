@@ -1,4 +1,4 @@
-/// Comptime `@derive(http.Api)` deriver lowering a pure Blood `service` transparently onto
+/// Comptime `@derive(http.Api)` deriver lowering a pure WaterLife `service` transparently onto
 /// ordinary Rung 2 HTTP types and functions (`{T}.Http`, `{T}.Http.Routes`, `{T}.Http.Route`,
 /// `{T}.Http.Url`, `{T}.Http.Url.<op>`, `{T}.Http.Routes.register`,
 /// `impl http.ApiTable for {T}.Http.Routes`, `{T}.Http.Url.of`, `{T}.Http.contract`,

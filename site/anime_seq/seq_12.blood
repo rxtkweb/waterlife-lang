@@ -158,7 +158,7 @@ pub fn arrange_parts(mut s: SeqState, mut c: ArrangeCtx) {
                     c.ev_bell = maxf(c.ev_bell, 0.28 * cel_boost)
                 }
             }
-            // 3) Front-and-center Pure-Blood Lush Human Vocoded Singing Solo -> Bar 13 Sky-Shattering C7 Belt!
+            // 3) Front-and-center Pure WaterLife Lush Human Vocoded Singing Solo -> Bar 13 Sky-Shattering C7 Belt!
             let v_note: VocNoteSpec = rain_solo_note(c.v_id, c.bar, c.step)
             if v_note.midi > 0i32 {
                 let is_belt: bool = c.bar == 13i32 && c.step >= 8i32
@@ -194,7 +194,7 @@ pub fn arrange_parts(mut s: SeqState, mut c: ArrangeCtx) {
             }
         } else {
             // Bars 14..17: DARK PHRYGIAN BLOOD-REQUIEM BOSS-BATTLE APOCALYPSE!!
-            // 1) Screaming dual-octave distorted minor-Phrygian Blood-Requiem lead + dark 3rd harmony across all 17 variants!
+            // 1) Screaming dual-octave distorted minor-Phrygian WaterLife-Requiem lead + dark 3rd harmony across all 17 variants!
             let (rm, rl) = requiem_boss_note_for_variant(c.v_id, c.bar, c.step)
             sing_requiem_note(mut s, rm, rl, c.tr, c.step, c.chord)
 

@@ -1,4 +1,4 @@
-/// `blood_swift`: generate Swift bindings and SwiftPM packaging from a Blood C ABI.
+/// `blood_swift`: generate Swift bindings and SwiftPM packaging from a WaterLife C ABI.
 namespace blood_swift;
 
 pub const VERSION: str = "blood_swift 0.1.0"

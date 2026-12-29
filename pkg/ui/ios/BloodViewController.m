@@ -88,8 +88,8 @@ static void setTextInputResponder(BloodElement *e, UITextField *input) {
 }
 @end
 
-// Active synchronous borrows keyed by Blood handle (main thread only).
-// Never interpret a Blood integer as a native pointer.
+// Active synchronous borrows keyed by WaterLife handle (main thread only).
+// Never interpret a WaterLife integer as a native pointer.
 static NSMapTable<NSNumber *, BloodSurface *> *activeSurfaces(void) {
     static NSMapTable<NSNumber *, BloodSurface *> *table;
     static dispatch_once_t once;
@@ -237,7 +237,7 @@ static int32_t fixed(CGFloat x) { return (int32_t)lrint(x * 16); }
 
 - (instancetype)initWithFrame:(CGRect)frame {
     if (!(self = [super initWithFrame:frame])) return nil;
-    // Only the system input session lives here. Blood paints the entire field.
+    // Only the system input session lives here. WaterLife paints the entire field.
     _input = [[UITextField alloc] initWithFrame:CGRectZero];
     _input.autocorrectionType = UITextAutocorrectionTypeNo;
     _input.isAccessibilityElement = NO;
@@ -333,7 +333,7 @@ static int32_t fixed(CGFloat x) { return (int32_t)lrint(x * 16); }
     return NSMakeRange(uStart, uLen);
 }
 
-// Mirrors Blood's focused field text and selection into the hidden UITextField.
+// Mirrors WaterLife's focused field text and selection into the hidden UITextField.
 - (void)mirror:(BOOL)edited {
     if (!_fieldText) return;
     BOOL switched = _mirrored != _field;

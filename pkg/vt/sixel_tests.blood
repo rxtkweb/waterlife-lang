@@ -1,4 +1,4 @@
-/// Unit tests for the pure-Blood DEC Sixel graphics decoder (`protocol/sixel.blood`).
+/// Unit tests for the pure WaterLife DEC Sixel graphics decoder (`protocol/sixel.blood`).
 namespace vt
 
 priv fn sx_t_decode(payload: [u8], options: SixelOptions) -> SixelImage {

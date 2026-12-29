@@ -58,7 +58,7 @@ test "nested block comments in Rust, Swift, Haskell, and OCaml; Zig and Blood ha
     let cb: Counts = count_str("a.rs", src)
     assert cb.lines == 9u64 && cb.comments == 7u64 && cb.blanks == 1u64 && cb.code == 1u64
     assert count_str("a.swift", src) == cb
-    // Zig and Blood only support `//` line comments; `/*` must not trap subsequent lines.
+    // Zig and WaterLife only support `//` line comments; `/*` must not trap subsequent lines.
     let cz: Counts = count_str("a.zig", "\\\\/*\nconst x = 1;\n")
     assert cz.lines == 2u64 && cz.code == 2u64 && cz.comments == 0u64 && cz.blanks == 0u64
     let cz_blk: Counts = count_str("b.zig", src)
@@ -651,7 +651,7 @@ test "streaming giant >256 KiB single-line comments and chunk-boundary delimiter
         let c3: Counts = (count_file(std.path.OsPath.from_str(p3), spec_of("split_close.rs"), mut rbuf)?) ?? Counts.zero()
         assert c3.lines == 4u64 && c3.code == 3u64 && c3.comments == 1u64
 
-        // Blood block-string closer (6-byte lookahead) and `r#"""#` opener across READ_CHUNK.
+        // WaterLife block-string closer (6-byte lookahead) and `r#"""#` opener across READ_CHUNK.
         let blood_sp = spec_of("a.blood")
         let p4 = "$dir/split_block.blood"
         let v4: Vec<u8> = Vec.with_capacity_u8(READ_CHUNK + 64)
@@ -2540,7 +2540,7 @@ test "Blood block strings keep inner quotes from turning later comments into cod
         (b"let s = expr\"\"\"\n  \"\n\"\"\"\n// c\n", (4, 3, 1)),
         (b"let s = xbr\"\"\"\n  \"\n\"\"\"\n// c\n", (4, 3, 1)),
         (b"let s = r#b\"\"\"\n  \"\n\"\"\"\n// c\n", (4, 3, 1)),
-        // Raw strings (`F_RAW_H`) win over `"""`; Blood has no raw block-string form.
+        // Raw strings (`F_RAW_H`) win over `"""`; WaterLife has no raw block-string form.
         (b"let s = r#\"\"\"\"#\n// after\n", (2, 1, 1)),
         (b"let s = r#\"\"\"#\n// after\n", (2, 1, 1)),
         (b"let s = r#\"\"\"\n\"\"\"\n// in 1\n// in 2\n\"#\n// out\n", (6, 5, 1)),
@@ -2636,7 +2636,7 @@ test "Blood string interpolation holes and prefix rules stay balanced across chu
         (b"let s = r#b\"${r#\"\"\"\"#}\"\n// after\n", (2, 1, 1)),
         (b"let s = r#c\"${r#\"\"\"\"#}\"\n// after\n", (2, 1, 1)),
         (b"let s = \"${r#b\"${\"}\"}\"}\"\n// after\n", (2, 1, 1)),
-        // Blood has no `br`/`cr` raw strings and skips `r#` escaped-identifier tags (one per row).
+        // WaterLife has no `br`/`cr` raw strings and skips `r#` escaped-identifier tags (one per row).
         (b"let s = br\"\"\"\n  \"\n\"\"\"\n// c\n", (4, 3, 1)),
         (b"let s = cr\"\"\"\n  \"\n\"\"\"\n// c\n", (4, 3, 1)),
         (b"let s = r#r\"\"\"\n  \"\n\"\"\"\n// c\n", (4, 3, 1)),

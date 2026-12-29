@@ -68,7 +68,7 @@ pub const RT_HELPERS: [RtName; 38] = [
     RtName { name: compiler.ForkHelper.Release.symbol(), need: RtNeed.TaskBox },
 ]
 
-/// One C call link rewrites into a Blood helper: the symbol the emitter never declares
+/// One C call link rewrites into a WaterLife helper: the symbol the emitter never declares
 /// (compiler/llvm/ir/preamble.blood skips it), the helper that replaces it, the need that rules the marker's
 /// shape, and the FfiKind access stamps a declaration of the symbol with. Only `blood_arg`
 /// remains (live via `std.sys.SystemEnv.arg` -> `std.os.Argv.get` in `std/sys/host.blood`).

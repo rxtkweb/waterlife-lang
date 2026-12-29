@@ -1,6 +1,6 @@
 name: Release a tool
 
-# Releases one Blood tool as its own app on Anomaly Releases (anoma.ly/release/<tool>), with its
+# Releases one WaterLife tool as its own app on Anomaly Releases (anoma.ly/release/<tool>), with its
 # own version: the VERSION const in apps/<tool>, which every built binary must print for
 # `--version`. .github/release/tools.json lists the tools and their targets.
 #

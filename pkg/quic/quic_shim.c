@@ -1,5 +1,5 @@
 /*
- * Narrow C11 shim bridging Blood's `pkg/quic` to libngtcp2 + libngtcp2_crypto_ossl + OpenSSL.
+ * Narrow C11 shim bridging WaterLife's `pkg/quic` to libngtcp2 + libngtcp2_crypto_ossl + OpenSSL.
  *
  * Security & architecture notes:
  * - Zero bespoke cryptography: TLS 1.3 (RFC 9001), X.509 validation, CSPRNG (`RAND_bytes`),
@@ -1640,7 +1640,7 @@ void *blood_quic_conn_client_new(
     SSL_set_app_data(c->ssl, &c->conn_ref);
     SSL_set_connect_state(c->ssl);
 
-    /* Blood supplies normalized DNS text or 4/16 network-order IP bytes. */
+    /* WaterLife supplies normalized DNS text or 4/16 network-order IP bytes. */
     if (server_name && server_name_len > 0) {
         char host_buf[512];
         if (is_ip ? (server_name_len != 4u && server_name_len != 16u)

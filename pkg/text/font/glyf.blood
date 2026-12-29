@@ -108,7 +108,7 @@ priv fn resolve_metrics_gid_compound(
     root_sp: std.bytes.Span,
 ) -> u16 {
     let data = face.bytes
-    // MAX_COMPOUND_DEPTH (32) + 1; array lengths require a literal in Blood.
+    // MAX_COMPOUND_DEPTH (32) + 1; array lengths require a literal in WaterLife.
     let visited: [u16; 33] = [0; 33]
     visited[0] = root_gid
     let visited_len: u64 = 1

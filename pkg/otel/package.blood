@@ -1,4 +1,4 @@
-/// `otel`: pure-Blood OpenTelemetry tracing SDK and OTLP codecs for traces, metrics, and logs.
+/// `otel`: pure WaterLife OpenTelemetry tracing SDK and OTLP codecs for traces, metrics, and logs.
 /// Provides W3C Trace Context (`traceparent`/`tracestate`) and W3C Baggage propagation,
 /// deterministic and parent-based sampling, bounded span recording with OTel limits,
 /// bounded FIFO batching (single-owner and concurrent `Shared`), shared OTLP config/env

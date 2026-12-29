@@ -1,6 +1,6 @@
 /// Fast, non-cryptographic hashes. Do not use them with attacker-controlled inputs.
 ///
-/// Blood's BLAKE3 implementation in `std.hash` is EARLY PRE-ALPHA and UNAUDITED.
+/// WaterLife's BLAKE3 implementation in `std.hash` is EARLY PRE-ALPHA and UNAUDITED.
 /// Do not use it in production. APIs will change.
 ///
 /// FNV-1a, 64 bits, over the bytes of `d`: the hash `d.hash()` and `str`'s `Hash` give, under the
@@ -486,7 +486,7 @@ priv fn wyhash_load_tail_le(bytes: [u8], at: u64, end: u64) -> u64
 /// Like `WyHash`, this uses `wymix` and the original wyhash final4 secret words, not the upstream
 /// one-shot algorithm: it folds 8-byte little-endian words in order, then finishes with its own
 /// length and tail mix. Its digests differ from upstream wyhash and other libraries, so treat them
-/// as specific to Blood. Non-cryptographic; do not use on untrusted input.
+/// as specific to WaterLife. Non-cryptographic; do not use on untrusted input.
 @inline
 @overflow(wrap)
 pub fn std.hash.wyhash(bytes: [u8], seed: u64) -> u64 {

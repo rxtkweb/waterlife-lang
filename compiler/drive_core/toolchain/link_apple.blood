@@ -249,7 +249,7 @@ priv fn macos_floor_refusal(raw: str, target: compiler.LlvmTarget, requirement: 
     msg
 }
 
-/// Why an Apple-shaped `target` is not one Blood builds, before any object is emitted. `None`
+/// Why an Apple-shaped `target` is not one WaterLife builds, before any object is emitted. `None`
 /// for every supported target and every non-Apple spelling, which their own paths refuse.
 pub fn apple_target_refusal(target: str) -> Option<str> {
     let t = target.trim()

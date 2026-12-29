@@ -91,7 +91,7 @@ priv fn lex_skip_manifest_trivia(bytes: [u8], from: u64) -> u64 {
 /// constructor (after optional UTF-8 BOM, `#!` shebang, ASCII whitespace including VT/FF, and
 /// `//` or `///` comment lines). Shared as the single canonical classifier across upward root
 /// discovery, downward package walks, and whole-repo parser tests so valid and malformed
-/// `Workspace { ... }` manifests are always distinguished from Blood source modules (including
+/// `Workspace { ... }` manifests are always distinguished from WaterLife source modules (including
 /// empty, comment-only, or syntactically incomplete source files named `workspace.blood`).
 pub fn is_workspace_manifest_text(src: str) -> bool {
     let bytes: [u8] = src
@@ -511,7 +511,7 @@ pub fn lex_number_unsigned_ok(s: str) -> bool {
     } catch { Rejected {} => false }
 }
 
-/// Translate a Rust `#[derive(...)]` argument list into a Blood fix-hint clause.
+/// Translate a Rust `#[derive(...)]` argument list into a WaterLife fix-hint clause.
 @cold
 priv fn rust_derive_fix(args: str) -> str {
     let kept: Vec<str> = []
@@ -545,8 +545,8 @@ priv fn rust_derive_fix(args: str) -> str {
     out
 }
 
-/// Fix-hint clause for a Rust `#[attr]`, translating known Rust attributes to Blood equivalents
-/// instead of echoing forms Blood refuses. Reads to the closing `]` or the end of the line.
+/// Fix-hint clause for a Rust `#[attr]`, translating known Rust attributes to WaterLife equivalents
+/// instead of echoing forms WaterLife refuses. Reads to the closing `]` or the end of the line.
 @cold
 priv fn rust_attr_fix(src: str, lo: u64) -> str {
     let bytes: [u8] = src

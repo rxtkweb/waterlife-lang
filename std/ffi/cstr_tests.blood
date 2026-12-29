@@ -1,5 +1,5 @@
 /// Unit and subprocess trap/fault tests for `std.ffi.CStr`: page-guarded `Arena` lifetime safety
-/// across Blood accessors and C `CParam.Handle` calls, plus C-originated `CStr` round-trips.
+/// across WaterLife accessors and C `CParam.Handle` calls, plus C-originated `CStr` round-trips.
 namespace std.ffi;
 
 /// The C entry points this file's round-trip tests call beside the shared trap harness.
@@ -146,7 +146,7 @@ test "CStr traps use_after_free in Blood and faults PROT_NONE across CParam.Hand
             }
         })
 
-        // 5. Multi-slot (>1MiB) CStr escaping an inner Arena traps use_after_free in Blood and faults in C.
+        // 5. Multi-slot (>1MiB) CStr escaping an inner Arena traps use_after_free in WaterLife and faults in C.
         std.test.expect_trap_msg("use_after_free", || {
             let big: str = std.text.repeat("x", 1300000u64)
             provide { std.mem.Arena } {
@@ -338,7 +338,7 @@ test "CStr recycles retired region slots after a quarantine while stale CStrs ke
         assert std.rt.atomic_load_at<u64>(cur_at, std.sync.Ordering.Acquire) - cur_m < 64
 
         // A just-retired slot is never the next one handed out, so a stale CStr still traps in
-        // Blood and faults on PROT_NONE in C after a fresh allocation.
+        // WaterLife and faults on PROT_NONE in C after a fresh allocation.
         std.test.expect_trap_msg("use_after_free", || {
             let stale: CStr = provide { std.mem.Arena } {
                 CStr.from_str("retired-to-freelist") ?? CStr.Raw { addr: 0 }

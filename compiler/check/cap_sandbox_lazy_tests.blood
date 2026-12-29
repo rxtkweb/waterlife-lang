@@ -45,7 +45,7 @@ test "cap sandbox: PendingDot callbacks, service calls, and asserts enforce lazy
     }
 
     // 3. Layer-transitive watched 0-op marker (`LiveMark: Svc needs { Mark }`) via `PendingDot`
-    // callbacks and direct Blood service op calls (`service_evidence` via `provide/bind.blood`).
+    // callbacks and direct WaterLife service op calls (`service_evidence` via `provide/bind.blood`).
     for cb in ["app.svc_u64", "app.gen_svc", "app.gen_svc<u64>", "{ x => app.svc_u64(x) }", "{ x => app.apply_rev(app.gen_svc, x) }", "{ _ => app.Svc.v() }"] {
         let src = "namespace app; fn t() -> u64 { let xs = app.make_any(); let r = provide { app.BM } { provide { app.LiveMark } { xs.map($cb) } }; app.consume(xs); r }"
         let chk = cs_check_pkg(lazy, src, CS_APP, "app.t", no_caps, lrows, ltrusts)?
@@ -297,7 +297,7 @@ test "cap sandbox: PendingDot callbacks, service calls, and asserts enforce lazy
 
     // 7. Deferred `assert` inside `PendingDot` (`assert_wired`): watched 0-op marker recording and
     // blocking `extern service` refusal (both direct on the `Asserts` layer and across a
-    // transitive Blood service).
+    // transitive WaterLife service).
     let aw = cs_world("std.test", "namespace std.test;\npub service Asserts { fn check(site: u64, ok: bool); }\n", "std/test/asserts_lazy.blood")?
     cs_world_add(mut aw, "std.os", "namespace std.os;\npub extern service Libc { fn c_abs(x: i32) -> i32 = \"abs\"; }\n", "std/os/libc_assert_lazy.blood")?
     let std_count = aw.env.names.len()

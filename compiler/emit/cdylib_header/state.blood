@@ -390,7 +390,7 @@ priv fn hdr_cfn_skip_handle_pointee(
 }
 
 /// One parameter or return slot of a typed `CFn<F>`, spelled as C sees it, or `None` when C11
-/// cannot name it by value (a slice, `str`, an opaque Blood struct), which keeps the untyped
+/// cannot name it by value (a slice, `str`, an opaque WaterLife struct), which keeps the untyped
 /// `blood_cfn_t` for the whole pointer. Returns [[hdr_c_type_truncated]] at `depth >= 16`.
 priv fn hdr_cfn_slot(
     mut hs: HdrEmitState, row: u32, types: blood.Types, ty: blood.TyId, depth: u32, is_ret: bool,
@@ -587,7 +587,7 @@ priv fn hdr_try_handle_c_type(mut hs: HdrEmitState, ty: u32, def: u32, lh: blood
         .Struct => {
             match compiler.classify_transparent_handle(hs.st.module, def) {
                 .Direct => true
-                // On 32-bit targets, slices and pointees keep 8-byte Blood cells; on 64-bit,
+                // On 32-bit targets, slices and pointees keep 8-byte WaterLife cells; on 64-bit,
                 // wrapped handles emit their own pointer typedef via hdr_emit_struct.
                 .Wrapped => hs.is_p32
                 .Missing | .NotHandle => false
@@ -656,7 +656,7 @@ priv fn hdr_nominal_c_emittable_in(m: compiler.BirModule, target: compiler.LlvmT
     false
 }
 
-/// Whether nominal `def` has a valid non-empty, non-recursive C11 value layout. Non-C Blood types
+/// Whether nominal `def` has a valid non-empty, non-recursive C11 value layout. Non-C WaterLife types
 /// (opaque structs holding `Vec`/`str`, linear records, empty structs, recursive value structs)
 /// return `false` so `std.ffi.Ptr<T>` emits an opaque forward declaration instead of failing.
 priv fn hdr_nominal_c_emittable(m: compiler.BirModule, target: compiler.LlvmTarget, def: u32, depth: u32) -> bool {

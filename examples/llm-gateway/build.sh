@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the standalone LLM gateway binary from a Blood repository checkout.
+# Builds the standalone LLM gateway binary from a WaterLife repository checkout.
 # Usage: ./build.sh [output-path]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)

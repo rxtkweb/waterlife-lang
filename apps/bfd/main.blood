@@ -1,4 +1,4 @@
-/// `bfd`: a fast file finder with `fd`'s ergonomics, in Blood only. Plain patterns stay a
+/// `bfd`: a fast file finder with `fd`'s ergonomics, in WaterLife only. Plain patterns stay a
 /// substring search (one SWAR pass, no regex compile), `-g` is the same linear glob matcher the
 /// ignore rules use, only a real regex reaches `pkg/regex`, and multi-directory trees fan out
 /// across work-stealing parallel workers (`pkg/walk/par_walk.blood`).

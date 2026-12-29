@@ -12,10 +12,10 @@
  *  2. `@repr(C)` structs of size 1, 2, 4, 8 B (Win64 GPR) AND 3, 5, 12, 16, 24 B
  *     (Win64 indirect `ptr` param + hidden `sret` return), plus `mut` & nullable `Option`.
  *  3. `CFn<F>` + `@c_fn` + `@c_symbol` callback vtable passing scalars and 16B/24B
- *     aggregates across C <-> Blood, plus C `CFn` & nullable `Option<CFn>` round-trips.
+ *     aggregates across C <-> WaterLife, plus C `CFn` & nullable `Option<CFn>` round-trips.
  *  4. Concurrent calls into the CDylib from both the main thread AND multiple Win32
  *     `CreateThread` worker threads (proving `_DllMainCRTStartup` + `_tls_used` TLS
- *     initialization and per-thread Blood runtime/arena/slab isolation).
+ *     initialization and per-thread WaterLife runtime/arena/slab isolation).
  *  5. `--trigger-ffi-trap`: a refused export records the bounds trap and returns zero.
  *     A subsequent valid call on the same thread succeeds and clears the record.
  */
@@ -67,7 +67,7 @@ static bool f64_near(double a, double b) {
     return fabs(a - b) < 1e-12;
 }
 
-/* Host C callbacks round-tripped through Blood as `CFn<F>` / `Option<CFn<F>>`. */
+/* Host C callbacks round-tripped through WaterLife as `CFn<F>` / `Option<CFn<F>>`. */
 static int64_t c_host_cb(int32_t x, double y) {
     return (int64_t)x * 100 + (int64_t)y;
 }
@@ -124,7 +124,7 @@ static void prove_scalars(void) {
     /*
      * Dirty upper register bits test: on Win64/x64, callers are NOT required to sign-extend
      * the upper 56/48 bits of RCX when passing `int8_t` / `int16_t`. Passing garbage in bits
-     * [63:8] / [63:16] via an indirect cast proves Blood's `@export` wrapper properly extracts
+     * [63:8] / [63:16] via an indirect cast proves WaterLife's `@export` wrapper properly extracts
      * and sign-extends only the low 8 / 16 bits.
      */
     typedef int64_t (*dirty_widen_fn)(uint64_t);

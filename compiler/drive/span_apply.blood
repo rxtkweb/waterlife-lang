@@ -49,7 +49,7 @@ priv enum SnapshotRead {
     Unreadable
 }
 
-/// Whether a `FileEditPlan` edits an ordinary Blood source module or an explicit `package.blood`
+/// Whether a `FileEditPlan` edits an ordinary WaterLife source module or an explicit `package.blood`
 /// manifest (used only by manifest-scoped rewrite passes under the workspace mutation lock).
 @derive(Copy, Eq)
 priv enum EditTarget { Source, PackageManifest }

@@ -3208,7 +3208,7 @@ test "v0.1.6: --path-separator unescapes C escapes and measures unescaped bytes"
         assert stream_sep(tab) == "\t"
         assert shown_path_in(std.path.host_flavor(), "d1/sub/f.txt", tab.path_separator) == "d1\tsub\tf.txt"
 
-        // A byte at or above 0x80 is refused: a Blood str holds valid UTF-8 only, so it can never
+        // A byte at or above 0x80 is refused: a WaterLife str holds valid UTF-8 only, so it can never
         // be widened silently into the two-byte scalar of the same value.
         assert t_parse_fails(["--path-separator", "\\x80", "x"])
         assert t_parse_fails(["--path-separator", "\\xff", "x"])

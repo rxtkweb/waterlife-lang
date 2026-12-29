@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the standalone concurrency-arena binary from a Blood repository checkout.
+# Builds the standalone concurrency-arena binary from a WaterLife repository checkout.
 # Usage: ./build.sh [output-path]
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)

@@ -1,4 +1,4 @@
-/// `bdev ab`: isolated, interleaved AB/BA benchmark runner for two `blood` binaries, a pure-Blood
+/// `bdev ab`: isolated, interleaved AB/BA benchmark runner for two `blood` binaries, a pure WaterLife
 /// replacement for `tools/blood-ab` emitting `blood-ab.v1` JSON or aligned summary tables.
 namespace bdev;
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Checks each fixture here on its own against the std the given `blood` mounts (outside a Blood
+# Checks each fixture here on its own against the std the given `blood` mounts (outside a WaterLife
 # checkout, the sealed `std-store` beside it or `$BLOOD_STD_STORE`): every one must be refused,
 # with the kind its first line ends on.
 #

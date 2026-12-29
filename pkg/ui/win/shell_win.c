@@ -1,4 +1,4 @@
-// Native Windows desktop shell for Blood UI (pkg/ui/win/shell_win.c):
+// Native Windows desktop shell for WaterLife UI (pkg/ui/win/shell_win.c):
 // Implements all 59 blood_ui_* host functions from pkg/ui/ui_host_abi.h backed by:
 // - pkg/ui/ui_host_table.h (Win32 SRWLOCK + CONDITION_VARIABLE 16-slot ABA-safe handle table)
 // - pkg/ui/ui_ime.h (RFC-3629 UTF-8 clamping + UiImeCommitQueue FIFO)
@@ -333,7 +333,7 @@ static BOOL CALLBACK win_global_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx
         g_get_dpi_for_monitor = (PFN_GetDpiForMonitor)(void *)GetProcAddress(shcore, "GetDpiForMonitor");
     }
     (void)win_reg_get_value_w();
-    // Resolve this image's HMODULE (not the host EXE's) so multiple Blood UI DLLs in one process
+    // Resolve this image's HMODULE (not the host EXE's) so multiple WaterLife UI DLLs in one process
     // register separate application-local (hInstance, className) entries instead of sharing a WndProc.
     HMODULE self_mod = NULL;
     if (GetModuleHandleExW(

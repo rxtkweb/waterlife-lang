@@ -1,4 +1,4 @@
-/// Pure-Blood changelog renderer: archive parsing, GFM-subset Markdown, XSS-safe HTML, and exact blood-lang.org markup.
+/// Pure WaterLife changelog renderer: archive parsing, GFM-subset Markdown, XSS-safe HTML, and exact blood-lang.org markup.
 namespace bl_site
 
 pub struct ReleaseAsset {

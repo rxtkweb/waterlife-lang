@@ -410,7 +410,7 @@ priv fn pkg_is_export_attr(name: str) -> bool {
 /// attributes (requiring `@` followed by lexer trivia, `//` or `///` lines, and optional `r#`,
 /// then `export` or `c_fn`; [[blood.ffi_binding_of_attr]] names such as `@objc*`, `@c_symbol`,
 /// and `@indirect` are only valid inside `extern service` and are matched under `@` as well).
-/// Blood's lexer has no line continuations or identifier escapes, and non-ASCII bytes count as
+/// WaterLife's lexer has no line continuations or identifier escapes, and non-ASCII bytes count as
 /// word boundaries, so a source returning `false` cannot produce any symbol from
 /// `pkg_source_symbol_split`.
 priv fn pkg_has_foreign_marker(source: str) -> bool {
@@ -841,7 +841,7 @@ priv fn pkg_win_res_validate_icon(
 
 /// Resolve Windows PE resource metadata for the entry package `f` alone (never inherited from
 /// dependencies). Vouched platform packages (`compiler`, `std`) without an explicit `windows`
-/// section return `.None` so the Blood compiler keeps `ProductName = "Blood"` and
+/// section return `.None` so the WaterLife compiler keeps `ProductName = "WaterLife"` and
 /// `BLOOD_VERSION_QUAD`.
 priv fn pkg_win_res_for_home(
     mut disk: Disk, f: PkgFound, root: str, vouched: bool, package_cache: Option<str>,

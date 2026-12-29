@@ -106,7 +106,7 @@ struct JsRegex {
 }
 
 /// Mutually exclusive per-language scanner state (C++ raw delimiter, YAML flow depth, JS/TS, or
-/// Blood `${...}` interpolation stack: 35 bytes, align 1, 128 2-bit entries plus 16-bit overflow).
+/// WaterLife `${...}` interpolation stack: 35 bytes, align 1, 128 2-bit entries plus 16-bit overflow).
 @derive(Copy)
 enum ScanAux {
     None,
@@ -1481,7 +1481,7 @@ priv fn has_blood_hole(st: ScanState) -> bool {
     st.aux is .Blood
 }
 
-/// Pushes a Blood `${...}` hole or nested `{` frame onto `ScanAux.Blood` (128 2-bit slots).
+/// Pushes a WaterLife `${...}` hole or nested `{` frame onto `ScanAux.Blood` (128 2-bit slots).
 /// Extra `{` braces spill into the saturating 16-bit `over` count; a `${` while full or
 /// overflowing returns `false` so the scanner stays in string mode.
 @inline @overflow(wrap)
@@ -1509,7 +1509,7 @@ priv fn push_blood_hole(mut st: ScanState, kind: u8) -> bool {
     true
 }
 
-/// Pops one frame on `}` inside a Blood `${...}` hole, returning the enclosing string mode when
+/// Pops one frame on `}` inside a WaterLife `${...}` hole, returning the enclosing string mode when
 /// the brace ends a hole and clearing `st.aux` once the outermost hole closes.
 @inline @overflow(wrap)
 priv fn pop_blood_hole(mut st: ScanState) -> Option<StrMode> {
@@ -1542,7 +1542,7 @@ priv fn is_escaped_ident_at(
         && !ident_before(d, pos - 2, line_lo, start, prev)
 }
 
-/// Whether a Blood `"` at `quote_at` opens a non-interpolating `b"..."` or `c"..."` literal
+/// Whether a WaterLife `"` at `quote_at` opens a non-interpolating `b"..."` or `c"..."` literal
 /// (excluding longer tags such as `xb"` and escaped-identifier tags such as `r#b"`).
 @inline @overflow(wrap)
 priv fn is_blood_plain_prefix(
@@ -2104,7 +2104,7 @@ priv fn Cursor.open_double(mut k: Cursor, d: [u8], lx: Lexer, hit: u64, mut st: 
     Step.Stop
 }
 
-/// Scans inside a Blood `${...}` interpolation hole (Blood forbids comments inside holes, so only
+/// Scans inside a WaterLife `${...}` interpolation hole (WaterLife forbids comments inside holes, so only
 /// literals and `{`/`}` change state) until a string opens, a hole closes, or the chunk ends.
 @inline @overflow(wrap)
 priv fn Cursor.in_blood_hole(mut k: Cursor, d: [u8], lx: Lexer, mut st: ScanState) -> Step {

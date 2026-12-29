@@ -14,7 +14,7 @@ priv enum Crossing {
 }
 
 /// The single non-unit field of a `@repr(transparent)` struct. Extra `()` fields consume storage
-/// in Blood's native struct layout (`size_of` grows past the wrapped type), so only single-field
+/// in WaterLife's native struct layout (`size_of` grows past the wrapped type), so only single-field
 /// wrappers match a C `typedef`.
 priv fn transparent_field(s: std.meta.Schema, fields: Vec<std.meta.Field>) -> Option<std.meta.Field> {
     if fields.len() != 1 { return .None }
@@ -152,7 +152,7 @@ priv fn c_ptr_base(s: std.meta.Schema, ty: std.meta.Ty, spelled: str) -> str fai
     }
 }
 
-/// Whether a crossing names a type Blood owns linearly, which a C pointer or generic may not name.
+/// Whether a crossing names a type WaterLife owns linearly, which a C pointer or generic may not name.
 priv fn crossing_linear(c: Crossing) -> bool {
     match c {
         Crossing.Struct { linear, .. } | Crossing.Wrapper { linear, .. } | Crossing.EnumHandle { linear }

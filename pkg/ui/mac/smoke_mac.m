@@ -5641,7 +5641,7 @@ int main(int argc, char **argv) {
         && blood_ui_set_dock_icon_visible(host, 1) == 1
         && blood_ui_set_dock_icon_visible(host, 2) == 0;
 
-    // Text table: [0..17) "Blood UI on macOS", [17..22) "chalk", [22..31) "let x = 1",
+    // Text table: [0..17) "WaterLife UI on macOS", [17..22) "chalk", [22..31) "let x = 1",
     // [31..40) "star.fill", [40..46) "folder", [46..50) U+1F525 fire emoji, [50..53) "txt".
     static const char text[] = "Blood UI on macOS" "chalk" "let x = 1" "star.fill" "folder" "\xF0\x9F\x94\xA5" "txt";
     uint64_t evicted_prewarm = 0, evicted_miss = 99;

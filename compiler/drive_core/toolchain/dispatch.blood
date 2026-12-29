@@ -95,7 +95,7 @@ priv fn toolchain_root_dir_for(flavor: std.path.PathFlavor, raw: str) -> str {
     std.path.join_in(flavor, clean, leaf)
 }
 
-/// Root directory holding installed Blood toolchains (`~/.blood` on POSIX, `%LOCALAPPDATA%\Blood`
+/// Root directory holding installed WaterLife toolchains (`~/.blood` on POSIX, `%LOCALAPPDATA%\Blood`
 /// on Windows). Returns `""` when the platform home variable is unset, empty, or invalid.
 pub fn toolchain_root_dir() -> str needs { std.os.Libc } {
     if std.os.target() is .Windows {

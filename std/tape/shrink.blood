@@ -63,7 +63,7 @@ priv struct ShrinkCursor.Offer {
 /// `record_reject` otherwise.
 ///
 /// The cursor owns the phased pass schedule, the ShortLex monotonicity check, the replay budget and
-/// the smallest witness found, so every driver in Blood shrinks through this one state machine.
+/// the smallest witness found, so every driver in WaterLife shrinks through this one state machine.
 pub struct ShrinkCursor {
     priv best: std.Tape,
     priv plan: ShrinkCursor.Plan,

@@ -1258,7 +1258,7 @@ test "program, runtime-unit and entry defines carry an attribute group" {
 @derive(Copy)
 priv enum ExpectNonLazy { Yes, No }
 
-/// Assert every external C `declare` line in `ir` (excluding `declare hidden` Blood callees,
+/// Assert every external C `declare` line in `ir` (excluding `declare hidden` WaterLife callees,
 /// `@llvm.`, `@__blood_`, and `@blood_`) matches `expect` with at least `min_count` scanned.
 priv fn assert_c_decls_nonlazy(ir: str, expect: ExpectNonLazy, min_count: u64) {
     let want = expect is .Yes

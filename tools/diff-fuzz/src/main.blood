@@ -1,7 +1,7 @@
-/// Cross-backend differential fuzzer for Blood.
+/// Cross-backend differential fuzzer for WaterLife.
 namespace diff_fuzz;
 
-/// Cross-backend differential fuzzer for Blood.
+/// Cross-backend differential fuzzer for WaterLife.
 @derive(cli.Command)
 priv struct Options {
     @cli.Command(default: "blood", value_name: "BIN", help: "Blood compiler binary")

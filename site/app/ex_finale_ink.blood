@@ -1,4 +1,4 @@
-/// Pure-Blood fluid simulation ported 1:1 from blood-lang.org site/airlock/ink.blood.
+/// Pure WaterLife fluid simulation ported 1:1 from blood-lang.org site/airlock/ink.blood.
 /// 2,048 particles (1,024 on narrow canvases) with pressure/viscosity neighbour grid,
 /// double-density relaxation, beads, spray, grains, and the 360x256 surface lattice
 /// projected to the 224x104 RGBA8 surface texture.

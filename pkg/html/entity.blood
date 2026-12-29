@@ -1,5 +1,5 @@
 /// WHATWG HTML character reference decoding (§13.2.5.72-§13.2.5.80).
-/// Pure Blood, zero heap allocation on named lookups via compile-time-packed
+/// Pure WaterLife, zero heap allocation on named lookups via compile-time-packed
 /// open-addressing tables in `entity/table.blood` and `entity/syntax.blood`.
 namespace html
 
@@ -127,7 +127,7 @@ priv fn copy_entity_value_into<T: EntityTable>(table: T, idx: u64, mut out: [u8]
 }
 
 /// Appends the UTF-8 value of entity `idx` to `out` via a stack buffer matching
-/// `MAX_ENTITY_UTF8_LEN` (Blood requires a literal array length) so named values
+/// `MAX_ENTITY_UTF8_LEN` (WaterLife requires a literal array length) so named values
 /// never slice the packed byte pool directly.
 @inline
 priv fn push_entity_value<T: EntityTable>(mut out: std.bytes.Bytes, table: T, idx: u64) {

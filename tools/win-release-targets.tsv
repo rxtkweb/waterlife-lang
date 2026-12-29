@@ -1,6 +1,6 @@
 # tools/win-release-targets.tsv - the tool registry .github/workflows/tool-windows-release.yml
 # reads: the workflow input's allowed values, and the one-line description that goes into the
-# Windows release README. The Blood entry def is NOT listed here: it is read from
+# Windows release README. The WaterLife entry def is NOT listed here: it is read from
 # apps/<tool>/package.blood's `entry:`, so a def name is never spelled twice. Add a tool by
 # adding a row and a live command in tools/win-release-smoke.sh.
 # tool<TAB>about

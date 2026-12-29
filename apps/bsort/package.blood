@@ -1,4 +1,4 @@
-/// `bsort`: a high-performance POSIX/GNU `sort` drop-in in pure Blood.
+/// `bsort`: a high-performance POSIX/GNU `sort` drop-in in pure WaterLife.
 Package {
     name: "bsort"
     src: "."

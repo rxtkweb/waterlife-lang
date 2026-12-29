@@ -1,4 +1,4 @@
-/// Pure-Blood, stateless reference implementation of `blas.Blas` (`blas.Ref`).
+/// Pure WaterLife, stateless reference implementation of `blas.Blas` (`blas.Ref`).
 namespace blas
 
 priv fn mat_strides(trans: Transpose, ld: u64) -> (u64, u64) {
@@ -230,7 +230,7 @@ priv fn dnrm2_big_refine(n: u64, x: [f64], incx: u64) -> f64 {
     std.f64.from_bits(0x7fef_ffff_ffff_fffdu64)
 }
 
-/// Stateless pure-Blood reference provider for `Blas` (row-major, zero FFI, zero allocation).
+/// Stateless pure WaterLife reference provider for `Blas` (row-major, zero FFI, zero allocation).
 pub layer Ref: Blas {
     fn sdot(n: u64, x: [f32], incx: u64, y: [f32], incy: u64) -> f32 fails { Error } {
         validate_binary_vec(n, incx, x.len(), incy, y.len())?

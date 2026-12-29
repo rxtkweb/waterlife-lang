@@ -1,4 +1,4 @@
-/// Motion vocabulary: Blood spring tokens and the one spring every app shares (`spring.blood`, the
+/// Motion vocabulary: WaterLife spring tokens and the one spring every app shares (`spring.blood`, the
 /// closed form for every bounce). The token values live in motion_tokens.blood, exported from
 /// the shared motion-preset source.
 namespace motion

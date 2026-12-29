@@ -1568,7 +1568,7 @@ function Invoke-BloodUninstall {
         $bloodBinaryDeferred = $true
     }
 
-    # Remove or defer share\blood\std-store.current once Blood executable status is known.
+    # Remove or defer share\blood\std-store.current once WaterLife executable status is known.
     if ($plan.ManageCurrentPtr) {
         if ($bloodBinaryDeferred) {
             try {
@@ -1597,7 +1597,7 @@ function Invoke-BloodUninstall {
     }
 
     # 4. Remove ONLY manifest-owned directories (never blindly sweeping unrelated share\blood\std-store*
-    #    directories absent from the manifest). Defer owned std-store slots while a Blood executable is
+    #    directories absent from the manifest). Defer owned std-store slots while a WaterLife executable is
     #    still deferred, and remove unlocked std-store slots all-or-nothing from their live path via
     #    rename-to-tombstone so an open descendant file or mapping handle blocks the rename instead of
     #    leaving the slot partially deleted; once handles are closed, the live path is still removed

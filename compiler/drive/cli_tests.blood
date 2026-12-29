@@ -77,7 +77,7 @@ test "guide: the primer advertises only live verbs, never one the parser refuses
     let g = guide_text()
     assert g.contains("blood show") && g.contains("blood map") && g.contains("blood load .") && g.contains("blood test")
     assert g.contains("blood check")
-    // The primer names the product "Blood", never the retired "Blood 2" working title.
+    // The primer names the product "WaterLife", never the retired "WaterLife 2" working title.
     assert g.starts_with("Blood guide") && !g.contains("Blood 2")
     let gs = guide_std_text()
     assert gs.starts_with("Blood std") && !gs.contains("Blood 2")

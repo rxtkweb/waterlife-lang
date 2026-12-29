@@ -1,4 +1,4 @@
-/// Pure-Blood regression tests for `<rev>:<path>` handling in `git.rev.rev_parse`.
+/// Pure WaterLife regression tests for `<rev>:<path>` handling in `git.rev.rev_parse`.
 namespace git
 
 /// Asserts `git.rev.rev_parse` fails with `want` for `spec`.

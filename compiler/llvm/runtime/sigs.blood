@@ -241,16 +241,16 @@ pub const UNIT_ATTRS: str = format_unit_attrs(UnitUnwind.None, "")
 pub const UNIT_ATTRS_UNWIND: str = format_unit_attrs(UnitUnwind.Tables, "")
 pub const UNIT_ATTRS_FOREIGN: str = format_unit_attrs(UnitUnwind.Foreign, "")
 
-/// What `attributes #0` promises about unwinding through a Blood frame.
+/// What `attributes #0` promises about unwinding through a WaterLife frame.
 @derive(Eq, Copy)
 pub enum UnitUnwind {
-    /// `nounwind`, no tables: nothing ever unwinds through a Blood frame.
+    /// `nounwind`, no tables: nothing ever unwinds through a WaterLife frame.
     None,
     /// `nounwind uwtable`: tables for the OS (Windows), but still nothing unwinds through.
     Tables,
     /// `uwtable(sync)` without `nounwind`: a Darwin program linking an Objective-C unwinder (or a
     /// Darwin `RtMode.HostExport` host that may load an Objective-C-binding `RtMode.Shared`
-    /// library), where a thrown `NSException` unwinds synchronously through Blood frames to a
+    /// library), where a thrown `NSException` unwinds synchronously through WaterLife frames to a
     /// `blood_objc_try` guard. Matches Apple clang's Objective-C exception unwinding so arm64
     /// Mach-O emits compact unwind instead of DWARF `__eh_frame` FDEs; omitting `nounwind` stops
     /// `-O2` from turning the guard's `invoke` into a plain call.

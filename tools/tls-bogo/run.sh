@@ -1,5 +1,5 @@
 #!/bin/sh
-# tools/tls-bogo/run.sh — build the Blood TLS 1.3 BoGo shim and run BoringSSL's BoGo suite.
+# tools/tls-bogo/run.sh — build the WaterLife TLS 1.3 BoGo shim and run BoringSSL's BoGo suite.
 #
 # Usage:
 #   tools/tls-bogo/run.sh [--test PATTERN] [--skip PATTERN] [--strict-xfail] [--fail-on-xpass]
@@ -320,7 +320,7 @@ if [ -z "${HOME:-}" ]; then
     fi
 fi
 
-# 1. Build the Blood shim in a disposable staging workspace (mirrors tools/wycheproof).
+# 1. Build the WaterLife shim in a disposable staging workspace (mirrors tools/wycheproof).
 if [ "$HAS_SHIM_BIN" -eq 0 ]; then
     STAGE="$WORKDIR/ws"
     mkdir -p -- "$STAGE/pkg" "$STAGE/tools"

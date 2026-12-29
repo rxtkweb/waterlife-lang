@@ -1,4 +1,4 @@
-/// Pure-Blood tests for `main-worktree/*` per-worktree ref resolution across normal, linked,
+/// Pure WaterLife tests for `main-worktree/*` per-worktree ref resolution across normal, linked,
 /// and bare repositories (no external `git` binary required).
 namespace git
 

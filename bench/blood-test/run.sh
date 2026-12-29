@@ -379,7 +379,7 @@ fsync_probe_json() {
         '{ samples: 50, median_ms: $med, p95_ms: $p95 }'
 }
 
-# Resolve a UTF-8 LC_CTYPE for Blood test runs (apps/bwc -m tests require UTF-8),
+# Resolve a UTF-8 LC_CTYPE for WaterLife test runs (apps/bwc -m tests require UTF-8),
 # keeping LC_ALL=C scoped strictly to our awk/sort calls.
 pick_utf8_locale() {
     pu_cur=${LC_ALL:-${LC_CTYPE:-${LANG:-}}}
@@ -1199,7 +1199,7 @@ min_passed_for() {
     esac
 }
 
-# Validate Blood summary counts against mode contract. Sets CHECK_ERR on failure.
+# Validate WaterLife summary counts against mode contract. Sets CHECK_ERR on failure.
 check_blood_counts() {
     cb_pkg=$1; cb_mode=$2
     CHECK_ERR=
@@ -1898,7 +1898,7 @@ run_blood_rival_pair() {
 run_rivals() {
     gen_rival_blood "$WORK/rsrc/blood"
 
-    # Blood cold (fresh DB, no prior load)
+    # WaterLife cold (fresh DB, no prior load)
     rb_wf=$WORK/stats/rival-50-cold-blood.wall; : >"$rb_wf"
     rb_st=ok; rb_err=; rb_done=0
     rb_pa=null; rb_ex=null; rb_ca=null; rb_fa=null; rb_rf=null
@@ -1960,7 +1960,7 @@ run_one_rival() {
     jq -cn --arg name "$rv_name" --arg ver "$PRV_VER" '{ name: $name, available: true, version: $ver }' >>"$RIVALS_FILE"
     "$rv_gen" "$WORK/rsrc/$rv_name"
 
-    # Pre-warm Go stdlib archive once so Go cold compares project build (matching prebuilt std in Blood/Rust/Zig).
+    # Pre-warm Go stdlib archive once so Go cold compares project build (matching prebuilt std in WaterLife/Rust/Zig).
     rv_go_std=
     if [ "$rv_name" = "go" ]; then
         if [ -z "$ORIG_GOROOT" ]; then

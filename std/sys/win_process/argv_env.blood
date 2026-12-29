@@ -3,7 +3,7 @@
 namespace std;
 
 // ---------------------------------------------------------------------------
-// Pure Blood Windows helpers (100% offline, testable on all OSes)
+// Pure WaterLife Windows helpers (100% offline, testable on all OSes)
 // ---------------------------------------------------------------------------
 
 /// Whether `code` is mapped to `IoKind.Invalid` by [[std.sys.win_error_to_io]] instead of

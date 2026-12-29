@@ -328,7 +328,7 @@ priv fn enqueue_span(
 /// forwards every operation downstream. Spans across `fork` need an explicit `std.Log.span_at`
 /// parent.
 ///
-/// Blood's `provide` is lexically scoped, and inside a single `provide { ... }` distinct-service
+/// WaterLife's `provide` is lexically scoped, and inside a single `provide { ... }` distinct-service
 /// layers are topologically sorted: providing `std.Log.Null` and `http.Client` alongside
 /// `LogSink` would wire a logging client to `LogSink` and recurse. Always provide
 /// `std.Log.Null` and `http.Client` in an enclosing outer `provide { ... }` block, and
@@ -829,7 +829,7 @@ priv fn drain_remaining(queue: Queue, config: LogSink.Config) needs { http.Clien
 /// reads and subsequent retries obey the earlier of the per-export `timeout` and the shared
 /// `config.shutdown_timeout` deadline (and subsequent batches obey `config.shutdown_timeout`).
 ///
-/// Because Blood's `provide` is strictly lexical, a helper function cannot inject `LogSink` into
+/// Because WaterLife's `provide` is strictly lexical, a helper function cannot inject `LogSink` into
 /// a caller-supplied closure; install `LogSink(queue, config.min_level)` inside `body`
 /// (alongside any other `pkg/log` sinks such as `log.Stderr`), while providing `std.Log.Null`
 /// and `http.Client` in an enclosing outer `provide` block so a logging `http.Client` captures

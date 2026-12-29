@@ -868,7 +868,7 @@ priv fn scan_waiver_trivia_gap(
 }
 
 /// Collect real `// cache-key: order-independent: <reason>` comments strictly from trivia gaps
-/// between tokens produced by `blood.parse_lex_for_parse` (Blood has no block comments).
+/// between tokens produced by `blood.parse_lex_for_parse` (WaterLife has no block comments).
 /// Fails closed (returns empty) if `source` fails to lex.
 priv fn collect_sort_waivers(source: str) -> Vec<SortWaiver> {
     if !source.contains(SORT_WAIVER_MARKER) { return [] }

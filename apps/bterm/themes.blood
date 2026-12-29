@@ -95,7 +95,7 @@ priv const BT_THEME_IS_DARK: [bool; 42] = [
     false, // Oxocarbon Light
 ]
 
-/// Built-in themes as indexes into `BT_THEME_NAMES`, in list order: Blood Dark and Blood Light
+/// Built-in themes as indexes into `BT_THEME_NAMES`, in list order: WaterLife Dark and WaterLife Light
 /// first, then the rest by name. Callers filter by `BT_THEME_IS_DARK` so appearance has one owner.
 priv const THEME_DISPLAY_ORDER: [u64; 42] = [
     0, 1, 29, 31, 30, 15, 3, 16, 2, 35, 34, 8, 24, 25, 36, 37, 13, 14, 6, 7, 27,
@@ -111,7 +111,7 @@ priv fn bt_hex(v: u32) -> vt.Rgb {
     }
 }
 
-/// Packed `0xRRGGBB` palette for one built-in theme after Blood Dark and Blood Light.
+/// Packed `0xRRGGBB` palette for one built-in theme after WaterLife Dark and WaterLife Light.
 /// `base` holds `[fg, bg, cursor, cursor_text, selection_bg, match_bg, active_match_bg, link]`.
 priv struct BtThemeSpec {
     sel_alpha: f32,

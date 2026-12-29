@@ -256,7 +256,7 @@ priv fn cli_argv_names_db(argv: Vec<str>) -> bool {
 @derive(std.Json)
 priv struct NoProjectJson { priv ok: bool, priv error: str, priv message: str }
 
-/// The refusal a store-opening verb gives in a directory that is no Blood project — no
+/// The refusal a store-opening verb gives in a directory that is no WaterLife project — no
 /// `workspace.blood` or `package.blood` at or above it, and no store at `db` yet — instead of
 /// opening a fresh store and leaving an empty `.blood/` behind. None once the store exists, once the
 /// invocation names `--db` itself, and for `load`, which creates the store from the tree it names.
@@ -935,7 +935,7 @@ priv fn cli_resolve_invocation_db_with(
             id_boundaries.push(ep.clone())
         }
         // When targeting another checkout (`load DIR` or `root_override`), also guard the launch
-        // checkout; restrict default `.Project` checks to a real Blood project so a git-tracked
+        // checkout; restrict default `.Project` checks to a real WaterLife project so a git-tracked
         // home directory keeps its default user cache.
         let cwd_br: Option<str> = if root_override is .Some(_) || inv.cmd is .Load {
             let .Some(cs) = cwd_start else {
@@ -1310,7 +1310,7 @@ priv enum OutStemMode { Plain, StripRaw, BloodFile }
 ///   `r#foo`, `foo.blood` -> `foo`), returning `None` if the stem is empty, holds a dot (so files
 ///   like `package.blood.blood` require `-o OUT` rather than overwriting a manifest or source file),
 ///   or names a Windows reserved DOS device.
-/// - `StripRaw` / `Plain`: optionally strips Blood `r#` raw-identifier prefixes (`StripRaw`),
+/// - `StripRaw` / `Plain`: optionally strips WaterLife `r#` raw-identifier prefixes (`StripRaw`),
 ///   drops a prefixed trailing `.main` (`demo.main` -> `demo`, `app.server.main` -> `server`),
 ///   then takes the last non-empty dotted segment (refusing Windows reserved device names).
 /// Returns `None` for empty, dot-only, bare `.blood`, drive-prefixed (`C:foo.blood`), or

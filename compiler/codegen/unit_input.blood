@@ -209,7 +209,7 @@ pub struct UnitInput {
     internal_call_sites: u64 = 0u64,
     /// Active sanitizer for this unit. `Address` and `Thread` stamp `sanitize_address` /
     /// `sanitize_thread` and `"frame-pointer"="all"` onto `attributes #0`; `None` and `Undefined`
-    /// leave Blood IR byte-identical.
+    /// leave WaterLife IR byte-identical.
     sanitizer: Sanitizer = Sanitizer.None,
     /// Whether the backend compiles this unit with optimization enabled; reflected in
     /// DWARF (`DICompileUnit.isOptimized` and `DISPFlagOptimized`).

@@ -1,5 +1,5 @@
 #!/bin/sh
-# tools/tls-audit-dump.sh — reproduce LLVM IR and disassembly for Blood's TLS/crypto target.
+# tools/tls-audit-dump.sh — reproduce LLVM IR and disassembly for WaterLife's TLS/crypto target.
 #
 # Usage:
 #   tools/tls-audit-dump.sh [options] <out-dir>

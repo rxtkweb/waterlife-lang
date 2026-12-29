@@ -99,9 +99,9 @@ priv enum SretInit { Deny, Allow }
 priv enum MoveArgPolicy { Deny, Allow }
 
 /// Whether `op` initializes its destination register cell without letting a pointer to
-/// that cell outlive `op`: a local init (with [[plain_init_own]]), a direct Blood call
+/// that cell outlive `op`: a local init (with [[plain_init_own]]), a direct WaterLife call
 /// returning in registers (`Scalar` or `Coerced`), or (when `sret` is `.Allow`, i.e.
-/// `ownership_full`, and `ty` has no inline `@interior_mut`) a direct Blood `sret` call (caller-
+/// `ownership_full`, and `ty` has no inline `@interior_mut`) a direct WaterLife `sret` call (caller-
 /// owned return storage; `CCall` and `CallFn` are excluded).
 priv fn reg_init_ok(m: BirModule, mut memo: AbiMemo, op: BirOp, own: Option<OwnershipOp>, ty: u32, sret: SretInit) -> bool {
     if local_init_op(op) { return plain_init_own(own) }
@@ -158,7 +158,7 @@ priv fn call_reg_nocapture(m: BirModule, mut memo: AbiMemo, callee: u32, args: V
 }
 
 /// Whether passing a caller-owned `ScratchAlloca` register by value at argument `i`
-/// of direct Blood `callee` cannot leave the caller's cell dereferenceable after
+/// of direct WaterLife `callee` cannot leave the caller's cell dereferenceable after
 /// the call returns. `Scalar` and `Coerced` load the value out of `%areg_r` before
 /// the call (`render_by_value_arg`), never passing its address. When `move_policy` is
 /// `.Allow` (`ownership_full`), a `Move` `AggregateByMovePtr` with `PtrAlias.NoAlias`
@@ -703,7 +703,7 @@ priv fn drop_small_frame_marks(mut marks: Vec<LifetimeMark>, mut block_ends: Vec
 /// borrowed register can access a slot outside its explicit BIR uses. H2 (`DestPlace`)
 /// and H6 (`DestField`) write into their root's alloca before the consuming
 /// instruction: start at the earliest qualifying definition (local init or direct
-/// Blood call, including `sret` when `ownership_full` and no inline `@interior_mut`).
+/// WaterLife call, including `sret` when `ownership_full` and no inline `@interior_mut`).
 priv fn lifetime_marks(m: BirModule, mut memo: AbiMemo, c: FnCtx, ops: Vec<BirOp>, homes: FrameHomes, lf: LifetimeFacts, mut windows: Vec<SlotWindow>) -> (Vec<LifetimeMark>, Vec<BlockLifetimeEnd>) {
     let f = c.f
     let nr = homes.regs.len()

@@ -1,4 +1,4 @@
-/// `bdev ci`: pure-Blood CI helpers (`pkg-tests`, `clean-room`,
+/// `bdev ci`: pure WaterLife CI helpers (`pkg-tests`, `clean-room`,
 /// `api-diff`, `ratchet-diff`) shared across
 /// Linux, macOS, and Windows workflows.
 namespace bdev;
