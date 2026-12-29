@@ -1,10 +1,10 @@
 # blood-lang.org
 
-Built in pure Blood on [`anomalyco/blood-web`](https://github.com/anomalyco/blood-web) and deployed to Cloudflare Workers + Static Assets with Thermite (`thermite.js`).
+Built in pure WaterLife on [`anomalyco/blood-web`](https://github.com/anomalyco/blood-web) and deployed to Cloudflare Workers + Static Assets with Thermite (`thermite.js`).
 
 ## Build
 
-Requires Blood `0.0.23`, `clang`, and `lld` (`wasm-ld`):
+Requires WaterLife `0.0.23`, `clang`, and `lld` (`wasm-ld`):
 
 ```sh
 sh site/build.sh

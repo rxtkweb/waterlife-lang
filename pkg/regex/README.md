@@ -1,6 +1,6 @@
 # regex
 
-A pure Blood regular expression engine. It needs no capabilities or FFI. A splitter is
+A pure WaterLife regular expression engine. It needs no capabilities or FFI. A splitter is
 compiled once into a `Scanner` (a pattern it can't compile fails `regex.Refused`) and then
 scanned without allocating:
 

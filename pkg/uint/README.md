@@ -1,10 +1,10 @@
 # uint
 
-Pure-Blood, allocation-free fixed-width unsigned integers: `U128`, `U256`, and `U512`.
+Pure WaterLife, allocation-free fixed-width unsigned integers: `U128`, `U256`, and `U512`.
 `caps: []`, zero dependencies beyond `std`, zero FFI, zero `unsafe`, with zero heap allocations
 verified across all widths via `@budget(max_heap_allocs: 0)` wrappers in `uint_tests.blood`.
 
-Blood provides native unsigned scalars up to `u64` (plus the 2-word `std.u64.Wide` product/dividend
+WaterLife provides native unsigned scalars up to `u64` (plus the 2-word `std.u64.Wide` product/dividend
 pair). `pkg/uint` builds the wider fixed-width unsigned integers cleanly on top of `std`'s
 carrying/borrowing and wide-multiply intrinsics without duplicating any builtin scalar.
 

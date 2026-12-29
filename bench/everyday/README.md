@@ -1,6 +1,6 @@
 # Everyday API Benchmark Apps
 
-Small, self-contained Blood applications exercising everyday scripting, web API, and backend service contracts against `std`, `pkg/http`, `pkg/sql`, `pkg/bsqlite`, `pkg/csv`, and `pkg/schedule`.
+Small, self-contained WaterLife applications exercising everyday scripting, web API, and backend service contracts against `std`, `pkg/http`, `pkg/sql`, `pkg/bsqlite`, `pkg/csv`, and `pkg/schedule`.
 
 | App | Package | Contract |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
 # xml
 
 A bounded, incremental XML 1.0 token scanner with qualified-name attributes, entity decoding and
-escaping. Pure Blood (`caps: []`), no FFI, no I/O, and no external entity loading.
+escaping. Pure WaterLife (`caps: []`), no FFI, no I/O, and no external entity loading.
 
 ```blood
 let s = xml.Scanner.new()

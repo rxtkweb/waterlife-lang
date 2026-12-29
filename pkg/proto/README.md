@@ -1,7 +1,7 @@
 # proto
 
-Reusable Protobuf wire codecs and typed field helpers for Blood-generated message codecs. Pure
-Blood (`caps: []`), no FFI, no I/O, no schema parser or generator. The schema generator emits
+Reusable Protobuf wire codecs and typed field helpers for WaterLife-generated message codecs. Pure
+WaterLife (`caps: []`), no FFI, no I/O, no schema parser or generator. The schema generator emits
 message structs and calls this package; see [`pkg/proto/gen`](gen/) (`proto.gen`, invoked by `apps/bproto`) for schema parsing and
 code generation.
 
@@ -84,7 +84,7 @@ while r.next(data)? is .Some(f) {
 
 All readers share one immutable `data` slice: child readers keep absolute offsets, so pass the
 same slice to every child method. `Reader` is `Copy`; call sites that pass a reader into a
-helper with a `mut r` parameter write `mut r` as Blood requires.
+helper with a `mut r` parameter write `mut r` as WaterLife requires.
 
 ## Wire rules and errors
 
@@ -153,7 +153,7 @@ Generated decoders treat a known number with an incompatible wire type as unknow
 Malformed payloads on a matching wire type still fail. Packable repeated fields accept
 both packed and unpacked values regardless of the schema's encoding preference.
 
-Open enums emit `Unknown(i32)` and an explicit `impl std.Default` (Blood does not derive
+Open enums emit `Unknown(i32)` and an explicit `impl std.Default` (WaterLife does not derive
 `Default` on enums). Nested messages use `r.child` + `Type.merge_reader` so repeated
 occurrences merge. Map entries use a child reader and supply defaults for missing keys
 (field 1) and values (field 2). The [generated codec tests](../../apps/bproto/generated_tests.blood)

@@ -1,6 +1,6 @@
 # walk
 
-The shared directory walk behind `bgrep`, `bfd`, `bdu`, and `blood-loc`, in pure Blood. For
+The shared directory walk behind `bgrep`, `bfd`, `bdu`, and `blood-loc`, in pure WaterLife. For
 streaming serial walks, a caller pulls one `Entry` at a time without a second walker; for parallel
 trees, `par_walk.blood` provides a descriptor-relative work-stealing walker.
 
@@ -85,4 +85,4 @@ trees, `par_walk.blood` provides a descriptor-relative work-stealing walker.
   Each handle packs a generation beside its slot, so a stale handle from a finished job can never
   free, read or bump the snapshot that later recycled its slot.
 
-Pure Blood: `package.blood` declares `caps: [.Env, .Fs]` and `test_caps: [.Env, .Fs, .Process, .Scheduler]` (authority follows each function's `needs {}`: `std.sys.Fs`, `std.sys.Env`, `std.os.Libc`, and `DarwinBulkSys`), no C sources, no `unsafe`, and one macOS-only FFI symbol (`getattrlistbulk(2)` via `DarwinBulkSys` in `darwin_bulk.blood`).
+Pure WaterLife: `package.blood` declares `caps: [.Env, .Fs]` and `test_caps: [.Env, .Fs, .Process, .Scheduler]` (authority follows each function's `needs {}`: `std.sys.Fs`, `std.sys.Env`, `std.os.Libc`, and `DarwinBulkSys`), no C sources, no `unsafe`, and one macOS-only FFI symbol (`getattrlistbulk(2)` via `DarwinBulkSys` in `darwin_bulk.blood`).

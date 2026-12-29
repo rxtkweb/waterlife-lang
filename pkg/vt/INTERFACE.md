@@ -1,6 +1,6 @@
 # `pkg/vt` Interface Contract
 
-Pure-Blood VT500/xterm emulator (`namespace vt`, `caps: []`, zero FFI, zero `unsafe`).
+Pure WaterLife VT500/xterm emulator (`namespace vt`, `caps: []`, zero FFI, zero `unsafe`).
 Depends only on `std` and `ui.tokens` (for `ATTR_*`, `COLOR_TAG_*`, `MOD_*`, `KEY_*`, `WidthMethod`, and text width helpers).
 
 ## 1. Layout & Performance Invariants (Do Not Break)
@@ -44,7 +44,7 @@ Depends only on `std` and `ui.tokens` (for `ATTR_*`, `COLOR_TAG_*`, `MOD_*`, `KE
   in place (`build_snapshot_into`, `Terminal.drain_events`).
 - **Ownership:** `Terminal.set_palette(move palette)` and `TermSink.push_event(move ev)` take ownership.
   All read accessors borrow `Terminal` / `Screen` and clone only the returned `str` / `Hyperlink` / `Snapshot`.
-- **Single-namespace helper naming:** all files in `pkg/vt/` share `namespace vt`. In Blood, free `priv fn`
+- **Single-namespace helper naming:** all files in `pkg/vt/` share `namespace vt`. In WaterLife, free `priv fn`
   items obey the namespace's one-owner rule across sibling files. Give new free `priv fn` / `priv const` / `priv struct` / `priv enum` items distinct descriptive names (or attach helpers as `priv fn Type.helper(...)`, which stay file-local).
 
 ## 3. Module Behavioral Seams

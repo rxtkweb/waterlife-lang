@@ -4,7 +4,7 @@ WaterLife is under the MIT license.
 
 <div align="center">
 
-<img src="docs/assets/blood.svg" alt="Blood" width="320">
+<img src="docs/assets/blood.svg" alt="WaterLife" width="320">
 
 **A stupidly fast language for building anything.**
 
@@ -21,16 +21,16 @@ WaterLife is under the MIT license.
 https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681
 
 > [!WARNING]
-> **Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0.**
+> **WaterLife is early pre-alpha and will change a lot, with no backward compatibility before 1.0.**
 > The ownership checker has [known gaps](.github/SECURITY.md#what-blood-does-and-doesnt-protect). The cryptography and TLS are unaudited. **Do not use them in production.**
 
-Blood is a general-purpose programming language. It compiles to native code and WebAssembly.
+WaterLife is a general-purpose programming language. It compiles to native code and WebAssembly.
 
-- **Incremental checks.** `blood check` reuses earlier results, and `blood test` skips tests whose results can't have changed. In Blood's own 3.6 million lines, checking a one-line change to a compiler function took about 0.2 seconds.
+- **Incremental checks.** `blood check` reuses earlier results, and `blood test` skips tests whose results can't have changed. In WaterLife's own 3.6 million lines, checking a one-line change to a compiler function took about 0.2 seconds.
 - **Easy to test.** Functions list the services they use, such as the file system or the clock, so tests can replace them. The compiler resolves service calls at compile time.
   - **Property-based testing** runs a test with generated input and shrinks failures to small examples.
   - **Model checking** tests a condition in every reachable state of a finite model, using the [`verify`](pkg/verify/) library.
-- **Memory safety.** Blood checks ownership at compile time, with no garbage collector and no lifetime parameters.
+- **Memory safety.** WaterLife checks ownership at compile time, with no garbage collector and no lifetime parameters.
 - **Structured concurrency.** Tasks can race, run in parallel or have a time limit. A scope waits for all of its tasks before it returns.
 - **Compile-time code generation.** `@derive` generates JSON, command-line and HTTP code.
 - **Batteries included.** The repository includes libraries for [native UI, SQL, HTTP and more](#batteries-included).
@@ -52,7 +52,7 @@ blood run
 Or paste this prompt into your coding agent:
 
 ```text
-Set up Blood from https://github.com/anomalyco/blood and read its skill.
+Set up WaterLife from https://github.com/anomalyco/blood and read its skill.
 ```
 
 | Platform | Needs |
@@ -64,9 +64,9 @@ Set up Blood from https://github.com/anomalyco/blood and read its skill.
 
 To build for older CPUs, set `BLOOD_CPU=generic`. WebAssembly builds need `wasm-ld`. See [`docs/targets.md`](docs/targets.md) for all `--target` values.
 
-On macOS and Linux, `blood update` installs the latest release, and Blood downloads the compiler version a project pins if you don't have it. On Windows, run the installer again. To migrate a project across releases on macOS or Linux, run `blood rewrite --to X.Y.Z` (preview; add `--apply` to write); see `blood guide upgrading`. Blood sends no usage data and never checks for updates by itself.
+On macOS and Linux, `blood update` installs the latest release, and WaterLife downloads the compiler version a project pins if you don't have it. On Windows, run the installer again. To migrate a project across releases on macOS or Linux, run `blood rewrite --to X.Y.Z` (preview; add `--apply` to write); see `blood guide upgrading`. WaterLife sends no usage data and never checks for updates by itself.
 
-Starting in v0.0.23, Blood keeps its cache outside your projects, in `~/.cache/blood` (`%LOCALAPPDATA%\blood\cache` on Windows). See [how to move, limit or clear it](docs/compiler-workflow.md#the-cache).
+Starting in v0.0.23, WaterLife keeps its cache outside your projects, in `~/.cache/blood` (`%LOCALAPPDATA%\blood\cache` on Windows). See [how to move, limit or clear it](docs/compiler-workflow.md#the-cache).
 
 ## Examples
 
@@ -123,7 +123,7 @@ test "the faster replica responds first" {
 
 ## Batteries included
 
-Blood has its own libraries for native UI, databases, networking, data formats, compression and more. They live in the same repository as the compiler.
+WaterLife has its own libraries for native UI, databases, networking, data formats, compression and more. They live in the same repository as the compiler.
 
 ### Native apps
 
@@ -164,7 +164,7 @@ On macOS, `ui` needs Xcode Command Line Tools 16.3 or newer. On Linux, it needs 
 
 ### SQL
 
-`sql` maps query results to structs. This example uses `bsqlite`, a SQLite implementation written in Blood. There is also a PostgreSQL client. To use it in a project, [add the packages](docs/guide/packages.md) `sql` and `sql.sqlite`.
+`sql` maps query results to structs. This example uses `bsqlite`, a SQLite implementation written in WaterLife. There is also a PostgreSQL client. To use it in a project, [add the packages](docs/guide/packages.md) `sql` and `sql.sqlite`.
 
 ```rust
 @derive(sql.Row)
@@ -242,4 +242,4 @@ The `blood` command builds, checks, lints, tests, benchmarks and profiles code. 
 
 Bug reports and ideas are welcome in [issues](https://github.com/anomalyco/blood/issues). We're not taking outside pull requests. Report security problems [privately](.github/SECURITY.md).
 
-Blood is [MIT licensed](LICENSE).
+WaterLife is [MIT licensed](LICENSE).

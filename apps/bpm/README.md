@@ -13,7 +13,7 @@ blood build bpm.main -o bpm
 ## Install
 
 `bpm` is published through Anomaly Releases as its own app with its own version, separate from
-the compiler and the other Blood tools:
+the compiler and the other WaterLife tools:
 
 ```sh
 brew install anomalyco/tap/bpm   # macOS arm64, Linux x64

@@ -1,6 +1,6 @@
 # bwc
 
-A streaming `wc` in pure Blood: newlines, words, bytes, UTF-8 characters and the longest display
+A streaming `wc` in pure WaterLife: newlines, words, bytes, UTF-8 characters and the longest display
 line, from 256 KiB reads over SIMD fast paths (`0` `unsafe`, no C files). It
 follows GNU `wc` except where [Compatibility with GNU `wc`](#compatibility-with-gnu-wc) lists a
 difference.

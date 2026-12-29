@@ -1,6 +1,6 @@
-# Blood docs
+# WaterLife docs
 
-For people working on Blood itself. To learn or use the language, start with [`blood guide`](guide/README.md) or the [Blood skill](../skills/blood/SKILL.md). To set up your editor, see [`editors/`](../editors/README.md).
+For people working on WaterLife itself. To learn or use the language, start with [`blood guide`](guide/README.md) or the [WaterLife skill](../skills/blood/SKILL.md). To set up your editor, see [`editors/`](../editors/README.md).
 
 | Page | Covers |
 | --- | --- |
@@ -12,5 +12,5 @@ For people working on Blood itself. To learn or use the language, start with [`b
 | [`features/ownership-spec.md`](features/ownership-spec.md) | The sixteen ownership rules, with programs the checker accepts and refuses |
 | [`releasing.md`](releasing.md) | Releasing the compiler and the command-line tools |
 | [`targets.md`](targets.md) | Supported `--target` values, outputs and status |
-| [`windows-bootstrap.md`](windows-bootstrap.md) | Building Blood on Windows |
+| [`windows-bootstrap.md`](windows-bootstrap.md) | Building WaterLife on Windows |
 | [TLS audit onboarding](../pkg/tls/tls-audit-onboarding.md) | Reviewing `pkg/tls` and `std.crypto` |

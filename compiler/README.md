@@ -1,6 +1,6 @@
 # Compiler
 
-Blood's compiler, written in Blood. To change it, follow the [compiler workflow](../docs/compiler-workflow.md). To see what a directory holds, run `blood map compiler/own --docs`.
+WaterLife's compiler, written in WaterLife. To change it, follow the [compiler workflow](../docs/compiler-workflow.md). To see what a directory holds, run `blood map compiler/own --docs`.
 
 ## Pipeline map
 

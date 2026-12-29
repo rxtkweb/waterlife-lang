@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/blood.svg" alt="Blood" width="320">
+<img src="docs/assets/blood.svg" alt="WaterLife" width="320">
 
 **一门快得离谱、能构建一切的语言。**
 
@@ -17,16 +17,16 @@
 https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681
 
 > [!WARNING]
-> **Blood 目前处于早期 pre-alpha 阶段，后续会有大量变动，在 1.0 之前不保证向后兼容。**
+> **WaterLife 目前处于早期 pre-alpha 阶段，后续会有大量变动，在 1.0 之前不保证向后兼容。**
 > 所有权检查器仍有[已知缺口](.github/SECURITY.md#what-blood-does-and-doesnt-protect)。密码学与 TLS 实现尚未经过审计。**请勿用于生产环境。**
 
-Blood 是一门通用编程语言，可编译为原生代码和 WebAssembly。
+WaterLife 是一门通用编程语言，可编译为原生代码和 WebAssembly。
 
-- **增量检查。** `blood check` 会复用之前的结果，`blood test` 会跳过结果不可能发生变化的测试。在 Blood 自身 360 万行代码中，检查一处编译器函数的单行改动耗时约 0.2 秒。
+- **增量检查。** `blood check` 会复用之前的结果，`blood test` 会跳过结果不可能发生变化的测试。在 WaterLife 自身 360 万行代码中，检查一处编译器函数的单行改动耗时约 0.2 秒。
 - **易于测试。** 函数会列出自己使用的服务（如文件系统或时钟），因此测试可以替换这些服务。编译器在编译期解析服务调用。
   - **基于属性的测试（Property-based testing）** 使用生成的输入运行测试，并将失败缩减为较小的示例。
   - **模型检查（Model checking）** 使用 [`verify`](pkg/verify/) 库，对有限模型的每一个可达状态检验某个条件。
-- **内存安全。** Blood 在编译期检查所有权，没有垃圾回收器，也没有生命周期参数。
+- **内存安全。** WaterLife 在编译期检查所有权，没有垃圾回收器，也没有生命周期参数。
 - **结构化并发。** 任务可以相互竞速、并行运行，或设置时间限制。作用域会等待其所有任务结束后才返回。
 - **编译期代码生成。** `@derive` 生成 JSON、命令行和 HTTP 代码。
 - **开箱即用。** 本仓库自带[原生 UI、SQL、HTTP 等更多库](#开箱即用)。
@@ -49,7 +49,7 @@ blood run
 或者将这段提示词粘贴给你的编码 Agent：
 
 ```text
-Set up Blood from https://github.com/anomalyco/blood and read its skill.
+Set up WaterLife from https://github.com/anomalyco/blood and read its skill.
 ```
 
 | 平台 | 环境要求 |
@@ -61,9 +61,9 @@ Set up Blood from https://github.com/anomalyco/blood and read its skill.
 
 要为较旧的 CPU 构建，请设置 `BLOOD_CPU=generic`。WebAssembly 构建需要 `wasm-ld`。所有 `--target` 取值见 [`docs/targets.md`](docs/targets.md)。
 
-在 macOS 和 Linux 上，`blood update` 会安装最新版本；如果本地尚未安装项目固定的编译器版本，Blood 会自动下载。在 Windows 上，请重新运行安装程序。Blood 不发送任何使用数据，也不会自行检查更新。
+在 macOS 和 Linux 上，`blood update` 会安装最新版本；如果本地尚未安装项目固定的编译器版本，WaterLife 会自动下载。在 Windows 上，请重新运行安装程序。WaterLife 不发送任何使用数据，也不会自行检查更新。
 
-从 v0.0.23 起，Blood 的缓存不再放在项目目录中，而是放在 `~/.cache/blood`（Windows 上为 `%LOCALAPPDATA%\blood\cache`）。如何移动、限制或清除缓存，参见[缓存说明](docs/compiler-workflow.md#the-cache)。
+从 v0.0.23 起，WaterLife 的缓存不再放在项目目录中，而是放在 `~/.cache/blood`（Windows 上为 `%LOCALAPPDATA%\blood\cache`）。如何移动、限制或清除缓存，参见[缓存说明](docs/compiler-workflow.md#the-cache)。
 
 ## 示例
 
@@ -120,7 +120,7 @@ test "the faster replica responds first" {
 
 ## 开箱即用
 
-Blood 自带原生 UI、数据库、网络、数据格式、压缩等领域的库，它们与编译器位于同一个仓库中。
+WaterLife 自带原生 UI、数据库、网络、数据格式、压缩等领域的库，它们与编译器位于同一个仓库中。
 
 ### 原生应用
 
@@ -161,7 +161,7 @@ blood run ui.checklist.main
 
 ### SQL
 
-`sql` 将查询结果映射为结构体（struct）。本示例使用 `bsqlite`——一个用 Blood 编写的 SQLite 实现，同时也有 PostgreSQL 客户端。要在项目中使用它，请[添加](docs/guide/packages.md) `sql` 和 `sql.sqlite` 包。
+`sql` 将查询结果映射为结构体（struct）。本示例使用 `bsqlite`——一个用 WaterLife 编写的 SQLite 实现，同时也有 PostgreSQL 客户端。要在项目中使用它，请[添加](docs/guide/packages.md) `sql` 和 `sql.sqlite` 包。
 
 ```rust
 @derive(sql.Row)
@@ -239,4 +239,4 @@ test "get a user" {
 
 欢迎在 [issues](https://github.com/anomalyco/blood/issues) 中提交 bug 报告和想法。我们目前不接受外部 pull request。安全问题请[私下报告](.github/SECURITY.md)。
 
-Blood 采用 [MIT 许可证](LICENSE)。
+WaterLife 采用 [MIT 许可证](LICENSE)。

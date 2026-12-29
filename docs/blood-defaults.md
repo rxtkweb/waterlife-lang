@@ -1,9 +1,9 @@
 # Runtime and standard library defaults
 
 > [!WARNING]
-> **Blood's cryptography (`std.crypto` and BLAKE3 in `std.hash`) and TLS are early pre-alpha and unaudited. Do not use them in production.** Their APIs will change.
+> **WaterLife's cryptography (`std.crypto` and BLAKE3 in `std.hash`) and TLS are early pre-alpha and unaudited. Do not use them in production.** Their APIs will change.
 
-What Blood picks when you don't say, what each choice costs, and how to change it.
+What WaterLife picks when you don't say, what each choice costs, and how to change it.
 
 | Area | Default | What it costs | Change it |
 |---|---|---|---|
@@ -31,7 +31,7 @@ for HTTP/1.1, unless you raise `Config.max_headers`.
 
 ## Memory
 
-Blood has no garbage collector and no hidden reference counts. Only types made for sharing, such as
+WaterLife has no garbage collector and no hidden reference counts. Only types made for sharing, such as
 `Shared`, `Channel` and `Sink`, count references. A `str` of up to 23 bytes needs no allocation.
 
 Each thread reuses small freed blocks:
@@ -116,7 +116,7 @@ A package you fetch gets nothing until you grant it:
 - **C callbacks:** a fetched package may define `@export` or `@c_fn` functions only if you list each
   exact name in `allow_callbacks`.
 
-`package.lock` pins every fetched package's contents. Blood verifies and reads them directly from
+`package.lock` pins every fetched package's contents. WaterLife verifies and reads them directly from
 the read-only per-user package cache (`~/.cache/blood/v1/pkgs`,
 `%LOCALAPPDATA%\blood\cache\v1\pkgs` on Windows) without copying them into the checkout, and
 refuses any entry not matching the lock.
@@ -137,7 +137,7 @@ Those need an `ffi` block.
 
 ## TLS
 
-`pkg/tls` and `pkg/tls/io` implement TLS 1.3 and X.509 validation in Blood, with no outside TLS library.
+`pkg/tls` and `pkg/tls/io` implement TLS 1.3 and X.509 validation in WaterLife, with no outside TLS library.
 They have no TLS 1.2 and don't check whether a certificate was revoked. They are unaudited: see
 [`pkg/tls/README.md`](../pkg/tls/README.md) and the [security policy](../.github/SECURITY.md).
 

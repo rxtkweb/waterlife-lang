@@ -1,6 +1,6 @@
 # LLM gateway (1,024 slow streams)
 
-A standalone Blood reverse proxy for streaming LLM responses on `pkg/http`, with a loopback test that holds 1,024 streams open for 65 seconds and checks every token.
+A standalone WaterLife reverse proxy for streaming LLM responses on `pkg/http`, with a loopback test that holds 1,024 streams open for 65 seconds and checks every token.
 
 ## How it works
 

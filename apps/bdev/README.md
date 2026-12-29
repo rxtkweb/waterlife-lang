@@ -1,6 +1,6 @@
 # bdev
 
-Pure-Blood developer utility replacing ad-hoc shell and PowerShell scripts for building, verifying, benchmarking, and releasing this repository on Linux, macOS, and Windows.
+Pure WaterLife developer utility replacing ad-hoc shell and PowerShell scripts for building, verifying, benchmarking, and releasing this repository on Linux, macOS, and Windows.
 
 ## Build and run
 

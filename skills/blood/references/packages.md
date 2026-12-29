@@ -15,7 +15,7 @@ When a package needs capabilities, FFI, callbacks, or transitive grants, `blood 
 the exact `--caps`, `--allow-ffi`, `--allow-callback`, and `Grant` lines without modifying files.
 Add any printed `Grant`s first, then re-run `blood pkg add` with the printed flags (or add both
 the printed `Dep` and `Grant` snippets and run `blood pkg lock`; see `blood guide packages`).
-Inside the Blood workspace itself, add `Dep { name: "<name>" }` with no `source`. Packages marked
+Inside the WaterLife workspace itself, add `Dep { name: "<name>" }` with no `source`. Packages marked
 `early` have had less testing and change more often; packages marked `workspace-only` cannot be
 fetched as external `.Blood` dependencies. In the `Authority` column, `ffi` means the package
 declares its own `ffi:` block (not transitive `Dep { allow_ffi: true }`), and `ffi (via dep)`
@@ -112,8 +112,8 @@ for tests), `std.Log` (service; `log` provides sinks), `cli` (`cli.Command` CLI 
 | Package | Purpose | Authority |
 |---|---|---|
 | `bitmap` (early) | Roaring bitmaps | pure |
-| `blas` (early) | vector and matrix routines, in Blood or on Accelerate and OpenBLAS | pure |
-| `blas.cblas` (early) | vector and matrix routines, in Blood or on Accelerate and OpenBLAS | `ffi` |
+| `blas` (early) | vector and matrix routines, in WaterLife or on Accelerate and OpenBLAS | pure |
+| `blas.cblas` (early) | vector and matrix routines, in WaterLife or on Accelerate and OpenBLAS | `ffi` |
 | `cache` (early) | bounded LRU/TinyLFU caches with TTL/TTI and single-flight loading | pure |
 | `decimal` (early) | exact decimal arithmetic for money | pure |
 | `graph` (early) | graphs, traversals and shortest paths | pure |
@@ -183,7 +183,7 @@ for tests), `std.Log` (service; `log` provides sinks), `cli` (`cli.Command` CLI 
 
 | Package | Purpose | Authority |
 |---|---|---|
-| `abi` | C, Metal, WGSL and HLSL headers from Blood structs | pure |
+| `abi` | C, Metal, WGSL and HLSL headers from WaterLife structs | pure |
 | `binfmt` | ELF, Mach-O, PE, archives and DWARF line tables | pure |
 | `blood_core` | shared types for assets, snapshots and caches | pure |
 | `git` (early) | reads a local Git repository: index, objects, refs, history, diffs and status | `Env`, `Fs` |

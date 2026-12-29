@@ -82,7 +82,7 @@ provide { blas.cblas.Sys, blas.cblas.Live } {
 ## Trust boundaries and safety notes
 
 - **Trusted native code (`allow_ffi: true`):** CBLAS runs as native C/Fortran code in the same
-  process; Blood's capability system does not sandbox foreign libraries. `pkg/blas/cblas` declares
+  process; WaterLife's capability system does not sandbox foreign libraries. `pkg/blas/cblas` declares
   `caps: []`, uses zero `std.Unsafe`, and restricts `ffi.symbols` to the exact 12 `cblas_*` entry
   points. All raw operations on `Sys` are `priv fn`.
 - **LP64 ABI only (NOT ILP64):** `Sys` binds the standard 32-bit `int` CBLAS ABI (`cblas_*`
@@ -102,7 +102,7 @@ provide { blas.cblas.Sys, blas.cblas.Live } {
     OpenBLAS `<= 0.3.34` `USE_SMALL_MATRIX_OPT` reading `A`/`B` and poisoning outputs with `NaN`,
     and avoiding Apple Accelerate writing `-0.0` for `alpha == 0.0, beta == -0.0`).
   - In `sscal`/`dscal`, `alpha == 1.0` returns early, and `alpha == 0.0` runs
-    `x[i * incx] = alpha * x[i * incx]` directly in Blood so `0.0 * NaN` and `0.0 * ±Inf` remain
+    `x[i * incx] = alpha * x[i * incx]` directly in WaterLife so `0.0 * NaN` and `0.0 * ±Inf` remain
     `NaN` (matching `blas.Ref` and avoiding OpenBLAS `< 0.3.28` turning them into `0.0`).
   - In `snrm2`/`dnrm2`, `Live` delegates directly to CBLAS and falls back to `blas.Ref` only on the
     cold path where CBLAS returns `NaN`, so repeated `±Inf` elements without `NaN` return `+Inf`
@@ -110,5 +110,5 @@ provide { blas.cblas.Sys, blas.cblas.Live } {
     `NaN` propagation).
 - **Thread safety:** `Sys` is `shareable` under the assumption that the linked CBLAS library is a
   thread-safe build (for OpenBLAS, compiled with `USE_THREAD=1` or `USE_LOCKING=1`, as backends may
-  share internal thread pools or scratch state), and Blood's borrowing rules guarantee shared
+  share internal thread pools or scratch state), and WaterLife's borrowing rules guarantee shared
   read-only inputs and disjoint mutable outputs.

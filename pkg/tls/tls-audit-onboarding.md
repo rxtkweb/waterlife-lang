@@ -1,15 +1,15 @@
-# External Auditor Onboarding Pack: Blood TLS 1.3 and X.509 Stack
+# External Auditor Onboarding Pack: WaterLife TLS 1.3 and X.509 Stack
 
 - **Repository:** [anomalyco/blood](https://github.com/anomalyco/blood) (MIT license)
 - **Snapshot date:** 2026-12-20, with line and test counts from 2026-12-21 (re-verify counts and
   hashes at the frozen audit commit)
-- **Security status:** Early pre-alpha, unaudited pure-Blood TLS 1.3 and X.509 implementation. **Do
+- **Security status:** Early pre-alpha, unaudited pure WaterLife TLS 1.3 and X.509 implementation. **Do
   not use it in production.** Automated CI checks are not an independent audit.
 - **Audience:** Cryptography and systems-security auditors familiar with Rust, C, or Go.
 
 This pack covers five topics:
 
-1. A concise Blood language primer focused on semantics that affect cryptographic code.
+1. A concise WaterLife language primer focused on semantics that affect cryptographic code.
 2. The threat model, verified scope table, compiler TCB, and explicit non-goals.
 3. A file-by-file reading map for `pkg/tls/`, `pkg/tls/io/`, and TLS-used `std/crypto/` files.
 4. Exact commands to run existing verification suites and dump LLVM IR and assembly.
@@ -17,9 +17,9 @@ This pack covers five topics:
 
 ---
 
-## 1. Blood Language Primer for Cryptography Auditors
+## 1. WaterLife Language Primer for Cryptography Auditors
 
-Blood is a statically typed, compiled programming language with single ownership, explicit algebraic
+WaterLife is a statically typed, compiled programming language with single ownership, explicit algebraic
 effects, checked error propagation, and an LLVM release backend.
 
 ### 1.1 Memory Safety Without Garbage Collection
@@ -47,7 +47,7 @@ effects, checked error propagation, and an LLVM release backend.
   `defer` is used to flush pending TLS alerts and wipe local scratch buffers.
 - **Scoped arenas:** `provide { std.mem.Arena } { ... }` introduces a lexical arena; slices
   allocated with `std.slice.new` cannot escape that block.
-- **Zero `unsafe` in `.blood` source:** Blood has no `unsafe` block syntax in regular `.blood` code.
+- **Zero `unsafe` in `.blood` source:** WaterLife has no `unsafe` block syntax in regular `.blood` code.
   `pkg/tls` contains zero `unsafe`, zero package C sources, and zero `extern` blocks. Low-level
   memory operations live strictly behind trusted `std` `@intrinsic` declarations or `std.Unsafe`
   inside local FFI packages.
@@ -98,7 +98,7 @@ fn connect(cfg: ClientConfig, mut rx: std.bytes.Bytes) -> tls.Session
 
 ### 1.3 Syntax Quick-Reference
 
-| Construct | Blood syntax | Comparison (Rust / C / Go) |
+| Construct | WaterLife syntax | Comparison (Rust / C / Go) |
 | --- | --- | --- |
 | Local binding | `let i: u64 = 0`, then `i += 1` | No `let mut`; locals are mutable until borrowed |
 | Mutable parameter | `fn f(mut x: [u8])`, called as `f(mut a)` | Call site repeats `mut` (dot-call receiver omits `mut`) |
@@ -118,7 +118,7 @@ fn connect(cfg: ClientConfig, mut rx: std.bytes.Bytes) -> tls.Session
 | Literals | `0xff`, `0o755`, `0b1010`, `42u64` | Leading zero is decimal (`0755` is 755); trailing `;` omitted |
 | String interpolation | `"$name (${n + 1})"` | `$` interpolates in double-quoted strings; `r"..."` is raw |
 
-**Implicit unsigned widening:** Blood implicitly zero-extends narrower unsigned integers (`u8`,
+**Implicit unsigned widening:** WaterLife implicitly zero-extends narrower unsigned integers (`u8`,
 `u16`, `u32`) in exactly three positions when types are already known: (1) indexing and slice
 offsets (`xs[i]`, `s[a..b]`) to `u64`, (2) equality and order comparisons (`==`, `!=`, `<`, `<=`,
 `>`, `>=`) against a wider unsigned integer, and (3) shift counts where the right-hand operand is
@@ -127,7 +127,7 @@ cross-sign pairs require matching types.
 
 **Integer arithmetic and overflow rules:**
 
-- **No wrapping operator syntax:** Blood has no `+%`, `-%`, or `*%` operators.
+- **No wrapping operator syntax:** WaterLife has no `+%`, `-%`, or `*%` operators.
 - **Default trapping in dev and release:** Integer `+`, `-`, `*`, and unary `-` trap
   (`integer_overflow`) on overflow in **both** `--dev` and `--release` builds. Unsigned unary `-` is
   rejected at compile time.
@@ -220,7 +220,7 @@ implemented in `compiler/emit/emit_ir.blood`. Per `compiler/drive/cli_parse.bloo
 exports plain release IR and rejects `--lto`, `--pgo`, `--opt`, `--rt-prefix`, and sanitizers
 (`--asan`, `--tsan`, `--ubsan`); those flags apply to the linked binary build.
 
-In LLVM IR, internal Blood symbols follow `blood$$<qualified.name>$$<hash>` or `blood_<name>`, while
+In LLVM IR, internal WaterLife symbols follow `blood$$<qualified.name>$$<hash>` or `blood_<name>`, while
 `@export("name")` emits the exact unmangled symbol (for example, `ct_*` in
 `tools/binsec/harness/main.blood`). Runtime traps call `cold noreturn nounwind` helpers such as
 `@__blood_trap_assertion_failed`.
@@ -229,11 +229,11 @@ In LLVM IR, internal Blood symbols follow `blood$$<qualified.name>$$<hash>` or `
 
 | Intrinsic | Declared in `std/crypto/` | LLVM lowering | Behavior and hardware dispatch |
 | --- | --- | --- | --- |
-| `try_crypto_aes_ctr_xor` | `std/crypto/aes_gcm.blood` | `compiler/llvm/crypto/aes_gcm.blood` | Returns `bool`. Uses AES-NI on x86-64 (`+aes`, cached CPUID leaf 1 ECX bit 25) or ARMv8 AES on AArch64 (`NeonCrypto`, Linux `getauxval`, or Windows `IsProcessorFeaturePresent(30)`). Returns `false` without writing `dst` when absent so the bitsliced pure-Blood AES path runs. |
+| `try_crypto_aes_ctr_xor` | `std/crypto/aes_gcm.blood` | `compiler/llvm/crypto/aes_gcm.blood` | Returns `bool`. Uses AES-NI on x86-64 (`+aes`, cached CPUID leaf 1 ECX bit 25) or ARMv8 AES on AArch64 (`NeonCrypto`, Linux `getauxval`, or Windows `IsProcessorFeaturePresent(30)`). Returns `false` without writing `dst` when absent so the bitsliced pure WaterLife AES path runs. |
 | `try_crypto_ghash_blocks` | `std/crypto/aes_gcm.blood` | `compiler/llvm/crypto/aes_gcm.blood` | Returns `bool`. Uses PCLMULQDQ on x86-64 (`+pclmul`) or ARMv8 PMULL64 on AArch64 over complete 16-byte blocks. Returns `false` when absent so the SIMD-swizzle software GHASH runs. |
 | `crypto_sha256_blocks` | `std/crypto/sha256.blood` | `compiler/llvm/crypto/sha256.blood`, `compiler/llvm/crypto/sha256_avx2.blood` | Processes complete 64-byte blocks. Dispatches SHA-NI, 8-lane AVX2 plus a `noinline` 4-lane tail for `4..=7` blocks (volatile-zeroes its three 2,048-byte (6,144-byte) double-buffered / 1,024-byte stack message schedules before return or tail-call), or scalar on x86-64; ARMv8 SHA-256 on AArch64; `v128` on Wasm SIMD128; or scalar. |
-| `try_crypto_sha512_blocks` | `std/crypto/sha512.blood` | `compiler/llvm/crypto/sha512.blood` | Returns `bool`. Uses ARMv8.2 SHA-512 instructions (gated under LLVM `+sha3` on AArch64 macOS `NeonCrypto` or Linux `getauxval` `HWCAP_SHA3 \| HWCAP_SHA512`) over complete 128-byte blocks. Returns `false` on x86-64 and other targets so pure-Blood SHA-512 runs. |
-| `try_crypto_sha1_blocks` | `std/crypto/sha1.blood` | `compiler/llvm/crypto/sha1.blood` | Returns `bool`. Uses x86-64 SHA-NI instructions (gated under LLVM `+sha,+ssse3,+sse4.1` on Linux, macOS, and Windows via cached CPUID probe `@__blood_cpuid_shani`, skipped under `monotonic_contracts` or disable flags) or ARMv8 `FEAT_SHA1` instructions (gated under LLVM `+sha2` on Apple ARM64 `NeonCrypto` or Linux `getauxval` `HWCAP_SHA1`, skipped under `SimdIsa.Generic`) over complete 64-byte blocks, keeping the schedule in vector registers (zero stack allocas). Returns `false` without writing `state` on Wasm32, Windows ARM64, CPUs without the feature, and other targets so pure-Blood SHA-1 runs. Not used by `pkg/tls`. |
+| `try_crypto_sha512_blocks` | `std/crypto/sha512.blood` | `compiler/llvm/crypto/sha512.blood` | Returns `bool`. Uses ARMv8.2 SHA-512 instructions (gated under LLVM `+sha3` on AArch64 macOS `NeonCrypto` or Linux `getauxval` `HWCAP_SHA3 \| HWCAP_SHA512`) over complete 128-byte blocks. Returns `false` on x86-64 and other targets so pure WaterLife SHA-512 runs. |
+| `try_crypto_sha1_blocks` | `std/crypto/sha1.blood` | `compiler/llvm/crypto/sha1.blood` | Returns `bool`. Uses x86-64 SHA-NI instructions (gated under LLVM `+sha,+ssse3,+sse4.1` on Linux, macOS, and Windows via cached CPUID probe `@__blood_cpuid_shani`, skipped under `monotonic_contracts` or disable flags) or ARMv8 `FEAT_SHA1` instructions (gated under LLVM `+sha2` on Apple ARM64 `NeonCrypto` or Linux `getauxval` `HWCAP_SHA1`, skipped under `SimdIsa.Generic`) over complete 64-byte blocks, keeping the schedule in vector registers (zero stack allocas). Returns `false` without writing `state` on Wasm32, Windows ARM64, CPUs without the feature, and other targets so pure WaterLife SHA-1 runs. Not used by `pkg/tls`. |
 | `atomic_addr` | `std/crypto/secret.blood`, `std/crypto/siphash.blood` | `compiler/llvm/llvm_body.blood` | Returns the address of a slot as `u64`. Used by `std.rt.crypto_volatile_zero_vec_u8` to inspect the `data` pointer and `cap` field of a 24-byte `Vec<u8>` header in place without copying. |
 | `buf_grow_u8` | `std/crypto/secret.blood` | `compiler/llvm/buf.blood` | Exposes already-allocated spare tail bytes `used..cap` of a `buf<u8>` in place so `crypto_volatile_zero_vec_u8` wipes `[0..cap)` via `std.mem.volatile_zero` before truncating back to `0`. |
 
@@ -251,7 +251,7 @@ lowers SHA-1 and is not used by `pkg/tls`.)
 
 Counts below cover non-test `.blood` files as of 2026-12-21. **Raw LOC** counts every
 line; **Code LOC** excludes blank lines and comment-only lines (`//` and `/* ... */`).
-`package.blood` and `README.md` are counted separately. In Blood's `package.blood` syntax, `*`
+`package.blood` and `README.md` are counted separately. In WaterLife's `package.blood` syntax, `*`
 matches across `/`, so `pkg/tls/handshake/` and `pkg/tls/x509/` belong to the `tls` package batch.
 
 | Component | Files | Raw LOC | Code LOC | Notes |
@@ -303,13 +303,13 @@ Cumulative non-test `.blood` totals for common engagement scopes:
 
 ### 2.3 Compiler and Toolchain TCB
 
-- **In-scope compiler backend:** Blood's release LLVM backend (`blood build --release`, which is
+- **In-scope compiler backend:** WaterLife's release LLVM backend (`blood build --release`, which is
   also the default for `blood build`) plus Clang 16+ and the host linker. The hand-authored LLVM IR
   cryptographic files (`compiler/llvm/crypto/aes_gcm.blood`, `compiler/llvm/crypto/sha256_avx2.blood`,
   `compiler/llvm/crypto/sha512.blood`, the SHA-256 emitter in `compiler/llvm/crypto/sha256.blood`, and
   shared probe helpers in `compiler/llvm/crypto/probes.blood`) and their CPUID/HWCAP
   dispatch routines are part of the cryptographic TCB.
-- **Explicitly excluded backends:** Blood's direct native development backends (`compiler/dev_x64`,
+- **Explicitly excluded backends:** WaterLife's direct native development backends (`compiler/dev_x64`,
   `compiler/dev_arm64`, selected via `--dev`) emit no optimizer, lower `black_box` as a plain copy,
   and are not checked by BINSEC/Rel or `ctgrind`. They are out of scope for production cryptography.
   Unoptimized LLVM builds (`--opt 0`) and the BIR VM (`--engine vm`) are likewise out of scope.
@@ -505,7 +505,7 @@ kernels, or HTTP integration:
 **Prerequisites:** A `blood` compiler binary (pinned release seed metadata lives in
 `.github/release/seed.json`; Linux/macOS provisioning helper is `.github/release/seed.sh`),
 Clang 16+, `ld.lld` on Linux, `git`, and `llvm-objdump` or `objdump`. Before you start, run
-`export BLOOD_CC=/path/to/clang` with the Clang you want to audit with. Without it, Blood and
+`export BLOOD_CC=/path/to/clang` with the Clang you want to audit with. Without it, WaterLife and
 `tools/tls-audit-dump.sh` can each pick a different one.
 
 ### 4.1 Unit, KAT, and Recorded-Handshake Tests
@@ -640,7 +640,7 @@ cat "$tmp/logs/summary.md"
 ### 4.5 Dumping Reproducible LLVM IR and Assembly (`tools/tls-audit-dump.sh`)
 
 `tools/tls-audit-dump.sh` stages `package.blood`, `std/`, `pkg/verify/`, `pkg/tls/`, and a
-pure-Blood verification harness into a temporary workspace with `BLOOD_STD_STORE=0`,
+pure WaterLife verification harness into a temporary workspace with `BLOOD_STD_STORE=0`,
 `BLOOD_OBJ_CACHE=0`, and a fresh `--db` store (leaving the repository untouched). The default
 `binsec` harness (`tools/binsec/harness`, entry `binsec_harness.main`) has zero C sources and
 anchors the `@export("ct_*")` entry points over `std.crypto` and `pkg/tls` so they remain visible

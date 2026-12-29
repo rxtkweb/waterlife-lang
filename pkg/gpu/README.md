@@ -1,6 +1,6 @@
 # gpu
 
-Pure-Blood, zero-FFI core primitives designed for GPU hosts (such as `pkg/ui` and native or
+Pure WaterLife, zero-FFI core primitives designed for GPU hosts (such as `pkg/ui` and native or
 WebGPU backends; used in-repo by `pkg/ui/render_plan` and `pkg/ui`). `caps: []`, zero
 dependencies beyond `std`, zero `unsafe`, and every
 post-construction hot path in the core modules (`layout`, `lease`, `ring`, `cache`, including

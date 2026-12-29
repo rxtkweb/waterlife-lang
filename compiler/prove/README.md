@@ -1,4 +1,4 @@
-# Blood's BIR verifier and prover
+# WaterLife's BIR verifier and prover
 
 > Status: normative — invariants and rationale only; inspect live definitions with `blood map compiler/prove --sig --deps` and `blood show`.
 
@@ -12,7 +12,7 @@ a `VerifiedUnit` token minted solely by `verify_direct_unit` after checking the 
 leaves in `Mode.Check`; non-emitting callers (`compiler/link/link.blood`) scan `types`, `structs`, and
 `enums` (checking `def`/enum-group indices against `refs.len()`, without inspecting `refs` rows) once
 via `VerifiedModule.new` (immutably borrowing `BirModule` beside its private `OwnMemo`).
-`compiler/prove/witness_tests.blood` holds a test-only, pure-Blood, zero-search replay oracle.
+`compiler/prove/witness_tests.blood` holds a test-only, pure WaterLife, zero-search replay oracle.
 
 ## Invariants and trust boundaries
 
@@ -42,7 +42,7 @@ via `VerifiedModule.new` (immutably borrowing `BirModule` beside its private `Ow
   production `CCall` epilogues do not recheck buffer capacities.
 - **No `assume` or bypass flags.** BIR has no `assume` op and no `--unproved`/`--no-prove` flag;
   unproved `Mode.Infer` guards stay `Bounds.Checked` (`compiler/bir/types.blood`) or checked ops.
-- **No SMT in the prover or its CI.** `compiler/prove` stays pure Blood, deterministic, and fast.
+- **No SMT in the prover or its CI.** `compiler/prove` stays pure WaterLife, deterministic, and fast.
   External SMT solvers (Z3, Bitwuzla) belong strictly offline as a differential soundness oracle for
   transfer functions; revisit only if a measured corpus gap resists deterministic domains in budget.
 - **Wrapping ops and `uspan_cmp_bound`.** `Mode.Infer` upgrades `IntAddWrap`, `IntSubWrap`,

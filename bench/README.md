@@ -1,6 +1,6 @@
 # `bench/`
 
-Declarative benchmark registry and unified `blood-dev bench-run` runner for Blood suites.
+Declarative benchmark registry and unified `blood-dev bench-run` runner for WaterLife suites.
 
 ## Files
 
@@ -55,7 +55,7 @@ blood-dev bench-run --compare baseline.json candidate.json --fail-on-regression
 
 ## CLI suite (`blood-dev bench-cli-suite`)
 
-`blood-dev bench-cli-suite` (`apps/bdev/bench/cli/`) compares the Blood CLI tools (`bgrep`, `bfd`,
+`blood-dev bench-cli-suite` (`apps/bdev/bench/cli/`) compares the WaterLife CLI tools (`bgrep`, `bfd`,
 `bjq`, `bawk`, `bdiff`, `bwc`, `bsed`, `bsort`, `bdu`, `bhash`) with the system programs they
 replace (`rg`, `fd`, `jq`/`jaq`, `mawk`/`gawk`, `diff`, `wc`, `sed`, `sort`, `du`,
 `sha256sum`/`b3sum`) on deterministic synthetic corpora, and writes one machine-readable schema 1
@@ -63,7 +63,7 @@ JSON report. `blood-dev bench-run` drives it for the `cli-suite` manifest entrie
 [Relationship to underlying harnesses](#relationship-to-underlying-harnesses)); it can also run on
 its own.
 
-Timing, ABBA interleaving, warmups and peak RSS come from Blood's own
+Timing, ABBA interleaving, warmups and peak RSS come from WaterLife's own
 [`apps/bbench`](../apps/bbench/README.md), built from the same checkout with the same compiler.
 The runner additionally computes **SHA-256 of every command's stdout** and refuses to record a
 timing unless every candidate on a workload produced the same bytes and exit code.
@@ -98,11 +98,11 @@ The report defaults to `bench/cli-suite/out/cli-suite.json`; the runner creates 
 
 ### Requirements
 
-The harness itself is written in Blood. It generates the corpus, hashes output, sorts lines and
+The harness itself is written in WaterLife. It generates the corpus, hashes output, sorts lines and
 assembles the JSON in-process, so it needs no shell, `awk`, `jq` or `sha256sum` of its own. It needs:
 
 - The `blood` compiler CLI (`BLOOD=/path/to/blood`, else `blood` on `PATH`, else `~/blood-head`).
-  The runner builds `apps/bbench` and each Blood tool with `blood build` into `bin/` of a private
+  The runner builds `apps/bbench` and each WaterLife tool with `blood build` into `bin/` of a private
   per-run work directory (`$TMPDIR/cli-suite.XXXXXX`, mode `0700`, removed afterwards unless
   `BENCH_KEEP=1`), so it never times a stale binary. Set `BENCH_BIN` to reuse prebuilt tools from
   that directory; missing ones are built into it. It never rebuilds the compiler.
@@ -210,7 +210,7 @@ The document is chart-ready and self-describing:
   (`bbench`), `runs`, `warmup`, `order`, `pin_core` (`null` when unset), `counters`
   (`"libcnt.so"` or `null`), and the exact compiler and `bbench` paths and versions.
 - `corpus`: every artifact's path, bytes and SHA-256.
-- `tools[]`: each Blood binary and rival binary (path, version, SHA-256), then `workloads[]`.
+- `tools[]`: each WaterLife binary and rival binary (path, version, SHA-256), then `workloads[]`.
 - Each workload: `id`, `command`, `corpus`, `verify_sort`, `status` (`"ok"`,
   `"parity_failed"`, or `"error"` when `bbench` exits nonzero or its report does not match the
   candidates), `winner`, `parity` (the SHA-256 gate's candidate list), and `candidates[]`
@@ -257,7 +257,7 @@ Example skeleton (paths shortened):
 
 ### Notes on honesty
 
-- Every candidate is a real, unmodified system binary; the Blood side is built from this checkout.
+- Every candidate is a real, unmodified system binary; the WaterLife side is built from this checkout.
 - Timings include process spawn and wait4 overhead, so sub-5 ms workloads are spawn-dominated and
   `bbench` warns about them. Prefer the larger corpora when quoting a ratio.
 - `bbench` withholds a crown when the 95% bootstrap interval overlaps 1.0, the host is noisy, or

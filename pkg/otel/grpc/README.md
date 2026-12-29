@@ -2,7 +2,7 @@
 
 OTLP/Protobuf export for traces, metrics and logs over a caller-owned `grpc.Channel`.
 The caller opens and closes the channel and chooses the endpoint, connection policy and TLS
-configuration. Blood's TLS implementation is unaudited.
+configuration. WaterLife's TLS implementation is unaudited.
 
 ## Configuration
 

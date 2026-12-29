@@ -39,7 +39,7 @@ test "rt" (seed: u64) { provide { std.sys.MemFs } { assert round_trip()? == "hi"
 | `--fuzz N\|Ns` | VM candidate (N) or timed (Ns) search. |
 | `--replay TOKEN` | Runner `bt1_` token alone (no targets/`-k`/tags). |
 | `--engine vm\|native` | Fibers, extra-param tapes, taped `--replay`, `--fuzz`, `--trace` need `vm`. |
-| `--dev`, `--release` | -O0 (default)/-O3; `--guard` (no `--fuzz`) or `--asan`/`--tsan`/`--ubsan` (`--ubsan`: C/Obj-C only; Blood checks arithmetic/bounds). |
+| `--dev`, `--release` | -O0 (default)/-O3; `--guard` (no `--fuzz`) or `--asan`/`--tsan`/`--ubsan` (`--ubsan`: C/Obj-C only; WaterLife checks arithmetic/bounds). |
 | `--trace TEST\|TOKEN` | One VM case (seeded TEST: `--seed S`): verdict, frames, last 256 events. |
 | `--show-output`, `--slowest N`, `--last`, `--failed`, `--update` | Output; N slowest; report; rerun fails; may edit sources. |
 

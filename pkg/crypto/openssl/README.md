@@ -2,7 +2,7 @@
 
 > [!WARNING]
 > **EARLY PRE-ALPHA and UNAUDITED bindings.** APIs will change. Upstream OpenSSL `libcrypto` is
-> maintained separately; these Blood bindings and `crypto_shim.c` are unaudited. This package loads
+> maintained separately; these WaterLife bindings and `crypto_shim.c` are unaudited. This package loads
 > OpenSSL's `default` provider and makes **no FIPS validation claim**.
 
 Linux-only OpenSSL 3.0+ (`libcrypto`) backend for [`crypto.Crypto`](../) (`pkg/crypto`), exposing
@@ -18,7 +18,7 @@ Linux-only OpenSSL 3.0+ (`libcrypto`) backend for [`crypto.Crypto`](../) (`pkg/c
   operations are deterministic; `test_caps: [.Scheduler]` is used only by its own concurrency test),
   uses zero `std.Unsafe`, and restricts `ffi.symbols` to the 9 `blood_crypto_*` functions. All raw
   operations on `Sys` are `priv fn`. Linking this package executes trusted native C code from
-  `crypto_shim.c` and `libcrypto` with host process privileges; Blood does not sandbox foreign code.
+  `crypto_shim.c` and `libcrypto` with host process privileges; WaterLife does not sandbox foreign code.
 
 ## Wiring
 
@@ -59,7 +59,7 @@ provide { crypto.openssl.Sys, crypto.openssl.Live } {
   every OpenSSL-backed operation fails closed after input validation (`crypto.Error.Backend`, or
   `false` for `ed25519_verify`).
 - **Concurrency and teardown:** `Live` holds the immutable, thread-safe context handle in an
-  affine, non-copyable `std.sync.Atomic<u64>` with no per-call Blood-side lock, never lets it
+  affine, non-copyable `std.sync.Atomic<u64>` with no per-call WaterLife-side lock, never lets it
   escape, and frees it once by `move` via `defer` when the `provide` scope exits. Because forked
   tasks borrow that state rather than copying it, the compiler rejects tasks that could outlive
   `provide` into an enclosing `scope` (such as returning a `Task` or calling `Task.cancel` without

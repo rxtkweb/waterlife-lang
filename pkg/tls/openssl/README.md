@@ -38,7 +38,7 @@ provide { tls.openssl.Sys, tls.openssl.Live } {
 ## Trust boundary and capabilities
 
 - **`allow_ffi: true`:** `tls_shim.c`, `libssl`, and `libcrypto` run as trusted native code with
-  full host process privileges. Blood does not sandbox foreign libraries. Blood code in this
+  full host process privileges. WaterLife does not sandbox foreign libraries. WaterLife code in this
   package uses zero `std.Unsafe`, keeps every `Sys` operation `priv fn`, lists the exact 12
   `blood_tls_*` symbols with no wildcards, and holds opaque `@repr(transparent)` native handles
   solely inside `Live`'s mutex-guarded `std.SlotMap` (which owns slot generations, lease exclusion,

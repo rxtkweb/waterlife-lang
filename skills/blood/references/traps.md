@@ -31,9 +31,9 @@ usage-refusal shape above; `"flag"` appears on `unknown_flag` and `missing_value
 
 Common diagnostics and CLI refusals:
 
-| Code | Blood says | Fix |
+| Code | WaterLife says | Fix |
 |---|---|---|
-| `syntax_error` | Blood has no `/*` block comments; write each line as a `//` comment | write `//` lines, or a `///` doc above the definition |
+| `syntax_error` | WaterLife has no `/*` block comments; write each line as a `//` comment | write `//` lines, or a `///` doc above the definition |
 | `syntax_error` | `` `region` is a keyword; use `r#region` to name it `` | `region`, `recur`, and `test` are reserved keywords; write `r#region`, `r#recur`, or `r#test` for identifiers and field names (declarations, literals, patterns) |
 | `untyped_literal` | a bare literal with no type from its slot, suffix or use | write it (`let x: u64 = 5`, or `5u64`), or make an earlier use state it |
 | `loop_arity_mismatch` | `continue(..)` passes a different number of state values than the loop holds | pass every state variable, in order |
@@ -75,7 +75,7 @@ initializer failed keeps its declared type, and `[lower] unsupported construct: 
 - `assertion_failed`: an `assert` was false. Production assertions trap without a test service;
   test diagnostics can include the operands.
 - `empty_read`, `use_after_free`, `double_free`, `change_under_view`: ownership trap names in
-  `compiler/bir/types.blood` (in the Blood compiler repo; a read of storage never written, a use after release, a second
+  `compiler/bir/types.blood` (in the WaterLife compiler repo; a read of storage never written, a use after release, a second
   release, and a view used after a conflicting write or move). The checker rejects an escaping arena allocation before execution
   (`region_escape_return`).
 - `step_budget_exceeded`, `heap_budget_exceeded` and `buffer_copy_budget_exceeded` enforce
@@ -90,7 +90,7 @@ initializer failed keeps its declared type, and `[lower] unsupported construct: 
   still install a default crash-trace handler that can print a crash trace before re-raising
   unless disabled). Opening `provide` (arena or layer) or a task scope
   (`scope`/`fork`/`all`/`race`), or adding `@budget`, is rejected with `extern_signature`;
-  shared Blood callees are not checked for async-signal safety.
+  shared WaterLife callees are not checked for async-signal safety.
 - **No guaranteed tail-call elimination:** ordinary calls in tail position (including mutually
   recursive handlers) have no portable constant-stack guarantee and can overflow the stack on
   unbounded dispatch; use a stateful `loop` with `continue(...)` when bounded stack use is required.
@@ -105,7 +105,7 @@ initializer failed keeps its declared type, and `[lower] unsupported construct: 
   deterministic unseeded hash shared by `std.Set` and `std.OrderedMap`; adversarial keys can degrade
   lookups to O(n). Use `std.SecureMap<K, V>` (keyed SipHash-1-3; `std.SecureMap<T, ()>` for sets)
   for untrusted input (see `blood map --sig 'std.SecureMap*'` and `docs/blood-defaults.md`
-  in the Blood compiler repo).
+  in the WaterLife compiler repo).
 
 A native `main` may declare `fails { .. }`. On the LLVM backend an uncaught failure prints
 `blood failure: <Type>` to stderr and exits 1.
@@ -113,7 +113,7 @@ A native `main` may declare `fails { .. }`. On the LLVM backend an uncaught fail
 ## Silent-clone defaults & ownership traps
 
 Several `std` collection methods carry a `std.Clone` bound under the shortest name and allocate or
-clone on every call (the full pinned list lives in `tools/std-silent-clone-ratchet.tsv` in the Blood compiler repo). Prefer a
+clone on every call (the full pinned list lives in `tools/std-silent-clone-ratchet.tsv` in the WaterLife compiler repo). Prefer a
 borrowing or moving method unless you actually need an owned copy:
 
 | Clones or allocates | Prefer | Notes |
@@ -183,13 +183,13 @@ Other ownership and clone traps:
   lending slot/ownership annotation read directly from `.rodata` via a GEP with no `alloca` or
   stack copy (`staged_const_slot_use` in `compiler/codegen/module.blood`, `plan_staged_consts` in `compiler/llvm/body/places.blood`, and the
   `plan_staged_consts` and read-only/writable const-array slice tests in
-  `compiler/llvm/llvm_const_index_tests.blood` in the Blood compiler repo,
+  `compiler/llvm/llvm_const_index_tests.blood` in the WaterLife compiler repo,
   verified on 4 KiB arrays and nested slices). A stack copy is still kept for writable slices,
   unbaked arrays, or trap cases (and mutated, interior-mutable, moved, or lending slots).
 - **`for x in vec` inside `defer { ... }`:** can trigger `aliased_loop_source` (`cannot mutate …
   while iterating over it`) when the enclosing scope mutates `vec` (e.g. `.push(...)`), because
   `check_loop_sources` tracks one `LoopSource` local (in `compiler/own/check/loops.blood` in the
-  Blood compiler repo). Use an index loop `for i in 0u64..vec.len()` or drain with
+  WaterLife compiler repo). Use an index loop `for i in 0u64..vec.len()` or drain with
   `while (try vec.pop()).ok() is .Some(x)` (`Vec.pop` returns `T fails { std.NotFound }`, not
   `Option<T>`).
 - **No `// hand:` comment stamps:** do not stamp `// hand:` or `/// hand:` comments on unavoidable
@@ -199,7 +199,7 @@ Other ownership and clone traps:
 ## Visibility, sweeps & scanner traps
 
 - **Bare `fn` is public (`unwired_export`):** in binary packages, `blood lint` (and
-  `blood-dev ci ratchet-diff --ratchet lint` in the Blood compiler repo) flags bare `fn` and `pub fn` helpers reached
+  `blood-dev ci ratchet-diff --ratchet lint` in the WaterLife compiler repo) flags bare `fn` and `pub fn` helpers reached
   only by tests with `unwired_export`. Mark package-local test-only helpers `priv fn` — sibling
   test files in the same package and namespace call `priv fn` directly by short name.
 - **Private associated methods from sibling files:** `priv fn Type.method(...)` is visible only in
@@ -229,7 +229,7 @@ Other ownership and clone traps:
   hits `duplicate_definition`; add a `namespace`, list it in `unloaded`, or give the folder its own
   `package.blood` (run `blood run pkg.scripts.s.main` if it needs package deps).
 - **`blood pkg info` before `pkg add`:** `pkg info` only inspects packages already in
-  `package.lock` or the workspace (`not found` does not mean absent from Blood). Discover with
+  `package.lock` or the workspace (`not found` does not mean absent from WaterLife). Discover with
   `blood pkg search <kw>` (offline) and preview with `blood pkg add <name> --dry-run`.
 - **`str.clear()` taints `Pure` tests to `HostEffectful`:** `std.text.clear` calls `std.rt.str_clear`,
   demoting reachable tests to uncacheable `HostEffectful`. In pure code, start a fresh `let s = ""`

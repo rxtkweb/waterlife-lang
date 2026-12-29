@@ -1,6 +1,6 @@
 # math
 
-Pure-Blood 2D/3D vectors, column-major matrices, Hamilton quaternions, affine transforms, and 3D geometry primitives, with parallel `f32` and `f64` linear algebra.
+Pure WaterLife 2D/3D vectors, column-major matrices, Hamilton quaternions, affine transforms, and 3D geometry primitives, with parallel `f32` and `f64` linear algebra.
 `caps: []`, zero dependencies beyond `std`, zero FFI, zero `unsafe`, and allocation-free
 (verified with `@budget(max_heap_allocs: 0)` test wrappers in `math_tests.blood`, `geom_tests.blood`, and `dmath_tests.blood`).
 

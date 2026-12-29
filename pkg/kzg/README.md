@@ -1,7 +1,7 @@
 # kzg
 
 > [!WARNING]
-> **The Blood `pkg/kzg` package is early pre-alpha and unaudited. Do not use it in production.** APIs will change.
+> **The WaterLife `pkg/kzg` package is early pre-alpha and unaudited. Do not use it in production.** APIs will change.
 
 Protocol-agnostic KZG10 polynomial commitments, single-point and multi-point openings, homomorphic commitment/proof operations, and single/batch pairing verification over BLS12-381 (`namespace kzg`), backed by Supranational's established native [`blst`](https://github.com/supranational/blst) library via narrow, exact-allowlisted link-time FFI bindings (`BlstSys`).
 
@@ -9,10 +9,10 @@ Protocol-agnostic KZG10 polynomial commitments, single-point and multi-point ope
 
 ## Architecture
 
-- **Pure-Blood algorithms (`scalar.blood`, `poly.blood`, `setup.blood`, `kzg.blood`):**
+- **Pure WaterLife algorithms (`scalar.blood`, `poly.blood`, `setup.blood`, `kzg.blood`):**
   - `Scalar` implements canonical BLS12-381 scalar field arithmetic ($\mathbb{F}_r$) in Montgomery form with strict canonical byte decoding (`from_be_bytes` / `from_le_bytes`, rejecting values $\ge r$) and explicit wide modular reduction (`from_be_bytes_mod_order`, `from_le_bytes_mod_order`, `hash_to_scalar`).
   - `Polynomial` implements canonical monomial-basis univariate polynomials over $\mathbb{F}_r[X]$ (Horner evaluation, synthetic Ruffini division `div_linear`, Euclidean `div_rem`, vanishing polynomials, and Lagrange interpolation).
-  - Pure-Blood 4-bit windowed Pippenger multi-scalar multiplication (`msm_g1`, `msm_g2`), KZG10 commit/open/verify/batch/multi-point logic, and `BKZG01` SRS validation/serialization.
+  - Pure WaterLife 4-bit windowed Pippenger multi-scalar multiplication (`msm_g1`, `msm_g2`), KZG10 commit/open/verify/batch/multi-point logic, and `BKZG01` SRS validation/serialization.
 - **Direct link-time `libblst` bindings (`sys.blood`):**
   - Zero bundled C source files, zero `dlopen`/runtime loading, zero `std.Unsafe`, and zero backend handles.
   - `package.blood` links `-lblst` (`common: Link { libs: ["blst"] }`) with an explicit allowlist of the exact 29 `blst_*` symbols used by `BlstSys` (no `blst_*` wildcards).
@@ -111,8 +111,8 @@ KZG10 security relies on a **Structured Reference String (SRS)** of monomial pow
 ## Trust boundaries
 
 - **Native FFI is trusted code, not a sandbox.** `pkg/kzg` declares `ffi: Ffi { ... }` in `package.blood` (`caps: []`, `test_caps: []`, `deps: []`). Any package depending on `kzg` must explicitly opt in with `Dep { name: "kzg", allow_ffi: true }` and wire `provide { kzg.BlstSys }` at an authorized root. Code inside `libblst` executes with host process privileges.
-- **Narrow, explicit symbol manifest.** `package.blood` lists the exact 29 `blst_*` symbols used by `BlstSys` (no wildcards). All raw extern operations are `priv` on `BlstSys`, so external callers can only reach `libblst` through validated Blood wrappers.
-- **Zero `std.Unsafe` in Blood code.** All FFI crossings use typed `@repr(C)` structs (`RawP1`, `RawP1Affine`, `RawP2`, `RawP2Affine`, `RawFp12`, assuming 64-bit `limb_t`), borrowed slices (`@ptr [u8]` / `@ptr mut [u8]`), `i32` flags/predicates matching `blst`'s compiled `src/server.c`, and `std.ffi.CSize`.
+- **Narrow, explicit symbol manifest.** `package.blood` lists the exact 29 `blst_*` symbols used by `BlstSys` (no wildcards). All raw extern operations are `priv` on `BlstSys`, so external callers can only reach `libblst` through validated WaterLife wrappers.
+- **Zero `std.Unsafe` in WaterLife code.** All FFI crossings use typed `@repr(C)` structs (`RawP1`, `RawP1Affine`, `RawP2`, `RawP2Affine`, `RawFp12`, assuming 64-bit `limb_t`), borrowed slices (`@ptr [u8]` / `@ptr mut [u8]`), `i32` flags/predicates matching `blst`'s compiled `src/server.c`, and `std.ffi.CSize`.
 - **Thread safety:** `BlstSys` is `shareable`; every bound `blst_*` symbol operates solely on caller-owned buffers with no mutable library globals, and `Setup` is immutable after construction.
 
 ## Limitations
@@ -120,5 +120,5 @@ KZG10 security relies on a **Structured Reference String (SRS)** of monomial pow
 1. **64-bit `limb_t` assumption & `blst` v0.3.x ABI:** `RawP1`, `RawP1Affine`, `RawP2`, `RawP2Affine`, and `RawFp12` match `blst` v0.3.x on 64-bit targets (`x86_64` / `arm64`, LP64/LLP64) and require `libblst` at link time (not available on Wasm without a compatible `libblst` archive).
 2. **Monomial basis only:** Commitments and openings operate on monomial coefficients $\sum c_i X^i$. Built-in Lagrange-basis SRS, FFT/NTT coset transforms, and protocol-specific domain encodings are intentionally out of scope.
 3. **Unblinded KZG10 (not hiding / zero-knowledge):** Standard KZG10 commitments are binding under the $q$-SDH assumption in the algebraic group model, not perfectly hiding for low-entropy polynomials.
-4. **Side-channel scope:** Curve operations rely on `blst`. Pure-Blood `Scalar` arithmetic uses branchless carry/borrow add/sub/mul, while `Scalar.inv` and `Scalar.pow_u64` branch on exponent bits (the exponent $r - 2$ in `inv` is public; `pow_u64` is intended for public exponents) and `Polynomial` / `msm_g1` / `msm_g2` skip zero coefficients.
+4. **Side-channel scope:** Curve operations rely on `blst`. Pure WaterLife `Scalar` arithmetic uses branchless carry/borrow add/sub/mul, while `Scalar.inv` and `Scalar.pow_u64` branch on exponent bits (the exponent $r - 2$ in `inv` is public; `pow_u64` is intended for public exponents) and `Polynomial` / `msm_g1` / `msm_g2` skip zero coefficients.
 5. **Unaudited wrapper:** `pkg/kzg` is unaudited and unsuitable for production.

@@ -1,6 +1,6 @@
 # fuzzy
 
-A scored Smith-Waterman fuzzy matcher and ranker for pickers, in pure Blood: no capabilities, no FFI,
+A scored Smith-Waterman fuzzy matcher and ranker for pickers, in pure WaterLife: no capabilities, no FFI,
 no `unsafe`, and no allocation per candidate once a `Matcher` is warm.
 
 ## Quick start

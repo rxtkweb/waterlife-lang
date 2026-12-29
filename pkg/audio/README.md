@@ -1,6 +1,6 @@
 # audio
 
-Pure-Blood zero-allocation studio DSP, synthesizer racks, score DSL, and objective audio QA.
+Pure WaterLife zero-allocation studio DSP, synthesizer racks, score DSL, and objective audio QA.
 
 - **Capabilities:** `caps: []` (no `std.sys.Fs`). WAV encoding and decoding run in memory. Callers
   write bytes via `std.sys.Fs.write`. The render kernel uses no C FFI or warm heap allocations.

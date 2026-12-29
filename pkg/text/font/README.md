@@ -1,6 +1,6 @@
 # text.font
 
-Early pre-alpha TrueType and OpenType parsing in pure Blood: zero FFI, zero `unsafe`, `caps: []`,
+Early pre-alpha TrueType and OpenType parsing in pure WaterLife: zero FFI, zero `unsafe`, `caps: []`,
 no dependencies beyond `std`. `Face.from_bytes` is zero-copy over the caller's `[u8]`, and
 `Scratch` holds reusable buffers for steady-state outline extraction. Verification of
 zero-allocation paths uses `@budget(max_heap_allocs: 0)` in `glyf_tests.blood`.

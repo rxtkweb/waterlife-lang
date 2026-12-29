@@ -1,6 +1,6 @@
 ---
 name: Compiler / Language Bug
-about: Report a miscompile, crash, wrong diagnostic, or std/pkg bug in the Blood compiler
+about: Report a miscompile, crash, wrong diagnostic, or std/pkg bug in the WaterLife compiler
 title: "[compiler] "
 labels: bug, compiler
 ---

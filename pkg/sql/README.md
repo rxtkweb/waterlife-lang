@@ -1,6 +1,6 @@
 # sql
 
-`sql` is Blood's interface for SQL databases. You write a query once, decode the rows into your own structs, and run it on SQLite or PostgreSQL by choosing which database layer to provide.
+`sql` is WaterLife's interface for SQL databases. You write a query once, decode the rows into your own structs, and run it on SQLite or PostgreSQL by choosing which database layer to provide.
 
 ```blood
 @derive(sql.Row)
@@ -190,7 +190,7 @@ Layers you can stack on any database:
 
 ## Limits
 
-- `sql.pg` uses Blood's cryptography and TLS, which are early pre-alpha and unaudited. Don't use them in production. See [sql.pg](pg/README.md).
+- `sql.pg` uses WaterLife's cryptography and TLS, which are early pre-alpha and unaudited. Don't use them in production. See [sql.pg](pg/README.md).
 - `sql.sqlite.Open` can lose the last few commits if the machine loses power. To flush every commit, run `sql.sqlite.Sqlite.pragma_exec("synchronous = FULL")` after opening. It is slower.
 - `sql.sqlite` groups and joins with a fixed hash key, so crafted data can make queries slow. Take care with values from untrusted users.
 - Adapters exist for SQLite and PostgreSQL only. `Mysql` and `Duckdb` are dialects that queries can render for, with no adapter. `sql.migrate` can't apply migrations on MySQL.

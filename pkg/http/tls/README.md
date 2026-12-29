@@ -1,9 +1,9 @@
 # http.tls
 
 > [!WARNING]
-> **Blood TLS in `http.tls` is early pre-alpha and unaudited. Do not use it in production.** APIs will change.
+> **WaterLife TLS in `http.tls` is early pre-alpha and unaudited. Do not use it in production.** APIs will change.
 
-Pure-Blood client TLS provider (`http.tls.Live`) implementing `pkg/http`'s
+Pure WaterLife client TLS provider (`http.tls.Live`) implementing `pkg/http`'s
 `service http.Tls` over `pkg/tls/io` and `pkg/tls`.
 
 Callers using `service http.Tls` (such as `http.HttpStream`) that provide `http.TlsNone`

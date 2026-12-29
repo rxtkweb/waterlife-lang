@@ -2,7 +2,7 @@
 
 Standalone POSIX `sh` + `awk` + `jq` + `perl` (`Time::HiRes`, zero Python, zero `eval`) benchmark
 runner for tracking compile time, incremental check latency, binary size, peak RSS, and runtime
-throughput of the Blood TUI stack (`apps/bfzf`) across Blood compiler
+throughput of the WaterLife TUI stack (`apps/bfzf`) across WaterLife compiler
 releases.
 
 ## Usage

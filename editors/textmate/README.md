@@ -1,6 +1,6 @@
-# Blood for VS Code
+# WaterLife for VS Code
 
-Syntax highlighting (`source.blood`) and bracket/comment editing rules for the Blood programming language, backed by TextMate (`blood.tmLanguage.json`).
+Syntax highlighting (`source.blood`) and bracket/comment editing rules for the WaterLife programming language, backed by TextMate (`blood.tmLanguage.json`).
 
 Works in VS Code, Cursor, Windsurf, and VSCodium.
 
@@ -100,7 +100,7 @@ The debugger can't show everything yet:
 
 In a `--dev` build, `dbg("$x")` prints `x` with the file and line, and you can still use `x` afterwards. It works for every type that has `std.Show`. `@derive(std.Show)` adds it to a struct or enum of your own.
 
-Tested with Blood 0.0.22, VS Code 1.151 and CodeLLDB 1.12.3 on Linux x64, in a `--dev` build. On a Mac with Apple silicon, CodeLLDB's debugger passed the same steps without VS Code. It doesn't work on Windows yet, because `--symbols` writes no source lines there.
+Tested with WaterLife 0.0.22, VS Code 1.151 and CodeLLDB 1.12.3 on Linux x64, in a `--dev` build. On a Mac with Apple silicon, CodeLLDB's debugger passed the same steps without VS Code. It doesn't work on Windows yet, because `--symbols` writes no source lines there.
 
 ## License
 

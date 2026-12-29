@@ -1,11 +1,11 @@
 # http
 
 > [!WARNING]
-> **The Blood TLS and cryptography used by `pkg/http` are early pre-alpha and unaudited. Do not use them in production. Their APIs will change.**
+> **The WaterLife TLS and cryptography used by `pkg/http` are early pre-alpha and unaudited. Do not use them in production. Their APIs will change.**
 
 WebSocket handshakes use `std.crypto` even without TLS.
 
-`pkg/http` provides HTTP/1.1 and HTTP/2 clients and servers, HPACK, TLS 1.3 over `pkg/tls`, routing, forms, cookies, HTML and SSE, all in Blood over `std`, `pkg/html`, `pkg/tls`, `pkg/tls/io` and `pkg/schedule`; `Conn`, `Reader`, `H2Conn` and `Hpack` operate on bytes without sockets, clocks or randomness.
+`pkg/http` provides HTTP/1.1 and HTTP/2 clients and servers, HPACK, TLS 1.3 over `pkg/tls`, routing, forms, cookies, HTML and SSE, all in WaterLife over `std`, `pkg/html`, `pkg/tls`, `pkg/tls/io` and `pkg/schedule`; `Conn`, `Reader`, `H2Conn` and `Hpack` operate on bytes without sockets, clocks or randomness.
 
 ## HTTP/1.1 client
 

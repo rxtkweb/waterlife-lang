@@ -4,7 +4,7 @@ WHATWG HTML character reference decoding, sealed `Html`, `Css`, `Js`, and `Url` 
 `Css.Value`, `Style`, `Attr` and `Attrs`, context-aware `html"..."` and `html.strict"..."` string
 interpolators (`Interpolator`, `Render`, `Json`), `Buffer` and `Tag` builders, small combinators,
 attribute-name validation, and context-aware escapers for HTML text, attributes, JavaScript, CSS,
-and URLs. Pure Blood (`caps: []`), no FFI, no C, and no I/O.
+and URLs. Pure WaterLife (`caps: []`), no FFI, no C, and no I/O.
 
 ```blood
 let title = html.decode_entities("Tom &amp; Jerry &notit; &#x20AC; &#128; &#00000065")
@@ -172,7 +172,7 @@ blocks; interpolated values emit `&#65533;` in unquoted attributes, `\00fffd ` i
   the builder to empty top-level HTML, rotates its ID, discards swapped-in bytes and errors recorded
   inside that scope, restores the error saved before that scope, and otherwise latches
   `MalformedTemplate` (`at: 0` on `Buffer`, static offset on `Interpolator`, which also marks the
-  template malformed so `finish` returns `Html.empty()`). Because `std.Clone` is structural in Blood
+  template malformed so `finish` returns `Html.empty()`). Because `std.Clone` is structural in WaterLife
   0.0.22, cloning a builder duplicates its ID; this guards against swapping in a distinct builder,
   not adversarial cloning, since callbacks in `pkg/html` are trusted code with `raw_trusted` already
   in scope.

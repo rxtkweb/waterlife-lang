@@ -121,7 +121,7 @@
 
 ## 0.1.0 — 2026-12-10
 
-First release. `bfd` is a file finder in 100% Blood, with `fd`'s command line.
+First release. `bfd` is a file finder in 100% WaterLife, with `fd`'s command line.
 
 - **2.4–2.9× faster and under 0.5× the resident memory of `fd 10.5.2`** across the release
   benchmark trees, with identical result sets verified before timing.

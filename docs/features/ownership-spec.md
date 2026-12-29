@@ -1,6 +1,6 @@
 # The ownership rules
 
-Sixteen rules say what Blood's checker accepts and refuses. Read them once and you can predict its
+Sixteen rules say what WaterLife's checker accepts and refuses. Read them once and you can predict its
 answer. Rules 1–14 and 16 are built; rule 15 is a design that isn't.
 
 The idea is Rust's: one writer or many readers, and a value has one owner. The difference is that

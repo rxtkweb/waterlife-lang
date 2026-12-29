@@ -1,4 +1,4 @@
-# Naming (The Blood Lexicon)
+# Naming (The WaterLife Lexicon)
 
 Reuse the standard library's words so each name tells callers what a call does.
 

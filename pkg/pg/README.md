@@ -1,11 +1,11 @@
 # pg
 
 > [!WARNING]
-> **Blood's cryptography and TLS are early pre-alpha and unaudited. Do not use them in
+> **WaterLife's cryptography and TLS are early pre-alpha and unaudited. Do not use them in
 > production.** APIs will change.
 >
 > SCRAM-SHA-256 authentication uses `std.crypto` even without TLS. The pg client uses TLS 1.3
-> via `pkg/tls/io` and [Blood's TLS 1.3 implementation](../tls/README.md) for optional
+> via `pkg/tls/io` and [WaterLife's TLS 1.3 implementation](../tls/README.md) for optional
 > `SSLRequest` upgrades. See the [security policy](../../.github/SECURITY.md).
 
 PostgreSQL v3.0 wire-protocol client (`namespace pg`). Depends on `std`, `pkg/tls`, and `pkg/tls/io` for optional TLS 1.3 (`SSLRequest`) upgrades. Host I/O flows through `std.sys.{Net, Dns, Poll, Clock, Random, TlsRoots}`.

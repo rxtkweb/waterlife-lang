@@ -1,6 +1,6 @@
 # bawk2
 
-POSIX `awk` interpreter written in pure Blood with typed register bytecode, explicit string-pool ownership, and `pkg/regex`-backed POSIX ERE matching.
+POSIX `awk` interpreter written in pure WaterLife with typed register bytecode, explicit string-pool ownership, and `pkg/regex`-backed POSIX ERE matching.
 
 ## Build and run
 

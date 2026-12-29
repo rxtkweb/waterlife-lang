@@ -1,6 +1,6 @@
 # metrics
 
-Thread-safe Prometheus-compatible counters, gauges, histograms, labeled metric families, registries, and Prometheus (`0.0.4`) / OpenMetrics (`1.0.0`) text exposition in pure Blood (`caps: []`, zero FFI, zero `unsafe`).
+Thread-safe Prometheus-compatible counters, gauges, histograms, labeled metric families, registries, and Prometheus (`0.0.4`) / OpenMetrics (`1.0.0`) text exposition in pure WaterLife (`caps: []`, zero FFI, zero `unsafe`).
 
 ## Primitives
 

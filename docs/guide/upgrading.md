@@ -1,4 +1,4 @@
-# Upgrading Blood
+# Upgrading WaterLife
 
 Pre-alpha; no back-compat before 1.0. Order: compiler, notes, lockfile, rewrites, checks.
 

@@ -1,6 +1,6 @@
 # config
 
-Pure-Blood configuration core: `.env` and TOML parsing, provenance-tracked snapshots, deterministic layered merging, and secret-safe accumulated error reporting over `std.Redacted<T>` and [`pkg/toml`](../toml/). No FFI; the in-memory parsers and snapshot merging require no capabilities, while file and environment loaders on `Loader` / `load_*` declare `std.sys.Fs` and `std.sys.Env`.
+Pure WaterLife configuration core: `.env` and TOML parsing, provenance-tracked snapshots, deterministic layered merging, and secret-safe accumulated error reporting over `std.Redacted<T>` and [`pkg/toml`](../toml/). No FFI; the in-memory parsers and snapshot merging require no capabilities, while file and environment loaders on `Loader` / `load_*` declare `std.sys.Fs` and `std.sys.Env`.
 
 ## Snapshots
 

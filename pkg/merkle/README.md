@@ -1,9 +1,9 @@
 # merkle
 
 > [!WARNING]
-> **The Blood `pkg/merkle` package is early pre-alpha and unaudited. Do not use it in production.** APIs will change.
+> **The WaterLife `pkg/merkle` package is early pre-alpha and unaudited. Do not use it in production.** APIs will change.
 
-Reusable, domain-separated binary Merkle trees in pure Blood (`caps: []`, no FFI, zero `unsafe`).
+Reusable, domain-separated binary Merkle trees in pure WaterLife (`caps: []`, no FFI, zero `unsafe`).
 
 Implements **RFC 6962 §2.1 / RFC 9162 §2.1** (Certificate Transparency Merkle Tree Hash and
 inclusion audit paths) over SHA-256 (`HashAlg.Sha256`) and the same domain-separated binary tree

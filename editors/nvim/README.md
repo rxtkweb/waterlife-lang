@@ -1,4 +1,4 @@
-# Blood for Neovim
+# WaterLife for Neovim
 
 Filetype detection (`.blood` -> `blood`), indentation and comment settings for Neovim 0.10+, and setup
 instructions for Tree-sitter highlighting and folds and for the `blood lsp` language server (both need

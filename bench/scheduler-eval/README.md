@@ -1,11 +1,11 @@
 # scheduler-eval
 
 Eight workloads that load a task scheduler the way real programs do, written once per language
-with the same work and the same checksum: Blood under `std.tasks.PoolTasks`, Go, Rust (Rayon and
-Tokio, plus a `std::thread` flavor), and C with pthreads. The suite records where Blood's scheduler
+with the same work and the same checksum: WaterLife under `std.tasks.PoolTasks`, Go, Rust (Rayon and
+Tokio, plus a `std::thread` flavor), and C with pthreads. The suite records where WaterLife's scheduler
 stands today, including the rows it loses and the row that never finishes.
 
-It is opt-in: the Blood package is not a workspace member, and no CI job runs it.
+It is opt-in: the WaterLife package is not a workspace member, and no CI job runs it.
 
 ## Run it
 
@@ -15,7 +15,7 @@ sh bench/scheduler-eval/run.sh --only w5,w7 --runs 6
 sh bench/scheduler-eval/run.sh --list
 ```
 
-The runner is written in pure Blood (`runner/`, launched via `run.sh`, zero Python required) and uses a single-threaded `poll` + `wait4(WNOHANG)` loop (zero helper threads per child, so tight `TasksMax` limits never fail mid-spawn or leak orphans). The benchmarks need `blood`, `go`, `rustc` with `cargo`, and `clang` (or `$CC`).
+The runner is written in pure WaterLife (`runner/`, launched via `run.sh`, zero Python required) and uses a single-threaded `poll` + `wait4(WNOHANG)` loop (zero helper threads per child, so tight `TasksMax` limits never fail mid-spawn or leak orphans). The benchmarks need `blood`, `go`, `rustc` with `cargo`, and `clang` (or `$CC`).
 A missing toolchain drops its rows, the report says which, and the exit status is 3.
 
 | Option | Meaning |
@@ -40,12 +40,12 @@ A missing toolchain drops its rows, the report says which, and the exit status i
 
 Today the suite exits 3, because of the `w5` row described below.
 
-The Blood sources are copied to `--bin-dir` before building, so the compiler sees a standalone
+The WaterLife sources are copied to `--bin-dir` before building, so the compiler sees a standalone
 package and links the standard library it shipped with. `$BLOOD_DB` names the store for that
 build; without it the runner makes a temporary one and deletes it.
 
 A binary is reused only when nothing that shaped it changed: its sources, the compiler (for
-Blood, the executable's SHA-256 and the standard-library store beside it), the flags, and the
+WaterLife, the executable's SHA-256 and the standard-library store beside it), the flags, and the
 environment variables that reach the compiler. The report gives each binary's SHA-256. Variables
 that would change code generation behind the printed flags (`BLOOD_LTO`, `BLOOD_PGO_*`,
 `CARGO_ENCODED_RUSTFLAGS`, `GOFLAGS` and the rest of `build_cleared_rules` in `runner/build.blood`) are cleared for
@@ -127,7 +127,7 @@ budget = min(width, tasks that can run at once, usable CPUs)      width-limited
 budget = min(tasks that can run at once, usable CPUs)             unrestricted
 ```
 
-`--list` prints it for every variant. Blood is compared only with rivals on the same budget:
+`--list` prints it for every variant. WaterLife is compared only with rivals on the same budget:
 
 - On an 18-CPU host, `w7 N=8` gives `blood-pool`, Go and Tokio 8 CPUs for 8 hogs and 16 probes,
   and gives the thread-per-task programs 18. Their probes run on idle CPUs, which says nothing
@@ -154,7 +154,7 @@ every variant the same CPUs.
   | `w8` | the same, for the first burst; after the idle sleep, for the second | after each burst's last join. `elapsed_ns` and `cpu_ns` are the two bursts added, and `idle_cpu_ns` is the CPU time spent across the sleep |
 
   Rayon, Tokio and the two pools are built inside the region and report that part as
-  `setup_ns`; Go and Blood start their threads on demand, also inside it (Blood reads
+  `setup_ns`; Go and WaterLife start their threads on demand, also inside it (WaterLife reads
   `Tasks.width()` only after the workload finishes, or inside `w5`'s timeout path, so lazy pool
   initialization stays inside the timed region). Process start, runtime
   teardown, channel allocation and the final sort of latencies are outside. `w7`'s probe
@@ -191,8 +191,8 @@ every variant the same CPUs.
 - **Load.** The runner records the 1-minute load average before and after. It does not refuse a
   busy host; read the spread before trusting a small difference.
 
-The report ends with each Blood layer against every rival that completed the row on the same
-budget. Runs are paired by round. It is a `WIN` or a `LOSS` when Blood is on the same side in
+The report ends with each WaterLife layer against every rival that completed the row on the same
+budget. Runs are paired by round. It is a `WIN` or a `LOSS` when WaterLife is on the same side in
 every round and the median of the paired ratios is beyond 5%, a `TIE` when every round stays
 within +-5%, and `INCONCLUSIVE` otherwise (including zero or missing denominators, serialized as
 `null` rather than `NaN`/`Infinity`). Six rounds
@@ -216,9 +216,9 @@ claim of superiority. A row with a wrong digest gets no verdicts.
 ## What is not equal
 
 - Go has no flag for the host CPU, so it targets its default architecture level.
-- Blood keeps its integer-overflow and bounds checks outside `mix`; Rust and Go keep bounds
+- WaterLife keeps its integer-overflow and bounds checks outside `mix`; Rust and Go keep bounds
   checks; C has neither.
-- The C pool forks intrusive tasks out of one allocation per burst. Blood, Go, Rayon's `spawn`
+- The C pool forks intrusive tasks out of one allocation per burst. WaterLife, Go, Rayon's `spawn`
   and Tokio allocate per task.
 - In `w7` the C probes write their 50 lags into storage allocated before the region; the other
   programs allocate that vector inside each probe.
@@ -228,19 +228,19 @@ claim of superiority. A row with a wrong digest gets no verdicts.
   lengthens `elapsed_ms`, not latency), and `w7` lag includes it.
 - `w3` in Go calls the blocking system call directly (`nanosleep`, or `select` on macOS), not
   `time.Sleep`, so the runtime sees a blocked thread as the other programs do. Go and C resume
-  an interrupted sleep; Blood and Rust rely on their standard libraries to.
+  an interrupted sleep; WaterLife and Rust rely on their standard libraries to.
 - In `w8`, Tokio runs its burst coordinator inside `rt.spawn(...)` so the caller thread stays parked and does not add a `T+1`th active CPU.
 - On Linux, `wait4` `ru_maxrss` inherits the runner's peak RSS floor across `posix_spawnp` (kept low via streaming SHA-256); runs at or near that floor record `rss_floored: true` alongside `rss_floor_bytes`.
 - `w6` has no start barrier, because a barrier would deadlock a scheduler that runs tasks to
   completion on fewer threads than tasks. The first tasks begin before the last are forked.
-- On macOS `CLOCK_MONOTONIC` ticks in microseconds, so Blood's and C's timestamps do too; Go and
+- On macOS `CLOCK_MONOTONIC` ticks in microseconds, so WaterLife's and C's timestamps do too; Go and
   Rust read nanoseconds. It only shows in `w4 pingpong`, where a round trip is a few ticks. The
   process CPU clock ticks in microseconds there for every language.
 - The step counts for 50 us and 50 ms in `w7` assume about 3.3 ns per step. `hog_ms` reports
   what each run actually took.
-- Blood has no public reading of its own process's CPU time, so the package binds
+- WaterLife has no public reading of its own process's CPU time, so the package binds
   `clock_gettime` itself (`ffi` in `package.blood`).
-- Blood 0.0.11 refuses to link a function that calls itself inside its own `fork` body
+- WaterLife 0.0.11 refuses to link a function that calls itself inside its own `fork` body
   (`unsupported link: bad_callback`), so `w2` forks through a one-line `w2_child`.
 
 ## Report
@@ -262,14 +262,14 @@ blood/   package `scheduler-eval`: main.blood, common.blood, w1..w8
 go/      module `scheduler-eval`
 rust/    cargo package; `rt` feature = tokio + rayon, without it only the std flavor compiles
 c/       common.h, common.c (channel and pool), w1..w8, main.c
-runner/         pure-Blood runner package (build, run, validate, parity, tables, JSON)
+runner/         pure WaterLife runner package (build, run, validate, parity, tables, JSON)
 run.sh          POSIX sh launcher (builds runner outside repo when stale, then execs)
 run-cgroup.sh   Linux cgroup v2 wrapper (zero Python)
 ```
 
 ## Brownout workloads (`w9`–`w16`)
 
-Direct-CLI saturation and failure-mode workloads implemented across Blood, Go, Rust (`rt` and
+Direct-CLI saturation and failure-mode workloads implemented across WaterLife, Go, Rust (`rt` and
 `std`), and C with matching work and deterministic checksums. They are invoked directly against
 the built binaries (not included in the default `w1`–`w8` `run.sh` matrix).
 

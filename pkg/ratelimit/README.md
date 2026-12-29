@@ -1,6 +1,6 @@
 # ratelimit
 
-Pure-Blood, zero-`unsafe` token-bucket / GCRA rate limiting (`caps: []`; `test_caps: [.Scheduler]` for threaded tests). Supports exact rational replenishment rates, explicit monotonic timestamps, burst and weighted requests, pacing reservations with cancellation, keyed limiting with idle pruning and optional key caps, lock-free single-key concurrency, and cache-line-padded sharded concurrent keyed limiting.
+Pure WaterLife, zero-`unsafe` token-bucket / GCRA rate limiting (`caps: []`; `test_caps: [.Scheduler]` for threaded tests). Supports exact rational replenishment rates, explicit monotonic timestamps, burst and weighted requests, pacing reservations with cancellation, keyed limiting with idle pruning and optional key caps, lock-free single-key concurrency, and cache-line-padded sharded concurrent keyed limiting.
 
 ## Types
 

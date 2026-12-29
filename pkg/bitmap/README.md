@@ -1,6 +1,6 @@
 # bitmap
 
-Pure-Blood Roaring (32-bit and 64-bit) bitmaps with SIMD-accelerated set operations, `std.BitSet` interoperability, and portable Roaring Format Specification wire interoperability. `caps: []`, zero FFI, zero `unsafe`, no dependencies beyond `std`.
+Pure WaterLife Roaring (32-bit and 64-bit) bitmaps with SIMD-accelerated set operations, `std.BitSet` interoperability, and portable Roaring Format Specification wire interoperability. `caps: []`, zero FFI, zero `unsafe`, no dependencies beyond `std`.
 
 ## Types
 
@@ -48,4 +48,4 @@ assert decoded == b && inter.len() == 2u64
 - `Roaring.decode_portable` recomputes and validates exact popcount for every bitset container, strict monotonicity for every array container, and exact offset table parity on untrusted wire bytes.
 - `Roaring64` stores distinct high-32 buckets in a sorted `Vec<u32>`. Lookups and set merges are `O(log B)` / `O(B)`, and `from_sorted` is `O(n)`, but random single-element insertions across very large numbers of distinct high-32 prefixes incur `O(B)` array shifts.
 - No frozen/mmap zero-copy views or copy-on-write sharing: bitmaps are single-owner values with explicit `.clone()`; frozen zero-copy deserialization is not implemented.
-- Blood's zero-`unsafe` `Vec.filled` zero-initializes newly allocated 8 KiB bitset buffers before SIMD writes overwrite them.
+- WaterLife's zero-`unsafe` `Vec.filled` zero-initializes newly allocated 8 KiB bitset buffers before SIMD writes overwrite them.

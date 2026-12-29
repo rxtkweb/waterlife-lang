@@ -3,7 +3,7 @@
 This wrapper stages a single-file UI view on top of the reusable
 `pkg/ui/web` package and its zero-npm browser host (`pkg/ui/web/js/`).
 
-From the Blood checkout, use a current compiler (`pub` and `@derive(Copy)`),
+From the WaterLife checkout, use a current compiler (`pub` and `@derive(Copy)`),
 `rsync`, and Bun:
 
 ```sh
@@ -36,7 +36,7 @@ The script stages that file with `std`, `verify`, `abi`, `color`, `gpu`, `motion
 thin Wasm exports in `frame.blood` (`open_surface`, `close_surface`,
 `step_surface`, `edit_surface`, and `read_surface_*`). Its store lives in
 `.blood/ui-preview`. Run one build at a time per checkout. The output includes
-the example source as `view.txt`. The replay checks ABI/offset sync between Blood, WGSL, and `pkg/ui/web/js/abi.js`,
+the example source as `view.txt`. The replay checks ABI/offset sync between WaterLife, WGSL, and `pkg/ui/web/js/abi.js`,
 the bundled example, and trap-record decoding, not arbitrary views.
 
 ## What crosses the boundary
@@ -67,7 +67,7 @@ the bundled example, and trap-record decoding, not arbitrary views.
   skipped by Tab, and never clickable.
 - Text fields are keyed HTML inputs. Native selection and composition stay in
   the browser; the host translates UTF-16 ranges to UTF-8 and sends committed
-  edits (up to 1 MiB) to Blood. Canvas skips the editor run so it never paints
+  edits (up to 1 MiB) to WaterLife. Canvas skips the editor run so it never paints
   a second copy behind the input.
 - If a Wasm trap fires, `pkg/ui/web/js/trap.js` decodes `__blood_last_trap_ptr()`
   and marks the surface dead so callers reopen a fresh instance.

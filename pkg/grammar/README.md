@@ -1,6 +1,6 @@
 # grammar
 
-Pure-Blood constrained-decoding engine with a C11 shared-library ABI (`bg_*`) supporting JSON Schema, regular expressions, EBNF grammars, and structural tags.
+Pure WaterLife constrained-decoding engine with a C11 shared-library ABI (`bg_*`) supporting JSON Schema, regular expressions, EBNF grammars, and structural tags.
 
 ## Layout
 
@@ -18,7 +18,7 @@ cc -std=c11 -Wall -Wextra -Werror -O2 -Ipkg/grammar/include pkg/grammar/test_cap
 ./target/test_capi
 ```
 
-Blood unit tests:
+WaterLife unit tests:
 
 ```sh
 blood test pkg/grammar/

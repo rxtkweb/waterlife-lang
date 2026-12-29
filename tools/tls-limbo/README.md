@@ -3,7 +3,7 @@
 > [!WARNING]
 > **This is a test harness for `pkg/tls`, which is early pre-alpha and not yet independently audited. Do not use `pkg/tls` in production.** Passing test vectors does not constitute a security audit.
 
-Standalone pure-Blood verifier running pinned [C2SP/x509-limbo](https://github.com/C2SP/x509-limbo)
+Standalone pure WaterLife verifier running pinned [C2SP/x509-limbo](https://github.com/C2SP/x509-limbo)
 `limbo.json` testcases against `pkg/tls` (`tls.verify_server_chain`, `tls.TrustStore.from_pem`,
 and `tls.ServerName.parse`).
 

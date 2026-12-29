@@ -3,8 +3,8 @@
 > [!WARNING]
 > **This is a test harness for `std.crypto` and `pkg/tls`, which are early pre-alpha and not yet independently audited. Do not use them in production.** Dynamic `ctgrind` checks cover only the instrumented paths and do not constitute a security audit.
 
-Test-only, off-the-hot-path Valgrind Memcheck (`ctgrind`) harness and Blood driver for
-`std.crypto` and `pkg/tls` (note: both `std.crypto` and `pkg/tls` are custom pure-Blood implementations not yet
+Test-only, off-the-hot-path Valgrind Memcheck (`ctgrind`) harness and WaterLife driver for
+`std.crypto` and `pkg/tls` (note: both `std.crypto` and `pkg/tls` are custom pure WaterLife implementations not yet
 independently audited). Never listed in the root `workspace.blood` and never linked into `blood`
 or release archives.
 
@@ -22,7 +22,7 @@ or release archives.
 
 ## Layout
 
-- `package.blood`, `workspace.blood`, `src/{main,anchors,report,valgrind,report_tests}.blood` — standalone Blood
+- `package.blood`, `workspace.blood`, `src/{main,anchors,report,valgrind,report_tests}.blood` — standalone WaterLife
   driver and unit tests (zero `ffi`, zero `unsafe`, zero `.copy()`). Stages the checkout's `std/`,
   `pkg/verify/`, `pkg/tls/`, and `harness/` into a private temp workspace, runs `blood lint` and `blood test` on
   the driver, lints and builds the harness with `BLOOD_STD_STORE=0` and `--release --symbols`,
@@ -32,7 +32,7 @@ or release archives.
   non-blocking audit suites (`--include-known-leaks`), runs the fail-closed
   `objdump -d` `div`/`idiv` gate (zero allowlisted instructions), and writes logs plus
   `summary.md` under `--out`.
-- `harness/` (`package.blood`, `main.blood`, `tls.blood`, `extra.blood`, `more.blood`, `edges.blood`) — standalone Blood harness covering:
+- `harness/` (`package.blood`, `main.blood`, `tls.blood`, `extra.blood`, `more.blood`, `edges.blood`) — standalone WaterLife harness covering:
   - **33 fail-closed suites (`--all`, 0 Memcheck errors required):**
     1. `ct` (`std.crypto.ct_*`)
     2. `ed25519` (`std.crypto.ed25519_*`)
@@ -79,7 +79,7 @@ or release archives.
 ## Usage (Linux x86-64)
 
 ```sh
-# Build the driver against the installed Blood compiler's std-store
+# Build the driver against the installed WaterLife compiler's std-store
 (cd tools/ctgrind && BLOOD_LTO=off BLOOD_OBJ_CACHE=0 blood build ctgrind.main -o /tmp/ctgrind)
 
 # Run against this checkout's std/ and pkg/tls/ (defaults: --cpu x86-64-v3 --lto off)

@@ -127,7 +127,7 @@ active backoff sleep slice up to 50 ms), while response-body reads and subsequen
 earlier of the per-export `timeout` and the shared `config.shutdown_timeout` deadline (and
 subsequent batches obey `config.shutdown_timeout`).
 
-Because Blood's `provide` is lexically scoped and topologically sorts distinct-service layers
+Because WaterLife's `provide` is lexically scoped and topologically sorts distinct-service layers
 inside a single `provide { ... }`, always provide `std.Log.Null` and `http.Client` in an
 **enclosing outer** `provide` block and `LogSink` in a **nested inner** `provide` block so a
 logging `http.Client` cannot wire to `LogSink` and recurse:

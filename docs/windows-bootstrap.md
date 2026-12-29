@@ -1,17 +1,17 @@
-# Blood on Windows
+# WaterLife on Windows
 
-Windows x86-64 (`x86_64-pc-windows-msvc`) is experimental in `0.x`. Blood runs there as a native
+Windows x86-64 (`x86_64-pc-windows-msvc`) is experimental in `0.x`. WaterLife runs there as a native
 program: no MinGW, no POSIX layer, no C shims.
 
 | Part | State |
 |---|---|
 | Compiler, `std` and command line | On 22 December 2026, CI built the compiler on Windows until two stages matched byte for byte, installed the packaged archive, and built, tested and ran a new program. |
 | Desktop apps with `pkg/ui`, the full test suites, the C ABI proofs | Passed on an earlier compiler. Not run again since its store was rewritten. |
-| Windows on ARM64 | Cross-compiles. On one laptop, 0.0.22 [passed the ABI checks and built Blood](https://github.com/anomalyco/blood/issues/3610). Not run in CI. |
+| Windows on ARM64 | Cross-compiles. On one laptop, 0.0.22 [passed the ABI checks and built WaterLife](https://github.com/anomalyco/blood/issues/3610). Not run in CI. |
 
 If the [latest release](https://github.com/anomalyco/blood/releases/latest) has a
 `blood-<version>-windows-x86_64.zip`, [install it from a release](#install-it). Otherwise, build
-Blood yourself.
+WaterLife yourself.
 
 ## What you need
 
@@ -31,7 +31,7 @@ Blood yourself.
 
 ## Build it from source
 
-The first compiler comes from a machine that already runs Blood.
+The first compiler comes from a machine that already runs WaterLife.
 
 1. On macOS, Linux or WSL2, write the compiler's LLVM IR from a checkout. No Clang is needed there;
    `bootstrap.ps1` runs it on Windows:

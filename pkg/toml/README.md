@@ -1,6 +1,6 @@
 # toml
 
-Parse, validate, edit (comment-preserving), and format TOML 1.1 (and strict TOML 1.0 via `toml.Spec.V1_0`) in pure Blood. The package requires no capabilities or
+Parse, validate, edit (comment-preserving), and format TOML 1.1 (and strict TOML 1.0 via `toml.Spec.V1_0`) in pure WaterLife. The package requires no capabilities or
 foreign libraries. It keeps table entries in document order, including when a later
 header fills in an implicit parent.
 

@@ -1,6 +1,6 @@
 # binsec
 
-Automated, binary-level relational symbolic execution (`binsec -sse -checkct`) over Blood's
+Automated, binary-level relational symbolic execution (`binsec -sse -checkct`) over WaterLife's
 `std.crypto` and `pkg/tls` release machine code (x86-64 ELF, compiled from the current checkout's
 `std/` and `pkg/tls/`).
 
@@ -45,7 +45,7 @@ public). It sits alongside complementary checks:
   `__blood_try_ghash_pows`/`__blood_ghash_x86`/`__blood_ghash_pows_x86`/`__blood_clmul_u64_x86`/
   `__blood_clmul_u64_pclmul`/`__blood_crc32_ieee_dispatch`/`__blood_crc32_ieee_x86` for
   `__blood_cpuid_pclmul`) and latches them
-  to `1` (software path), verifying the pure-Blood/scalar compressors without executing `cpuid`,
+  to `1` (software path), verifying the pure WaterLife/scalar compressors without executing `cpuid`,
   SHA-NI, AES-NI, or PCLMULQDQ opcodes.
 - **Exported entry points:** built with `blood build --release --symbols --export-rt`, keeping
   every `@export("ct_*")` C-ABI wrapper and runtime symbol without `--cdylib`'s `_setjmp`
@@ -79,12 +79,12 @@ exact digest parity across `src/spec.blood`, `.github/workflows/crypto-binsec.ym
 
 ## Layout
 
-- `package.blood`, `workspace.blood` — standalone pure-Blood tool package (`blood_binsec`, kept
+- `package.blood`, `workspace.blood` — standalone pure WaterLife tool package (`blood_binsec`, kept
   outside the compiler's bootstrap workspace; zero `unsafe`, zero FFI).
 - `src/` — modular driver (`main.blood`, `spec.blood`, `spec_scan.blood`, `build.blood`,
   `elf_model.blood`, `verdict.blood`, `runner.blood`, `text_util.blood`, `binsec_tests.blood`,
   `spec_validator_tests.blood`).
-- `harness/package.blood`, `harness/main.blood`, and sibling wrapper modules under `harness/` — pure-Blood package (zero C files) exposing
+- `harness/package.blood`, `harness/main.blood`, and sibling wrapper modules under `harness/` — pure WaterLife package (zero C files) exposing
   `@export("ct_*")` wrappers anchored and smoke-tested from `main()`.
 - `targets.tsv` — target catalog (expected verdict, leak kind, erasure flag, required secret tags,
   depth, timeout).

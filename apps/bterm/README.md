@@ -42,7 +42,7 @@ blood build --dev bterm.main -o /tmp/bterm
 - `--cmd <command>` — Run a non-empty shell command instead of the default/login shell (empty exits `2`)
 - `--dir <path>` — Start the shell in the given working directory
 - `--config <path>` — Load and save TOML configuration at `<path>` (interactive and `--demo`; `--ws` and non-demo `--screenshot` read only `clipboard_write`)
-- `--dark` / `--light` — Override the configured theme with Blood Dark or Blood Light
+- `--dark` / `--light` — Override the configured theme with WaterLife Dark or WaterLife Light
 - `--cols <n>` / `--rows <n>` — Target column/row count (default `100`x`30`; interactive windows resize after font measurement)
 - `--screenshot <path>` — Render one headless 2x PNG and exit
 - `--headless-mode <m>` — Initial view for `--demo --screenshot`: `terminal`, `settings`, `palette`, or `splits`

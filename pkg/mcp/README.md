@@ -1,6 +1,6 @@
 # `pkg/mcp` and `pkg/mcp/stdio`
 
-Pure-Blood, zero-`unsafe`, sans-I/O Model Context Protocol (MCP) server core (`namespace mcp`,
+Pure WaterLife, zero-`unsafe`, sans-I/O Model Context Protocol (MCP) server core (`namespace mcp`,
 `caps: []`) layered on `pkg/jsonrpc`, paired with a thin newline-delimited JSON-RPC transport
 (`pkg/mcp/stdio`, `namespace mcp.stdio`, `caps: [.Stdio]`).
 

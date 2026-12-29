@@ -1,6 +1,6 @@
 # mermaid
 
-Pure-Blood, zero-FFI Mermaid diagram parser, Sugiyama layered layout engine, engine-neutral `Scene` IR, static SVG 1.1 exporter, and bounded monospace plain-text renderer in `namespace mermaid`. The package uses `caps: []` and contains zero `unsafe` and zero FFI.
+Pure WaterLife, zero-FFI Mermaid diagram parser, Sugiyama layered layout engine, engine-neutral `Scene` IR, static SVG 1.1 exporter, and bounded monospace plain-text renderer in `namespace mermaid`. The package uses `caps: []` and contains zero `unsafe` and zero FFI.
 
 ## Dependencies and capabilities
 

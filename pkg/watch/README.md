@@ -1,6 +1,6 @@
 # watch
 
-The recursive filesystem watcher behind a live file index, in pure Blood with **zero C files on
+The recursive filesystem watcher behind a live file index, in pure WaterLife with **zero C files on
 every OS**. Linux uses `inotify` + `epoll`, Windows uses `ReadDirectoryChangesExW` (with
 automatic per-root fallback to `ReadDirectoryChangesW`) + a private IOCP, and macOS uses
 `FSEvents` on a serial `dispatch` queue, all routed through `std/sys/pal/watch.blood` and

@@ -1,6 +1,6 @@
 # sketch
 
-Probabilistic data structures and streaming sketches in pure Blood. `caps: []`, zero FFI, zero `unsafe`.
+Probabilistic data structures and streaming sketches in pure WaterLife. `caps: []`, zero FFI, zero `unsafe`.
 
 ```blood
 let bf = sketch.Bloom.with_fpr(100_000u64, 0.01, 42u64)?

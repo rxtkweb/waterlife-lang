@@ -38,6 +38,6 @@ LD_PRELOAD=target/prof/libprof.so <cmd...>
 
 ## Notes
 
-- Build Blood release binaries with `--symbols` when sampling symbols, since release builds strip `.symtab`.
+- Build WaterLife release binaries with `--symbols` when sampling symbols, since release builds strip `.symtab`.
 - `libprof.so` stops `ITIMER_PROF`, restores `SIGPROF` to `SIG_DFL`, and unsets `LD_PRELOAD` before spawning `nm` via `pipe()` + `fork()` + `execlp()` without a shell.
 - `libprof.so` captures up to 250,000 samples per process; additional hits are counted as `dropped`.

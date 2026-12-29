@@ -1,6 +1,6 @@
 # svg
 
-Pure-Blood SVG 1.1 parser and analytic anti-aliased RGBA8 CPU renderer (`namespace svg`).
+Pure WaterLife SVG 1.1 parser and analytic anti-aliased RGBA8 CPU renderer (`namespace svg`).
 
 **Status:** alpha · `caps: []` · zero `unsafe` · zero FFI · reuses `pkg/xml`
 

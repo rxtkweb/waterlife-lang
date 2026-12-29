@@ -1,6 +1,6 @@
 # bsed
 
-A POSIX and GNU `sed` in pure Blood: one program joined from every `-e`/`-f` source, line
+A POSIX and GNU `sed` in pure WaterLife: one program joined from every `-e`/`-f` source, line
 addresses and ranges, the hold space, branches and labels, and in-place editing through a temporary
 target that is committed only on success. Ten whole-buffer fast plans run ahead of the
 instruction VM (`0` `unsafe`, no C files).

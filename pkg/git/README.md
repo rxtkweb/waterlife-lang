@@ -1,6 +1,6 @@
 # git
 
-A modular, read-only local Git library in pure Blood (`caps: [.Env, .Fs]` for `walk` monotonicity; library functions need at most `std.sys.Fs`, no own FFI (`diff` and `walk` declare `ffi` and carry `allow_ffi: true`), zero `unsafe`, zero
+A modular, read-only local Git library in pure WaterLife (`caps: [.Env, .Fs]` for `walk` monotonicity; library functions need at most `std.sys.Fs`, no own FFI (`diff` and `walk` declare `ffi` and carry `allow_ffi: true`), zero `unsafe`, zero
 shell-outs). Every filesystem operation declares granular `needs { std.sys.Fs }`, pure decoders
 require no capabilities, and malformed or oversized inputs fail closed with typed errors.
 
@@ -14,7 +14,7 @@ require no capabilities, and malformed or oversized inputs fail closed with type
 | `git.object` | `object.blood` | Loose + packed `Store`, header probing, blob/tree/commit/tag parsers, abbreviated OID prefix resolution |
 | `git.refs` | `refs.blood` | Loose refs, `packed-refs`, symbolic refs (cycle-bounded), worktree-aware per-worktree vs common refs |
 | `git.rev` | `rev/lib.blood` | `rev_parse` (`@`, 6-rule ref lookup, OID prefix, `~N`, `^N`, `^{type}`, `rev:path`), `Walk` (`CommitDate`, `Topo`, `--first-parent`, `A..B`, `A...B`), `merge_base` |
-| `git.diff` | `diff.blood`, `diff/lfs.blood` | Tree-to-tree (skipping unchanged subtrees), tree-to-index, index-to-worktree (racy-git safe, pure-Blood `filter=lfs` v1 pointer matching), blob diff & unified patch rendering via `pkg/diff` |
+| `git.diff` | `diff.blood`, `diff/lfs.blood` | Tree-to-tree (skipping unchanged subtrees), tree-to-index, index-to-worktree (racy-git safe, pure WaterLife `filter=lfs` v1 pointer matching), blob diff & unified patch rendering via `pkg/diff` |
 | `git.status` | `status.blood` | Staged, unstaged, unmerged conflicts, untracked (`-uall` / `-unormal`), and `.gitignore` / `.git/info/exclude` via `pkg/walk`'s pure `walk.Ignore` |
 
 ## Usage
@@ -56,7 +56,7 @@ let entries: Vec<git.status.Entry> = git.status.status(repo, git.status.Options.
   (`multi-pack-index`) are not yet implemented.
 - Ref storage: loose refs and `packed-refs`; `reftable` is not yet implemented.
 - Clean filters: repository-aware worktree checks verify `filter=lfs` paths against canonical
-  extension-free Git LFS v1 pointer blobs in pure Blood (reading `<common_dir>/info/attributes` and
+  extension-free Git LFS v1 pointer blobs in pure WaterLife (reading `<common_dir>/info/attributes` and
   worktree `.gitattributes`, matching raw-byte patterns via `walk.glob_at_plain_bytes`, and
   streaming SHA-256 without loading whole files). Smudged LFS streaming is not capped at the 64 MiB
   raw-blob buffer limit (it streams up to SHA-256's `2^61 - 1`-byte limit, failing

@@ -1,13 +1,13 @@
 # tls
 
 > [!WARNING]
-> **Blood TLS is early pre-alpha and unaudited. Do not use it in production.** APIs will change.
+> **WaterLife TLS is early pre-alpha and unaudited. Do not use it in production.** APIs will change.
 > See [audit onboarding](tls-audit-onboarding.md).
 
-Sans-I/O TLS 1.3 and X.509 path validation in Blood.
+Sans-I/O TLS 1.3 and X.509 path validation in WaterLife.
 
 Caller supplies incoming bytes, verification time and 32 fresh random bytes per handshake.
-`step` consumes complete records from `rx` and appends outgoing records to `tx`. Pure Blood over
+`step` consumes complete records from `rx` and appends outgoing records to `tx`. Pure WaterLife over
 `std`, with no foreign symbols or package C sources. `pkg/tls/package.blood` currently declares
 `caps: [.Fs]` solely because `TrustStore.system()` requests `std.sys.TlsRoots` (which currently
 widens from `.Fs` because manifests have no dedicated `.TlsRoots` word; the manifest therefore
@@ -101,7 +101,7 @@ blood test pkg/tls/
 
 ## Record protection
 
-Plain Blood with no C sources and no secret-indexed memory table
+Plain WaterLife with no C sources and no secret-indexed memory table
 lookups. Both AES-GCM and ChaCha20-Poly1305 check the whole 16-byte tag in constant time with `ct_eq16` (stitched SIMD
 `chacha20_poly1305_open` writes into `out`'s spare tail then calls `Bytes.truncate_zeroize` on tag
 mismatch before returning).

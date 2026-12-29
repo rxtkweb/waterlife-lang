@@ -1,7 +1,7 @@
 # md
 
 `md` renders Markdown to HTML or a terminal. Both renderers use the same block and inline
-parser. The package is pure Blood (`caps: []`); the [bmd command](../../apps/bmd) owns file
+parser. The package is pure WaterLife (`caps: []`); the [bmd command](../../apps/bmd) owns file
 and terminal I/O.
 
 ```blood

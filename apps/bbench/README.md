@@ -1,6 +1,6 @@
 # bbench
 
-A CLI/systems benchmarking tool in Blood (`0 unsafe`; OS timing/process APIs via manifest-declared FFI symbols in `package.blood`). Build: `blood build bbench.main -o bbench`.
+A CLI/systems benchmarking tool in WaterLife (`0 unsafe`; OS timing/process APIs via manifest-declared FFI symbols in `package.blood`). Build: `blood build bbench.main -o bbench`.
 
 ## Highlights
 

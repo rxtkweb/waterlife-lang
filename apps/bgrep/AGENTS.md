@@ -22,7 +22,7 @@ Moved from the README when it was rewritten for users. Keep the README's flag ta
 
 ### Implementation facts
 
-A recursive line-oriented searcher written in Blood with ripgrep-compatible human and `--json`
+A recursive line-oriented searcher written in WaterLife with ripgrep-compatible human and `--json`
 output (suitable for OpenCode's `OPENCODE_RG_BIN` seam). Plain literals normally take the SIMD
 path, and regex patterns compile through `pkg/regex`. `bgrep` and every package it builds from
 compile zero C sources and have no `unsafe` blocks. It reaches the OS through `std` and one
@@ -40,7 +40,7 @@ pinned UCD 16.0.0 tables.
   or parallel reads.
 - **Binary size:** the uncompressed `0.1.9` executables are 4.25 MiB on Linux x86-64 and 3.82 MiB on macOS arm64.
 - `--ignore-file` (leading-`/` anchoring on POSIX **and** Windows roots).
-- `-z`/`--search-zip`: pure-Blood zero-fork `.gz`/`.zst`, with `bz2`/`xz`/`lz4`/`Z` fallback.
+- `-z`/`--search-zip`: pure WaterLife zero-fork `.gz`/`.zst`, with `bz2`/`xz`/`lz4`/`Z` fallback.
 - On Linux and macOS, unsorted searches of one directory can reuse a local index, so repeated
   selective searches read fewer files. It stores file names, metadata, selected two-byte search
   prefixes and hashed fragment bitsets.

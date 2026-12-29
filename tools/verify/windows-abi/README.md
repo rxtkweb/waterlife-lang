@@ -1,6 +1,6 @@
 # Native Windows Verification Harness (`tools/verify/windows-abi`)
 
-Standalone, zero-shim empirical verification suite for Blood's native Windows x64 (`x86_64-pc-windows-msvc`) runtime, PAL, concurrency primitives, allocators, SEH crash backtraces, and `CDylib` C ABI.
+Standalone, zero-shim empirical verification suite for WaterLife's native Windows x64 (`x86_64-pc-windows-msvc`) runtime, PAL, concurrency primitives, allocators, SEH crash backtraces, and `CDylib` C ABI.
 
 Kept outside `workspace.blood` so the compiler workspace stays clean while still validating against `std-store`.
 

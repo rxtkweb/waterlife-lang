@@ -1,4 +1,4 @@
-# Writing Blood
+# Writing WaterLife
 
 Every program is `.blood` files backed by a store directory (`--db DIR`). `blood map --sig std/FILE.blood`
 prints the public signatures in any `std` file, `std/` is their source, and `skills/blood/examples/` holds
@@ -67,7 +67,7 @@ starting with `Name.` can also put it outside. Plain reads can cross namespaces 
 declaring package, but cannot cross into another user package or between user and platform
 packages. The vouched standard library and compiler can read each other's private fields.
 
-## Write Idiomatic Blood (Prefer → Avoid)
+## Write Idiomatic WaterLife (Prefer → Avoid)
 
 Every form in the left column checks on `dev`:
 
@@ -274,7 +274,7 @@ swaps in its own layer.
 **Forwarding layers:** write `layer S.Wrap: S needs { S } { fn op(...) { ... } .. }` (extra needs may sit
 beside `S`) to override a subset of ops. Trailing `..` delegates every omitted non-`priv` op (even
 with a default body) to the outer `S`, never `priv` ops (`sn_layer_routes`, `compiler/check/sig/node/layer.blood`).
-The target must be one nonempty, non-foreign Blood service also in `needs`: with `..`,
+The target must be one nonempty, non-foreign WaterLife service also in `needs`: with `..`,
 `sn_forward_need` (`compiler/check/sig/node/layer.blood`) rejects an `extern service` target earlier during
 signing with `layer_service_mismatch` because `Sig.takes_evidence` excludes foreign (and empty)
 services, while `layer_collect_service_ops` (`compiler/check/service/ops.blood`) rejects `extern service`
@@ -282,7 +282,7 @@ targets even without `..`. With `..`, multiple targets fail `layer_service_misma
 (`sn_forward_need`, `compiler/check/sig/node/layer.blood`) regardless of operation names. Without `..`,
 bridging distinct services needs explicit method bodies, and distinct targets sharing an operation
 name fail `duplicate_definition` (`layer_ops_subject`, `compiler/check/service/ops.blood`). Explicit
-bodies can call a foreign dependency only from a layer targeting a Blood service.
+bodies can call a foreign dependency only from a layer targeting a WaterLife service.
 
 **Stateful layers:** a layer may take `view` or `move` constructor params (`mut` is refused as
 `layer_captures_borrow`), declare `fails { .. }` for step failures, bind `let` steps evaluated in
@@ -477,7 +477,7 @@ Tightest first, left-associative (except right-associative `??` and `=`): `-x !x
 `<< >>`, `&`, `^`, `|`, `< <= > >=`, `== !=`, `is`, `&&`, `||`, `??`, `=`.
 `a ?? b ?? c` groups as `a ?? (b ?? c)`.
 Binary operators normally require matching operand types, with two implicit widening rules over
-unsigned integers (`u8`, `u16`, `u32`, `u64`; Blood has no `usize`): comparisons (`==`, `!=`, `<`,
+unsigned integers (`u8`, `u16`, `u32`, `u64`; WaterLife has no `usize`): comparisons (`==`, `!=`, `<`,
 `<=`, `>`, `>=`) zero-extend whichever side is narrower, and shifts (`<<`, `>>`) with an unsigned
 left operand zero-extend a narrower unsigned shift count (a wider shift count does not widen the
 left operand). For `i: u32` and `x: u64`, both `i < x` and `x >> i` work. Arithmetic, bitwise

@@ -1,6 +1,6 @@
 # graph
 
-`graph` provides directed and undirected graphs and core graph algorithms in pure Blood: `caps: []`, no FFI, and zero `unsafe`.
+`graph` provides directed and undirected graphs and core graph algorithms in pure WaterLife: `caps: []`, no FFI, and zero `unsafe`.
 
 ## Representations
 

@@ -1,6 +1,6 @@
 # bproto
 
-Protobuf v3 schema binding generator for Blood: emits deterministic message codecs (`.pb.blood`),
+Protobuf v3 schema binding generator for WaterLife: emits deterministic message codecs (`.pb.blood`),
 optional typed gRPC service sidecars (`.grpc.blood`), and a sorted `bproto.manifest`; `check`
 verifies a generated tree byte for byte against the schemas and manifest.
 

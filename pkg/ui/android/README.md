@@ -1,12 +1,12 @@
 # ui.android
 
-Pure-Blood Android surface driver (`namespace ui.android`; `caps: []`) pairing `ui.Scene<Msg>` and `ui.Window` with the C23 `AndroidApp.h` ABI contract for `ANativeActivity` hosts. Mirrors `pkg/ui/ios/surface.blood`. The app links its Blood code and the C23 host into one `NativeActivity` `cdylib`.
+Pure WaterLife Android surface driver (`namespace ui.android`; `caps: []`) pairing `ui.Scene<Msg>` and `ui.Window` with the C23 `AndroidApp.h` ABI contract for `ANativeActivity` hosts. Mirrors `pkg/ui/ios/surface.blood`. The app links its WaterLife code and the C23 host into one `NativeActivity` `cdylib`.
 
 ## Files
 
 - `package.blood` - package manifest (no `ffi:` block; depends on `ui`, `ui.doc`, and `ui.tokens`)
 - `android.blood` — `Surface<Msg>`, `Insets`, `route`, `cancel`, `visible`, `frame`, and `requests`
-- `AndroidApp.h` — C23 ABI contract exported by a Blood app `cdylib` (opaque generational handles, wire event kinds, request bits, and trap helpers)
+- `AndroidApp.h` — C23 ABI contract exported by a WaterLife app `cdylib` (opaque generational handles, wire event kinds, request bits, and trap helpers)
 - `access.blood` - opt-in accessibility projection (`Surface.reader_enabled`, `Surface.project_reader`, `Surface.scroll_page`, `ReaderAction`) and `EV_ACCESS` / `EV_ACCESS_ACTION` constants
 - `editor.blood` - native text editor overlay protocol (`Editor`, `ImeFollow`, `EV_EDIT`, `EV_SUBMIT`, `EV_EDITOR_HEIGHT`, `EV_EDITOR_READY`)
 - `view.blood` - `BloodView` wire events, request bits (`REQ_BACK`, `REQ_BACK_PREVIEW`, `REQ_CAPTURE`, `REQ_STOP_FLING`), and `scroll_velocity`
@@ -97,7 +97,7 @@ completed one. Close runs asynchronously on the worker after detach.
 `new BloodView(context)` keeps linear-light blending. Choose
 `new BloodView(context, BloodView.Blending.SRGB)` at startup for encoded sRGB
 blending. Use the same colors and alpha as ordinary Android Views; remove any
-manual alpha compensation. Blood still accepts linear premultiplied scene colors
+manual alpha compensation. WaterLife still accepts linear premultiplied scene colors
 and straight-alpha sRGB images.
 
 Both modes default to an opaque surface in normal order with black uncovered pixels.
@@ -181,7 +181,7 @@ You can still request frames for the spring. The bit means capture on DOWN or TI
 For a control such as a selection handle, return `ui.android.REQ_CAPTURE`
 with the reply to `EV_DOWN` on the handle, or to `EV_TICK` while a touch is
 held before scrolling begins (such as after a long press). Every move, including vertical
-motion below touch slop, goes to Blood until release or cancellation. Leave
+motion below touch slop, goes to WaterLife until release or cancellation. Leave
 the bit clear elsewhere so the enclosing list can scroll.
 
 `Surface.requests` reports an active `View.on_drag` gesture (such as `ui.kit.slider`) in `REQ_DRAGGING` (`BLOOD_ANDROID_REQ_DRAGGING`). When that bit is set on press, sideways movement past touch slop stays with the control as `EV_MOVE` / `EV_UP`, while vertical movement still scrolls the enclosing list. Touch-down on a plain text field defers focus until release so starting a scroll on a field never focuses it or opens the soft keyboard.
@@ -233,7 +233,7 @@ normal system style for NULL. The host owns the reference across surface changes
 
 ## Native host (C23)
 
-An Android `NativeActivity` APK loads one shared library. Compile the C host into the same `cdylib` as the Blood app. `ui.android` calls the `ui.WindowHost` functions implemented by `native_activity.c`, so linking the host separately fails with undefined `blood_ui_*` symbols.
+An Android `NativeActivity` APK loads one shared library. Compile the C host into the same `cdylib` as the WaterLife app. `ui.android` calls the `ui.WindowHost` functions implemented by `native_activity.c`, so linking the host separately fails with undefined `blood_ui_*` symbols.
 
 Manifest native paths cannot leave the app package. Copy `pkg/ui/android/AndroidApp.h` and `pkg/ui/android/host/` into an `android/` directory, copy `pkg/ui/ui_host_abi.h`, `pkg/ui/ui_host_abi_gen.h`, `pkg/ui/ui_clips.h`, and `pkg/ui/ui_icons.h` into the package root, and copy `pkg/ui/mac/ui_types.h` into `mac/`:
 
@@ -320,7 +320,7 @@ blood test pkg/ui/android/
 
 Before handling a shortcut in the Activity, check `view.isComposingText()`
 on the UI thread. If true, let the keyboard finish the current word first.
-This reads the live Android editor without waiting for Blood.
+This reads the live Android editor without waiting for WaterLife.
 
 Keep a `ui.android.Editor` per editable value in the model. Set its keyboard
 (Text, Message, Password, Link or Number), action (Done, Send, Next or Newline)

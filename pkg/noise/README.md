@@ -1,6 +1,6 @@
 # noise
 
-Deterministic seeded procedural noise in pure Blood: no capabilities (`caps: []`), no FFI,
+Deterministic seeded procedural noise in pure WaterLife: no capabilities (`caps: []`), no FFI,
 no `unsafe`. All functions are allocation-free (verified with `@budget(max_heap_allocs: 0)`
 test wrappers) and return analytic spatial derivatives alongside values, so fields can be
 warped and chained without

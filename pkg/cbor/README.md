@@ -1,6 +1,6 @@
 # cbor
 
-Pure-Blood, zero-`unsafe` RFC 8949 Concise Binary Object Representation (CBOR) encoder, bounded
+Pure WaterLife, zero-`unsafe` RFC 8949 Concise Binary Object Representation (CBOR) encoder, bounded
 decoder, Core Deterministic Encoding (RFC 8949 §4.2) encoder/validator, flat-arena tape DOM
 (`Doc`), owned `Value` tree, and incremental chunked `StreamDecoder` (`namespace cbor`,
 `caps: []`, zero FFI, zero dependencies beyond `std`).

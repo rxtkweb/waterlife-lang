@@ -3,7 +3,7 @@
 > [!WARNING]
 > **This is a test harness for `std.crypto`, `std.hash`, and `pkg/tls`, which are early pre-alpha and not yet independently audited. Do not use them in production.** Passing test vectors does not constitute a security audit.
 
-Standalone pure-Blood verifier running pinned [C2SP/wycheproof](https://github.com/C2SP/wycheproof)
+Standalone pure WaterLife verifier running pinned [C2SP/wycheproof](https://github.com/C2SP/wycheproof)
 `testvectors_v1/*.json` suites against `std.crypto` and `pkg/tls`, plus the built-in official
 [BLAKE3-team/BLAKE3](https://github.com/BLAKE3-team/BLAKE3) `test_vectors/test_vectors.json` suite
 (`src/runners_blake3.blood`) against `std.hash`.

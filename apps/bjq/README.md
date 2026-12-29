@@ -83,7 +83,7 @@ effort.
   `"éé"` jq 1.8.2 can report a backwards offset and a replacement character for
   `match("(?<=é)"; "g")`. `bjq` keeps offsets in order and preserves both letters
   when replacing such matches.
-- The special math functions are implemented in Blood. Rounding and very large
+- The special math functions are implemented in WaterLife. Rounding and very large
   Bessel arguments can differ from the system math library. `cbrt` uses
   `std.f64.cbrt`, so exact cubes such as `27 | cbrt` return `3` rather than a
   system math library rounded value. `localtime` and `strflocaltime` read TZif

@@ -1,9 +1,9 @@
 ---
 name: blood
-description: Write, test and ship Blood code, or work on the Blood compiler. Use when a task touches `.blood` files, a `package.blood` or `workspace.blood`, a Blood store directory, `@derive`, the compiler under `compiler/`, or a Blood diagnostic that needs decoding.
+description: Write, test and ship WaterLife code, or work on the WaterLife compiler. Use when a task touches `.blood` files, a `package.blood` or `workspace.blood`, a WaterLife store directory, `@derive`, the compiler under `compiler/`, or a WaterLife diagnostic that needs decoding.
 ---
 
-# Blood
+# WaterLife
 
 Store-backed `.blood` language (user cache; `--db DIR` / `$BLOOD_DB`). Verdicts auto-sync disk edits on the default branch unless `--read-only-store`.
 
@@ -50,7 +50,7 @@ Same as `blood guide std`:
 
 <!-- BEGIN GENERATED: guide-std -->
 ```text
-Blood std (exact sigs; params borrow unless mut/move; `blood map --sig 'std.*'`)
+WaterLife std (exact sigs; params borrow unless mut/move; `blood map --sig 'std.*'`)
 CLI: pub fn main() fails { std.sys.IoError, std.Malformed } { provide { std.sys.Host } { let a = std.os.args(); let s = if a.len() > 0 { std.sys.Fs.read_text(a[0])? } else { std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()? }; std.sys.Stdio.write_out(s)? } }
 str/std.text ("$x" "${e}"; .clone()->str; s[a..b] traps utf8_boundary; view .to_owned()->str):
   .len()->u64 .byte(u64)->u8 .is_empty()->bool .starts_with(str)->bool .ends_with(str)->bool .contains(str)->bool
@@ -215,4 +215,4 @@ Intel macOS is cross-compile only.
 | A whole program | `examples/` |
 | Language rules, errors, surprises | `references/{language,errors,traps}.md` |
 | Style and naming | `blood guide style\|naming` |
-| Upgrading Blood | `blood guide upgrading` (`blood pkg update`, `blood rewrite --to X.Y.Z [--from A.B.C] [--apply]`) |
+| Upgrading WaterLife | `blood guide upgrading` (`blood pkg update`, `blood rewrite --to X.Y.Z [--from A.B.C] [--apply]`) |

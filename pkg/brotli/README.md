@@ -1,6 +1,6 @@
 # brotli
 
-Pure-Blood RFC 7932 Brotli encoder and decoder with no capabilities and no FFI.
+Pure WaterLife RFC 7932 Brotli encoder and decoder with no capabilities and no FFI.
 
 ## Key exports
 

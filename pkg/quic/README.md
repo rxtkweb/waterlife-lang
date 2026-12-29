@@ -1,8 +1,8 @@
 # quic
 
-Interoperable QUIC v1 transport (RFC 9000, RFC 9001, RFC 9002, RFC 9221, RFC 9287) for Blood (`namespace quic`), backed by [`libngtcp2`](https://github.com/ngtcp2/ngtcp2), `libngtcp2_crypto_ossl`, and OpenSSL via a narrow C11 shim (`quic_shim.c`) and explicit `quic.Native` FFI bindings.
+Interoperable QUIC v1 transport (RFC 9000, RFC 9001, RFC 9002, RFC 9221, RFC 9287) for WaterLife (`namespace quic`), backed by [`libngtcp2`](https://github.com/ngtcp2/ngtcp2), `libngtcp2_crypto_ossl`, and OpenSSL via a narrow C11 shim (`quic_shim.c`) and explicit `quic.Native` FFI bindings.
 
-Zero bespoke cryptography and zero `std.Unsafe` in Blood code: TLS 1.3 handshake, X.509 certificate chain and hostname/IP verification, CSPRNG (`RAND_bytes`), AEAD packet protection, header protection, and 1-RTT key updates are all delegated to OpenSSL and `libngtcp2_crypto_ossl`.
+Zero bespoke cryptography and zero `std.Unsafe` in WaterLife code: TLS 1.3 handshake, X.509 certificate chain and hostname/IP verification, CSPRNG (`RAND_bytes`), AEAD packet protection, header protection, and 1-RTT key updates are all delegated to OpenSSL and `libngtcp2_crypto_ossl`.
 
 ## Layered architecture
 
@@ -61,7 +61,7 @@ BLOOD_JOBS=2 blood --db /tmp/blood-quic-db test --release pkg/quic/
 
 ## Trust boundaries & limitations
 
-- **Trusted native FFI (`allow_ffi: true`):** `quic_shim.c`, `libngtcp2`, `libngtcp2_crypto_ossl`, and OpenSSL run as native C code with host process privileges; Blood does not sandbox foreign C libraries. `package.blood` explicitly enumerates all 36 `blood_quic_*` symbols (no wildcards), all `Native` extern ops are `priv`, and Blood code uses zero `std.Unsafe`.
+- **Trusted native FFI (`allow_ffi: true`):** `quic_shim.c`, `libngtcp2`, `libngtcp2_crypto_ossl`, and OpenSSL run as native C code with host process privileges; WaterLife does not sandbox foreign C libraries. `package.blood` explicitly enumerates all 36 `blood_quic_*` symbols (no wildcards), all `Native` extern ops are `priv`, and WaterLife code uses zero `std.Unsafe`.
 - **Safe defaults:** `ClientConfig.verify` defaults to `VerifyMode.VerifyPeer` and refuses empty `server_name`. `VerifyMode.InsecureSkipVerify` is an explicit opt-in for local test harnesses only. `ServerConfig.max_connections` defaults to `1024` (must be `>= 1`), `Server` advertises `disable_active_migration`, and unread server events drop oldest once `65_536` are queued.
 - **Current scope & limitations:**
   - Targets QUIC v1 (`0x00000001`) over macOS and Linux (Windows `Link` block and Wasm are not supported).
@@ -71,4 +71,4 @@ BLOOD_JOBS=2 blood --db /tmp/blood-quic-db test --release pkg/quic/
 
 ## Interoperability
 
-- **Interoperability:** Verified bidirectionally over live loopback UDP with real X.509 ECDSA P-256 CA + hostname verification (`ALPN: h3`, concurrent bidi streams, uni control stream, 1 MiB bulk stream, RFC 9221 datagrams, graceful `CONNECTION_CLOSE`) against **Quinn 0.11.12** (`rustls 0.23.48` + `ring 0.17.14` + `tokio 1.54.1`) in both directions (`Blood Client -> Quinn Server` and `Quinn Client -> Blood Server`).
+- **Interoperability:** Verified bidirectionally over live loopback UDP with real X.509 ECDSA P-256 CA + hostname verification (`ALPN: h3`, concurrent bidi streams, uni control stream, 1 MiB bulk stream, RFC 9221 datagrams, graceful `CONNECTION_CLOSE`) against **Quinn 0.11.12** (`rustls 0.23.48` + `ring 0.17.14` + `tokio 1.54.1`) in both directions (`WaterLife Client -> Quinn Server` and `Quinn Client -> WaterLife Server`).

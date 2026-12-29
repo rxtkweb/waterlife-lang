@@ -1,7 +1,7 @@
 # math.tex
 
-Pure-Blood, zero-`unsafe` LaTeX/TeX math parser, OpenType `MATH` v1.0 metric reader, and TeXbook
-Appendix G box-and-glue layout engine. Carries `caps: []`, depends only on `color` (pure-Blood,
+Pure WaterLife, zero-`unsafe` LaTeX/TeX math parser, OpenType `MATH` v1.0 metric reader, and TeXbook
+Appendix G box-and-glue layout engine. Carries `caps: []`, depends only on `color` (pure WaterLife,
 `caps: []`, zero FFI), and has zero FFI and zero bundled font bytes.
 
 | Module | Entry | Does |

@@ -1,6 +1,6 @@
 # pdf
 
-Foundational pure-Blood PDF 1.4–1.7 library for lexing, parsing, structural validation, bounded raw text extraction, and page split/merge serialization over in-memory byte slices.
+Foundational pure WaterLife PDF 1.4–1.7 library for lexing, parsing, structural validation, bounded raw text extraction, and page split/merge serialization over in-memory byte slices.
 
 **Status:** `alpha` (early / foundational subset) · `caps: []` · zero `unsafe` · zero FFI
 

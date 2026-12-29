@@ -1,6 +1,6 @@
 # proto.gen
 
-Pure-Blood (`caps: []`) Protobuf v3 schema front end and deterministic code generator. No FFI and
+Pure WaterLife (`caps: []`) Protobuf v3 schema front end and deterministic code generator. No FFI and
 no file I/O: CLI handling, import loading from disk, and output writes live in
 [`apps/bproto`](../../../apps/bproto/README.md).
 

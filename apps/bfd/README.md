@@ -1,6 +1,6 @@
 # bfd
 
-`bfd` is a fast, `fd`-compatible file finder written in Blood.
+`bfd` is a fast, `fd`-compatible file finder written in WaterLife.
 
 ## Build
 

@@ -1,6 +1,6 @@
 # otel
 
-Pure-Blood OpenTelemetry tracing SDK and OTLP codecs for traces, metrics and logs (`namespace otel`).
+Pure WaterLife OpenTelemetry tracing SDK and OTLP codecs for traces, metrics and logs (`namespace otel`).
 Zero `unsafe`, zero C FFI; builds on `std`, `pkg/decimal`, and `pkg/proto`
 (`deps: [decimal, proto]`).
 

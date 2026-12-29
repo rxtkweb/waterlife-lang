@@ -1,8 +1,8 @@
-# Blood packages
+# WaterLife packages
 
-Blood's packages. `blood pkg add csv` fetches the matching release; `blood map 'csv.*' --docs` lists its API. Most have a README. *Early* ones are less tested; expect more bugs and changes.
+WaterLife's packages. `blood pkg add csv` fetches the matching release; `blood map 'csv.*' --docs` lists its API. Most have a README. *Early* ones are less tested; expect more bugs and changes.
 
-> **Warning:** Blood's cryptography and TLS are early pre-alpha and unaudited: `std.crypto`, BLAKE3 in `std.hash`, `bls`, `kzg`, `merkle`, `secp256k1`, `tls`, and anything built on them, such as `jwt`. Don't use them in production.
+> **Warning:** WaterLife's cryptography and TLS are early pre-alpha and unaudited: `std.crypto`, BLAKE3 in `std.hash`, `bls`, `kzg`, `merkle`, `secp256k1`, `tls`, and anything built on them, such as `jwt`. Don't use them in production.
 
 ## Data formats
 
@@ -69,7 +69,7 @@ Gzip, Deflate and Zstandard are in `std.compress`.
 ## Collections and numbers
 
 - `bitmap` (early): Roaring bitmaps
-- `blas`, `blas.cblas` (early): vector and matrix routines, in Blood or on Accelerate and OpenBLAS
+- `blas`, `blas.cblas` (early): vector and matrix routines, in WaterLife or on Accelerate and OpenBLAS
 - `cache` (early): bounded LRU/TinyLFU caches with TTL/TTI and single-flight loading
 - `decimal` (early): exact decimal arithmetic for money
 - `graph` (early): graphs, traversals and shortest paths
@@ -124,7 +124,7 @@ Gzip, Deflate and Zstandard are in `std.compress`.
 
 ## Systems and testing
 
-- `abi`: C, Metal, WGSL and HLSL headers from Blood structs
+- `abi`: C, Metal, WGSL and HLSL headers from WaterLife structs
 - `binfmt`: ELF, Mach-O, PE, archives and DWARF line tables
 - `blood_core`: shared types for assets, snapshots and caches
 - `git` (early): reads a local Git repository: index, objects, refs, history, diffs and status

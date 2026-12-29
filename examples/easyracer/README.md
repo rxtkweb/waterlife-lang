@@ -1,6 +1,6 @@
 # EasyRacer (15 structured-concurrency scenarios)
 
-Readable, standalone Blood implementations of all 15 [EasyRacer](https://github.com/jamesward/easyracer) scenarios on `std.tasks.PoolTasks` and `pkg/http` (`http.Client.Reactor` and `http.ClientReactorCore`).
+Readable, standalone WaterLife implementations of all 15 [EasyRacer](https://github.com/jamesward/easyracer) scenarios on `std.tasks.PoolTasks` and `pkg/http` (`http.Client.Reactor` and `http.ClientReactorCore`).
 
 Per EasyRacer's `RULES.md`, scenarios under `src/scenario1.blood`..`src/scenario15.blood` do not share helper code beyond `easyracer.url`, the CLI entry point (`src/main.blood`), and the library-configured `http.Client` / `http.ClientReactorConfig`.
 

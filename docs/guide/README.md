@@ -1,4 +1,4 @@
-# Blood guides
+# WaterLife guides
 
 Offline reference cards in `share/guide/` (`share/blood/guide/` on Windows); work outside a project.
 
@@ -10,7 +10,7 @@ Offline reference cards in `share/guide/` (`share/blood/guide/` on Windows); wor
 | [`ownership`](ownership.md) | Borrows, mut/move at call sites, linear types, 24-byte buffers, views, clone ladder |
 | [`effects`](effects.md) | needs/fails/provide, try/catch, ?/??, defer/errdefer, diagnostic codes |
 | [`bytes`](bytes.md) | Bytes, [u8], str vs `Vec<u8>`, what copies vs borrows, UTF-8, Reader, bind.Pack |
-| [`packages`](packages.md) | package.blood, workspace.blood, blood pkg, blood toolchain, and a list of Blood's own packages |
+| [`packages`](packages.md) | package.blood, workspace.blood, blood pkg, blood toolchain, and a list of WaterLife's own packages |
 | [`concurrency`](concurrency.md) | Tasks, PoolTasks, scoped parallelism, channels, Mutex, atomics, cancellation |
 | [`testing`](testing.md) | test blocks, assert, dbg(), TempDir, MemFs, blood test flags, --seeds, pkg/verify |
 | [`ui`](ui.md) | pkg/ui native GUI, pkg/tui terminal UI, pkg/terminal (App, Style, tokens) |
@@ -18,7 +18,7 @@ Offline reference cards in `share/guide/` (`share/blood/guide/` on Windows); wor
 | [`ffi`](ffi.md) | Declaring C code, extern service, @export, abi.C, library builds, WebAssembly |
 | [`style`](style.md) | Everyday Prefer/Avoid idioms, package/file layout, visibility, fluent config, build DSLs |
 | [`naming`](naming.md) | Canonical vocabulary, lookup/ownership suffixes, predicates, avoiding stutter |
-| [`traps`](traps.md) | Common compiler/runtime traps, CLI refusals, and what Blood does not have yet |
+| [`traps`](traps.md) | Common compiler/runtime traps, CLI refusals, and what WaterLife does not have yet |
 | [`upgrading`](upgrading.md) | blood update, toolchain use, UPGRADE.md, api-diff.txt, pkg update, rewrite, lint --fix |
 
 ## Changing a card

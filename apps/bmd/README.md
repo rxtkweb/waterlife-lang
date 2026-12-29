@@ -1,6 +1,6 @@
 # bmd
 
-Markdown renderer written in Blood over `pkg/md`. Reads a file or standard input and writes ANSI
+Markdown renderer written in WaterLife over `pkg/md`. Reads a file or standard input and writes ANSI
 for a terminal (default) or semantic HTML5.
 
 ## Build & run

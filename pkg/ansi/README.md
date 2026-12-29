@@ -1,6 +1,6 @@
 # ansi
 
-Pure-Blood terminal control sequence scanner shared by renderers and the TTY host.
+Pure WaterLife terminal control sequence scanner shared by renderers and the TTY host.
 
 ## Key exports (`scan.blood`)
 

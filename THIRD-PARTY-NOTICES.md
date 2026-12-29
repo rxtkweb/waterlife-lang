@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Blood is released under the MIT License (see [LICENSE](LICENSE)). It also incorporates or derives
+WaterLife is released under the MIT License (see [LICENSE](LICENSE)). It also incorporates or derives
 from the following third-party works. Each entry lists the files involved, the upstream
 copyright notice, and the license that applies.
 
@@ -33,7 +33,7 @@ Project Wycheproof.
 ## Zstandard — BSD License
 
 The 4 KiB backward-DP match planner in `std/compress/deflate/encode/dp.blood` (`plan_longest`) and
-`std/compress/deflate/encode/dispatch.blood` (`deflate_planned`) is re-implemented in Blood from
+`std/compress/deflate/encode/dispatch.blood` (`deflate_planned`) is re-implemented in WaterLife from
 Meta's Zstandard optimal parser.
 
 - Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
@@ -43,7 +43,7 @@ Meta's Zstandard optimal parser.
 ## libdeflate — MIT License
 
 The dual-link lazy match search in `std/compress/deflate/encode/mid.blood` (`lazy_probe` and its surrounding
-probe, scoring, and two-byte skip logic) is re-implemented in Blood from libdeflate's
+probe, scoring, and two-byte skip logic) is re-implemented in WaterLife from libdeflate's
 `deflate_compress.c`.
 
 - Copyright 2016 Eric Biggers
@@ -202,7 +202,7 @@ The shorter-interval check for exact powers of two and register layout conventio
 
 - Copyright 2020-2025 Junekey Jeon
 - Dual-licensed under the Apache License, Version 2.0 with LLVM Exceptions or the Boost Software
-  License, Version 1.0. Blood uses it under the Apache License, Version 2.0 with LLVM Exceptions
+  License, Version 1.0. WaterLife uses it under the Apache License, Version 2.0 with LLVM Exceptions
   (both texts below).
 - Source: <https://github.com/jk-jeon/dragonbox>
 

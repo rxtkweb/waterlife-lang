@@ -1,7 +1,7 @@
 # Security Policy
 
 > [!WARNING]
-> **Blood is early pre-alpha. Its cryptography and TLS are unaudited. Do not use them in production.**
+> **WaterLife is early pre-alpha. Its cryptography and TLS are unaudited. Do not use them in production.**
 
 ## Report a vulnerability
 
@@ -22,22 +22,22 @@ Anything in this repository, including:
 - **Command-line tools:** the tools in `apps/`, their downloads and installers, and their Homebrew and AUR packages.
 - **Build and release tooling:** anything that lets untrusted code reach release credentials or change a published file.
 
-## What Blood does and doesn't protect
+## What WaterLife does and doesn't protect
 
-- **Memory safety:** unsafe memory operations need `std.Unsafe`. Only `std`, the compiler and local packages that declare `ffi` can use it. Packages you download can't, even with `allow_ffi`, so their Blood code can't create or dereference arbitrary raw pointers. Safety also depends on the compiler, the runtime, `std`, LLVM and any native code you link.
+- **Memory safety:** unsafe memory operations need `std.Unsafe`. Only `std`, the compiler and local packages that declare `ffi` can use it. Packages you download can't, even with `allow_ffi`, so their WaterLife code can't create or dereference arbitrary raw pointers. Safety also depends on the compiler, the runtime, `std`, LLVM and any native code you link.
 - **Known gaps:** the ownership checker is early pre-alpha and still accepts some unsafe programs. If safe code crashes or corrupts memory, please report it privately.
 - **Native code is trusted:** the compiler refuses a package you download if it needs a host service, such as files or the network, or native code that you haven't granted. In your own workspace, `caps` limits a package only if that package's own `package.blood` sets it, and it doesn't limit services that a caller passes in. `allow_ffi: true` lets a package run native code with all of your program's privileges. It is not a sandbox. Running native code or registering callbacks without permission is a vulnerability.
-- **Build cache:** don't use a `.blood/` folder that came with a repository you don't trust; delete it and let Blood rebuild it. Projects made with `blood new` keep `.blood/` out of Git.
+- **Build cache:** don't use a `.blood/` folder that came with a repository you don't trust; delete it and let WaterLife rebuild it. Projects made with `blood new` keep `.blood/` out of Git.
 - **Contracts:** `requires` and `ensures` are checked while the program runs. They are not proofs.
 - **Hash maps:** use `std.SecureMap` for untrusted keys. `std.Map` has a predictable hash.
 - **Windows** support is experimental throughout `0.x`.
-- **Command log:** `~/.blood/calls.jsonl` is off unless you set `BLOOD_CALLS`, and Blood never sends it anywhere. When on, it records Blood's arguments, paths, timings, test failures, hostname and agent session ID.
+- **Command log:** `~/.blood/calls.jsonl` is off unless you set `BLOOD_CALLS`, and WaterLife never sends it anywhere. When on, it records WaterLife's arguments, paths, timings, test failures, hostname and agent session ID.
 
 ## Cryptography and TLS
 
 These are early pre-alpha, and nobody independent has audited them: `std.crypto`, BLAKE3 in `std.hash`, `pkg/bls`, `pkg/jwt`, `pkg/kzg`, `pkg/merkle`, `pkg/secp256k1`, `pkg/tls`, `pkg/tls/io` and `pkg/http/tls`. Their APIs will change.
 
-For a production server, handle TLS in front of Blood with Caddy, nginx, HAProxy or Cloudflare, or link an audited native library. `blood update` downloads with `curl` or `gh`, not `pkg/tls`.
+For a production server, handle TLS in front of WaterLife with Caddy, nginx, HAProxy or Cloudflare, or link an audited native library. `blood update` downloads with `curl` or `gh`, not `pkg/tls`.
 
 CI runs constant-time checks and known test vectors. That is not an audit, and there are gaps:
 

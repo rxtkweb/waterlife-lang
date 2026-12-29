@@ -1,4 +1,4 @@
-# Blood for Sublime Text
+# WaterLife for Sublime Text
 
 Syntax highlighting (`source.blood`) for `.blood` files in Sublime Text (and TextMate), generated from [`editors/textmate/blood.tmLanguage.json`](../textmate/blood.tmLanguage.json) as a legacy `.tmLanguage` XML plist with `fileTypes: ["blood"]`.
 
@@ -20,7 +20,7 @@ ln -sf "$(pwd)/editors/sublime/blood.tmLanguage" \
   "$HOME/Library/Application Support/Sublime Text/Packages/User/Blood.tmLanguage"
 ```
 
-Open any `.blood` file and Sublime Text selects **Blood** automatically.
+Open any `.blood` file and Sublime Text selects **WaterLife** automatically.
 
 ## Regenerating
 

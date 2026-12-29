@@ -1,6 +1,6 @@
 # Apps
 
-Command-line tools and workspace utilities written in Blood.
+Command-line tools and workspace utilities written in WaterLife.
 
 Build any app from the repository root with `blood build <entry> -o <name>` (see each app's
 `package.blood` for its entry point, or its `README.md` for usage).
@@ -21,7 +21,7 @@ Build any app from the repository root with `blood build <entry> -o <name>` (see
 | [`bjq`](bjq/) | `jq`-style JSON filter processor |
 | [`blood-loc`](blood-loc/) | Code line counter with language breakdown and JSON output |
 | [`blood-sd`](blood-sd/) | Find-and-replace CLI over stdin or files (atomic in-place rename) |
-| [`blood-tools`](blood-tools/) | Adoption switcher for the Blood CLI suite |
+| [`blood-tools`](blood-tools/) | Adoption switcher for the WaterLife CLI suite |
 | [`bmd`](bmd/) | Markdown renderer for terminal ANSI or semantic HTML5 |
 | [`bpm`](bpm/) | Process list viewer |
 | [`bproto`](bproto/) | Protobuf v3 schema binding generator (`.pb.blood`) |

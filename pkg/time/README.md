@@ -1,6 +1,6 @@
 # time
 
-Pure-Blood RFC 8536 / RFC 9636 TZif (v1–v4) reader, POSIX TZ footer evaluator, and named time-zone loader. Zero `unsafe`, zero FFI.
+Pure WaterLife RFC 8536 / RFC 9636 TZif (v1–v4) reader, POSIX TZ footer evaluator, and named time-zone loader. Zero `unsafe`, zero FFI.
 
 `TimeZone.parse`, `TimeZone.utc`, `TimeZone.fixed`, and all lookup methods are pure (`needs {}`) and operate on byte slices so they work identically on native, VM, and Wasm targets. `load_from_dir` and `load_system` are the only functions that require `std.sys.Fs`.
 

@@ -1,6 +1,6 @@
 # timeline
 
-Deterministic nanosecond timebase and edit-clock primitives in pure Blood: no capabilities, no
+Deterministic nanosecond timebase and edit-clock primitives in pure WaterLife: no capabilities, no
 FFI, no dependencies, no UI or motion types.
 
 | Module | Entry | Does |

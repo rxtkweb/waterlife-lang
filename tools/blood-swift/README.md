@@ -1,6 +1,6 @@
 # blood-swift
 
-`blood_swift` turns a Blood package's real C ABI into a Swift 6 package: the compiler-emitted C
+`blood_swift` turns a WaterLife package's real C ABI into a Swift 6 package: the compiler-emitted C
 header, a `module.modulemap`, an idiomatic Swift wrapper, a SwiftPM manifest, and an XCFramework
 built by Apple's own `xcodebuild`. Nothing in the generated API is hand-written per module: the
 schema names the surface, the compiler's header proves the ABI, and the generator emits both.
@@ -122,7 +122,7 @@ blood_swift: line 0: the `appletvos` SDK is not available to xcrun: xcrun: error
 
 ## Derived mode: `@derive(abi.Swift)`
 
-Write the public Blood surface once, with no `@repr`, no `.binding` file, and no `@export` shim:
+Write the public WaterLife surface once, with no `@repr`, no `.binding` file, and no `@export` shim:
 
 ```blood
 @derive(Copy, Eq, abi.Swift)
@@ -157,7 +157,7 @@ The staged workspace holds `std`, `pkg/abi`, and the selected package, so a deri
 depend on `abi` (and `std`); other workspace dependencies are not staged yet. The deriver emits
 one line-oriented schema from the typed fact, so no source is parsed for declarations. Structs
 are `record Name flat`, fieldless enums `enum Name u32 wire`, and functions carry their exact C
-symbol and `via` Blood path. `derive` stages into a unique scratch directory under `--out` and
+symbol and `via` WaterLife path. `derive` stages into a unique scratch directory under `--out` and
 uses a fresh store under that directory. It writes the compiler header per selected destination,
 refuses if any two slice headers differ, builds one arm64 static slice per destination, validates
 the schema against that header before generating the Swift package, then reuses `generate` and
@@ -312,7 +312,7 @@ mislabeled member. The visionOS slices are labelled `visionos-arm64{,-simulator}
 
 ## Verification
 
-The generator's Blood tests cover schema parsing, rejected names, header drift,
+The generator's WaterLife tests cover schema parsing, rejected names, header drift,
 runtime-header drift, Swift emission, module maps, manifests, derived path safety, UTF-8 diagnostic
 boundaries, the derived no-error-case schema, every destination row (label, triple, LC platform,
 floor, SDK, member), `all`/`default`/subset parsing, SwiftPM platform projection (including

@@ -1,6 +1,6 @@
 # zip
 
-Pure-Blood bounded ZIP container reader and deterministic writer (`caps: []`). It uses
+Pure WaterLife bounded ZIP container reader and deterministic writer (`caps: []`). It uses
 `std.compress.deflate` for raw DEFLATE (method 8), `std.compress.deflate.deflate` for writing,
 and `std.hash.crc32` for integrity. OPC relationships, content types and app editing policy stay
 outside this package.

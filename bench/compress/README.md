@@ -1,6 +1,6 @@
 # compress
 
-One pure-Blood program measures the codecs in `std/compress` and `pkg/brotli` on fixed corpora and fails when a
+One pure WaterLife program measures the codecs in `std/compress` and `pkg/brotli` on fixed corpora and fails when a
 change slows them down, grows their output, or changes a byte. It exists because a single BVR row
 is not a codec: ratio and speed on one 4 MiB frame say nothing about ordinary text, incompressible
 bytes, or a decoder's real cost.
@@ -32,9 +32,9 @@ leave it untouched, so a regression can never hide by overwriting the rows being
 Round-trip parity and system-decoder interop are hard gates before any timing: gzip members for
 stored, fixed and dynamic blocks must pass `gzip -t` and decode byte-for-byte back to their
 corpus (`std.bytes.eq`, never a length or CRC comparison); the zstd encoder's output must
-round-trip through Blood's decoder and pass `zstd -t` and `zstd -dc` byte-for-byte; the committed
+round-trip through WaterLife's decoder and pass `zstd -t` and `zstd -dc` byte-for-byte; the committed
 BVR frame must decode to its pinned plaintext length and CRC-32 (from an independent decoder, since
-the corpus itself is that frame decoded by Blood); and the committed brotli fixture and its CRC
+the corpus itself is that frame decoded by WaterLife); and the committed brotli fixture and its CRC
 must be present and agree. For the library rows, every warmup and timed pass must also reproduce
 its row's expected output length and CRC-32 (a decode that fails mid-timing yields empty bytes and
 is rejected, never timed as a fast no-op); the CLI rows are checked only for exit status. Parity
@@ -69,7 +69,7 @@ writes. The library rows time warmed, in-memory calls on resident input. These a
 timing boundaries**: the CLI rows are an end-to-end reference only, never a rival for the library
 rows, and no ratio, speedup or win should be formed between the two tables. How much of each CLI
 time is launch and file I/O is not measured here. A matched comparison would time libzstd/zlib
-in-process on the same resident input (or a Blood executable doing the same file-to-file work),
+in-process on the same resident input (or a WaterLife executable doing the same file-to-file work),
 and is not part of this harness.
 
 ## Reference numbers (Linux x86-64, 2026-12-11)

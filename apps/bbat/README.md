@@ -1,6 +1,6 @@
 # bbat
 
-A `cat` clone with wings, written in Blood: syntax highlighting for 24 languages, git change marks in
+A `cat` clone with wings, written in WaterLife: syntax highlighting for 24 languages, git change marks in
 the gutter, line ranges and a pager, behind `bat 0.26.1`'s command line (`0` `unsafe`,
 no C files; declares `setenv` and `unsetenv` via FFI in `package.blood` for tests).
 
@@ -64,7 +64,7 @@ The environment supplies defaults when a flag is absent: `BAT_THEME`, `BAT_STYLE
 
 ## Highlighting
 
-The grammars cover C, C++, Rust, Zig, Go, Java, Blood, JavaScript, TypeScript, Python, shell, SQL,
+The grammars cover C, C++, Rust, Zig, Go, Java, WaterLife, JavaScript, TypeScript, Python, shell, SQL,
 JSON, YAML, TOML, INI, Markdown, HTML, XML, CSS, Dockerfile, Makefile, diff and plain text, chosen
 by file name, extension, shebang or `-l`. Each language family has one hand-written lexer over the
 same byte tables, so a line is classified by table lookup and a short stack walk, never by a regex

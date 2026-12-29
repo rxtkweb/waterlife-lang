@@ -1,4 +1,4 @@
-# Working on the Blood compiler
+# Working on the WaterLife compiler
 
 How to change `compiler/`, `std/` or `pkg/`. [`AGENTS.md`](../AGENTS.md) has the rules and wins where
 the two differ. [`SKILL.md`](../skills/blood/SKILL.md) teaches the language.
@@ -13,7 +13,7 @@ blood load --stage-only .
 
 - `--stage-only` skips checking; `blood load .` checks the whole workspace.
 - The store lives in [the cache](#the-cache) (`--db DIR` overrides it). Keep it warm between runs.
-- Here, Blood uses the `std/` you're editing, not the compiler's bundled copy.
+- Here, WaterLife uses the `std/` you're editing, not the compiler's bundled copy.
 - Commands pick up edits automatically; `--read-only-store` disables that and refuses changed files.
 - `blood --version` prints the active compiler.
 
@@ -75,7 +75,7 @@ blood load --stage-only .
 | `--dev`, `--release` | Unoptimized build, or release (default) |
 | `--opt` | Optimization level |
 | `--lto`, `--pgo` | Tune release; merge `.profraw` with matching host `llvm-profdata` (not shipped) |
-| `--asan`, `--tsan`, `--ubsan` | One sanitizer at a time. `--ubsan` covers only C and Objective-C sources; Blood checks its own arithmetic and bounds |
+| `--asan`, `--tsan`, `--ubsan` | One sanitizer at a time. `--ubsan` covers only C and Objective-C sources; WaterLife checks its own arithmetic and bounds |
 | `--symbols` | Keep symbols. ELF and Mach-O builds include source lines, arguments, locals and struct fields where available. ELF builds get a build ID. On a Mac, programs and dynamic libraries for Apple systems also get `OUT.dSYM` if `dsymutil` works |
 | `--emit cdylib`, `--emit staticlib` | C library. `--emit-header PATH` writes its header; non-`blood` `--rt-prefix NAME` renames runtime hooks and hides `staticlib` internals |
 | `--emit dylib` | An image to hot-reload. `--state-type TYPE` records the layout of the state it keeps |
@@ -111,7 +111,7 @@ same `blood` there with `BLOOD_STD_STORE=DIR`.
 
 ## The cache
 
-Since v0.0.23, Blood's cache lives outside the checkout in `~/.cache/blood` (`$XDG_CACHE_HOME/blood`;
+Since v0.0.23, WaterLife's cache lives outside the checkout in `~/.cache/blood` (`$XDG_CACHE_HOME/blood`;
 Windows `%LOCALAPPDATA%\blood\cache`). `BLOOD_CACHE_DIR` overrides it (absolute, no `..`, outside
 the checkout).
 

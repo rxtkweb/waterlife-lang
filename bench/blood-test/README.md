@@ -53,10 +53,10 @@ production-code invalidation.
 `uint64`, and IEEE-754 double). Rivals get isolated scratch `HOME`/`TMPDIR`/`XDG_CACHE_HOME` and
 scrubbed `RUSTFLAGS`/`RUSTC_WRAPPER`/`GOFLAGS`/`GOENV`/`GOWORK`/`LD_PRELOAD` (preserving installed
 `RUSTUP_HOME`/`CARGO_HOME`/`GOROOT`). Go's cold `GOCACHE` is pre-warmed with `go build std` so cold
-times reflect the project build (matching prebuilt std in Blood, Rust, and Zig); Go warm hits are
+times reflect the project build (matching prebuilt std in WaterLife, Rust, and Zig); Go warm hits are
 parsed from `go test -json` (`Cached: true`) and reported as cached rather than executed. Cargo runs
 `--lib --offline` (skipping doctests) with default concurrency unless `--cargo-jobs N` is passed.
-Blood runs both raw (`warm`/`edit`, primed with one ordinary `blood test`) and `postload`
+WaterLife runs both raw (`warm`/`edit`, primed with one ordinary `blood test`) and `postload`
 (`warm-postload`/`edit-postload`, primed with `blood load .` + `blood test`) side by side.
 
 ## Usage
@@ -77,14 +77,14 @@ blood-dev bench-run --compare /tmp/base.json /tmp/cand.json --fail-on-regression
 ### Optional flags & JSON fields
 
 - **`--warm-home`** (or `BENCH_BLOOD_TEST_WARM_HOME=0|1`): reuses one shared `HOME` across
-  `cold-noload` and `cold-load` Blood cases instead of allocating a fresh `HOME` per cold repeat.
+  `cold-noload` and `cold-load` WaterLife cases instead of allocating a fresh `HOME` per cold repeat.
   When any `*-cold*` case is selected, the shared `HOME` is primed once (untimed, outside all rows);
   if priming fails, the harness logs a note and falls back to fresh `HOME`s for cold cases.
   `policy.warm_home` records effective usage (`true` when enabled and priming succeeded or no
   `*-cold*` case was selected; `false` otherwise). Each row records `home_mode`: `"fresh"`,
-  `"warm"`, or `null` (skipped `self-edit-build` and non-Blood rival rows); `cold-noload` /
+  `"warm"`, or `null` (skipped `self-edit-build` and non-WaterLife rival rows); `cold-noload` /
   `cold-load` rows report `"warm"` only when `--warm-home` is active, `warm-*` / `edit-*` /
-  `self-edit-build` / Blood
+  `self-edit-build` / WaterLife
   warm and edit rival rows report `"warm"`, and `rival-50-cold-blood` always uses `"fresh"`.
 - **`--dev-stats`**: sets `BLOOD_DEV_STATS` on untimed `--self-profile` test probes only (never on
   timed runs, `--warm-home` priming, or `self-edit-build` build probes, because `BLOOD_DEV_STATS`

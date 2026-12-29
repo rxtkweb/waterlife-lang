@@ -142,4 +142,4 @@ Exported for `RTLD_NOW` compatibility with Python 3.12 `_sqlite3.so` (88/88 symb
 - Shared cache (`SQLITE_OPEN_SHAREDCACHE` / `cache=shared`), custom VFS names (other than `""` and `"unix"`), UDFs, loadable extensions, virtual tables, and `ATTACH` are not supported.
 - `sqlite3_open` and `sqlite3_open_v2` enable `BSQLITE_OPEN_REAL_CLOCK` by default; `bsqlite_open` ABI v1 remains deterministic.
 - `sqlite3_system_errno` always returns `0` (per SQLite's contract when no OS error code is available) because `bsqlite_errinfo` does not expose an underlying OS `errno`.
-- `dlclose` does not unmap the library (`-Wl,-z,nodelete` / `RTLD_NODELETE`) so Blood's per-thread arena destructor stays mapped until process exit.
+- `dlclose` does not unmap the library (`-Wl,-z,nodelete` / `RTLD_NODELETE`) so WaterLife's per-thread arena destructor stays mapped until process exit.

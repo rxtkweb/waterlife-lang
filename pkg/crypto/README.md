@@ -4,7 +4,7 @@
 > **EARLY PRE-ALPHA and UNAUDITED. Do not use in production.** APIs will change.
 
 Capability-free, swappable cryptography interface (`caps: []`, no FFI) built around the shareable
-`crypto.Crypto` service, flat `crypto.Error`, and the opt-in pure-Blood `crypto.Unaudited` layer.
+`crypto.Crypto` service, flat `crypto.Error`, and the opt-in pure WaterLife `crypto.Unaudited` layer.
 
 ## Wiring and capabilities
 
@@ -17,7 +17,7 @@ provide { crypto.Unaudited } {
 }
 ```
 
-`crypto.Unaudited` delegates to `std.crypto` and is strictly unaudited pure Blood, not for
+`crypto.Unaudited` delegates to `std.crypto` and is strictly unaudited pure WaterLife, not for
 production. Native or test backends implement `crypto.Crypto` directly and may report
 `crypto.Error.Unsupported` (for example, when a backend lacks Argon2id) or `crypto.Error.Backend`.
 
@@ -26,7 +26,7 @@ Key-generation helpers (`generate()`) and `Crypto.random_bytes` are intentionall
 depending on `crypto` never pulls in `.Random`; callers obtain entropy from `std.sys.Random`, pass
 the bytes to `from_bytes`, and wipe their temporary buffer.
 
-`std.crypto` remains pure Blood for non-secret hashing (such as SHA-256, SHA-512, SHA-3, and
+`std.crypto` remains pure WaterLife for non-secret hashing (such as SHA-256, SHA-512, SHA-3, and
 BLAKE2) and low-level primitives that do not need backend swapping.
 
 ## Sub-namespaces

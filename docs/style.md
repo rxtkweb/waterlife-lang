@@ -1,8 +1,8 @@
-# Blood style and naming
+# WaterLife style and naming
 
 Status: normative
 
-Owner for Blood style, layout, and naming. See [`language.md`](../skills/blood/references/language.md) (syntax, ownership, layers), [`traps.md`](../skills/blood/references/traps.md) (refusals), [`invariants.md`](invariants.md) (architecture, owners, PR checklist), [`blood-defaults.md`](blood-defaults.md) (defaults, trust), [`guide/ui.md`](guide/ui.md) (UI/TUI).
+Owner for WaterLife style, layout, and naming. See [`language.md`](../skills/blood/references/language.md) (syntax, ownership, layers), [`traps.md`](../skills/blood/references/traps.md) (refusals), [`invariants.md`](invariants.md) (architecture, owners, PR checklist), [`blood-defaults.md`](blood-defaults.md) (defaults, trust), [`guide/ui.md`](guide/ui.md) (UI/TUI).
 
 > (target) marks a locked direction not yet shipped everywhere; call live APIs until migrated (`blood map`).
 
